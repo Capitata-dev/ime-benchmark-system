@@ -81,7 +81,7 @@
 1. Releases から `ImeBench.exe` を落として `runner\` に置きます。自分でビルドするなら、次を一度実行するだけです。コンパイラは Windows に最初から入っています。
 
    ```powershell
-   & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" -nologo -target:winexe -win32icon:runner\icon\app.ico -r:System.Drawing.dll -out:runner\ImeBench.exe runner\ImeBench.cs runner\ImeBenchApp.cs
+   & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" -nologo -target:winexe -win32icon:runner\icon\app.ico -r:System.Drawing.dll -r:"$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\WPF\PresentationFramework.dll" -r:"$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\WPF\PresentationCore.dll" -r:"$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\WPF\WindowsBase.dll" -r:"$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\WPF\WindowsFormsIntegration.dll" -r:System.Xaml.dll -out:runner\ImeBench.exe runner\ImeBench.cs runner\ImeBenchApp.cs
    ```
 
 2. `runner\ImeBench.exe` を起動し、入力欄をクリックします。そこで、いつもの方法（Win+Space など）で測りたい IME とモードに切り替えます。

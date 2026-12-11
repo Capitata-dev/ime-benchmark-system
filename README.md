@@ -96,7 +96,7 @@ kappa 0.94); Sonnet does routine judging.
 1. Download `ImeBench.exe` from Releases into `runner\\`, or build it once (the compiler ships with Windows):
 
    ```powershell
-   & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" -nologo -target:winexe -win32icon:runner\icon\app.ico -r:System.Drawing.dll -out:runner\ImeBench.exe runner\ImeBench.cs runner\ImeBenchApp.cs
+   & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" -nologo -target:winexe -win32icon:runner\icon\app.ico -r:System.Drawing.dll -r:"$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\WPF\PresentationFramework.dll" -r:"$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\WPF\PresentationCore.dll" -r:"$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\WPF\WindowsBase.dll" -r:"$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\WPF\WindowsFormsIntegration.dll" -r:System.Xaml.dll -out:runner\ImeBench.exe runner\ImeBench.cs runner\ImeBenchApp.cs
    ```
 
 2. Run `runner\ImeBench.exe`, click its text box, and switch to the input

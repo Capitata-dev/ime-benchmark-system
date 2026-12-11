@@ -20,7 +20,12 @@ jobs:
         shell: pwsh
         run: |
           & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" -nologo -target:winexe `
-            -win32icon:runner\icon\app.ico -r:System.Drawing.dll -out:runner\ImeBench.exe `
+            -win32icon:runner\icon\app.ico -r:System.Drawing.dll -r:System.Xaml.dll `
+            -r:"$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\WPF\PresentationFramework.dll" `
+            -r:"$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\WPF\PresentationCore.dll" `
+            -r:"$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\WPF\WindowsBase.dll" `
+            -r:"$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\WPF\WindowsFormsIntegration.dll" `
+            -out:runner\ImeBench.exe `
             runner\ImeBench.cs runner\ImeBenchApp.cs
       - uses: softprops/action-gh-release@v2
         with:

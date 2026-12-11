@@ -72,7 +72,7 @@ class App : Form {
     string L(string key) { return T[key][lang]; }
     const int Delay = 150;   // the same pace as the batch runs
 
-    readonly TextBox box = new TextBox { Multiline = true, Font = new Font("Yu Gothic UI", 16), Height = 70, Dock = DockStyle.Top };
+    readonly InputBox box = new InputBox { Height = 70, Dock = DockStyle.Top };
     readonly Label imeLabel = new Label { AutoSize = true };
     readonly ComboBox setBox = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 260 };
     readonly ComboBox modeBox = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 360 };
@@ -251,13 +251,15 @@ class App : Form {
     // Types one row's keys and returns what the text box got (null: lost the
     // front, or the person used the PC on the way; the row is then typed again).
     bool touched;
-    string TypeRow(string keys, Commit commit) {
+    string TypeRow(string keys, Commit commit, string context) {
         touched = false;
         WaitIdle();
         WaitForFront();
         int touches = UserInput.Count;
         Func<bool> undisturbed = () => InFront() && UserInput.Count == touches && !stopping;
         box.Clear();
+        // The text before the input (JA-CTX): in the box, taken off the result.
+        if (context != "") box.Text = context;
         box.Focus();
         Bench.Settle(50);
         bool lost = false;
@@ -278,11 +280,28 @@ class App : Form {
             touched = UserInput.Count != touches;
             return null;
         }
-        return box.Text.Replace("\r", "").Replace("\n", "");
+        string text = box.Text.Replace("\r", "").Replace("\n", "");
+        return context != "" && text.StartsWith(context) ? text.Substring(context.Length) : text;
     }
 
     // A set to type in a mode, one output file each.
-    class Job { public string set; public Mode mode; public List<string[]> rows; }
+    class Job {
+        public string set; public Mode mode; public List<string[]> rows;
+        public Dictionary<string, string> contexts = new Dictionary<string, string>();
+        public string Context(string id) { string c; return contexts.TryGetValue(id, out c) ? c : ""; }
+    }
+
+    // <set>.context.tsv: id, tab, the text before the input.
+    Dictionary<string, string> Contexts(string set) {
+        var d = new Dictionary<string, string>();
+        var path = Path.Combine(setsDir, set + ".context.tsv");
+        if (File.Exists(path))
+            foreach (var l in File.ReadLines(path, Encoding.UTF8)) {
+                int tab = l.IndexOf('\t');
+                if (tab > 0) d[l.Substring(0, tab)] = l.Substring(tab + 1);
+            }
+        return d;
+    }
 
     static readonly string[] JapaneseKinds = { "ja", "ajimee", "jatypo", "postsja" };
     static readonly string[] MixKinds = { "mixB", "mixC", "postsmixB", "postsmixC" };
@@ -307,7 +326,7 @@ class App : Form {
         if (setBox.SelectedItem == null || !Ready()) return;
         string set = (string)setBox.SelectedItem;
         var mode = Modes[modeBox.SelectedIndex];
-        var job = new Job { set = set, mode = mode, rows = Rows(set) };
+        var job = new Job { set = set, mode = mode, rows = Rows(set), contexts = Contexts(set) };
         Run(new List<List<Job>> { new List<Job> { job } }, mode.key, null);
     }
 
@@ -323,7 +342,7 @@ class App : Form {
             new { kinds = MixKinds, mode = ModeByKey(auto ? "mixlive" : "mix") },
             new { kinds = EnglishKinds, mode = ModeByKey("auto") } }) {
             var jobs = kinds.Keys.Where(k => stage.kinds.Contains(kinds[k])).OrderBy(k => k)
-                            .Select(k => new Job { set = k, mode = stage.mode, rows = Rows(k) }).ToList();
+                            .Select(k => new Job { set = k, mode = stage.mode, rows = Rows(k), contexts = Contexts(k) }).ToList();
             if (jobs.Count > 0) stages.Add(jobs);
         }
         Run(stages, "all", stages.Count > 1 ? (Func<List<Job>, bool>)AskStage : null);
@@ -370,7 +389,7 @@ class App : Form {
                     int romaji = 0;
                     status.Text = L("probe");
                     for (int i = 0; i < Math.Min(3, job.rows.Count); i++) {
-                        var t = TypeRow(job.rows[i][2], job.mode.commit);
+                        var t = TypeRow(job.rows[i][2], job.mode.commit, job.Context(job.rows[i][1]));
                         if (t != null && Regex.IsMatch(t, "[a-z]{4}")) romaji++;
                     }
                     if (romaji >= 2) {
@@ -392,7 +411,7 @@ class App : Form {
                         var rowStart = DateTime.UtcNow;
                         for (int attempt = 0; text == null && attempt < 5 && !stopping; attempt++) {
                             rowStart = DateTime.UtcNow;
-                            text = TypeRow(f[2], job.mode.commit);
+                            text = TypeRow(f[2], job.mode.commit, job.Context(f[1]));
                             if (touched) attempt--;   // a person using the PC does not use up a try
                         }
                         if (text == null) break;

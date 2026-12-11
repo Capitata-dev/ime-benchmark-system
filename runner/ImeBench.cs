@@ -89,6 +89,22 @@ static class UserInput {
     }
 }
 
+// The box keys are typed into: a WPF TextBox, which hands the text before the
+// caret to a TSF input method (a WinForms TextBox does not), so a left context
+// put in the box reaches the input method.
+class InputBox : System.Windows.Forms.Integration.ElementHost {
+    readonly System.Windows.Controls.TextBox tb = new System.Windows.Controls.TextBox {
+        FontFamily = new System.Windows.Media.FontFamily("Yu Gothic UI"), FontSize = 21,
+        AcceptsReturn = true, TextWrapping = System.Windows.TextWrapping.Wrap };
+    public InputBox() { Child = tb; }
+    public override string Text {
+        get { return tb.Text; }
+        set { tb.Text = value; tb.CaretIndex = tb.Text.Length; }
+    }
+    public void Clear() { tb.Clear(); }
+    public new void Focus() { base.Focus(); tb.Focus(); System.Windows.Input.Keyboard.Focus(tb); }
+}
+
 [ComImport, Guid("71c6e74c-0f28-11d8-a82a-00065b84435c"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
 interface ITfInputProcessorProfileMgr {
     [PreserveSig] int ActivateProfile(uint dwProfileType, ushort langid, ref Guid clsid, ref Guid guidProfile, IntPtr hkl, uint dwFlags);
@@ -108,7 +124,7 @@ struct TF_INPUTPROCESSORPROFILE {
 }
 
 class Bench : Form {
-    readonly TextBoxBase box = Environment.GetEnvironmentVariable("IMEBENCH_RICH") == "1" ? (TextBoxBase)new RichTextBox() : new TextBox();
+    readonly InputBox box = new InputBox();
     readonly string[] args;
     readonly ProgressBar bar = new ProgressBar { Dock = DockStyle.Bottom, Height = 18 };
     readonly Label status = new Label { Dock = DockStyle.Bottom, Height = 28, Font = new System.Drawing.Font("Yu Gothic UI", 11) };
@@ -122,7 +138,7 @@ class Bench : Form {
     public Bench(string[] a) {
         args = a;
         Text = "IME bench"; Width = 1000; Height = 250; TopMost = true;
-        box.Multiline = true; box.Dock = DockStyle.Fill; box.Font = new System.Drawing.Font("Yu Gothic UI", 16);
+        box.Dock = DockStyle.Fill;
         Controls.Add(box);
         Controls.Add(status);
         Controls.Add(bar);
@@ -276,10 +292,8 @@ class Bench : Form {
                 var rowStart = DateTime.UtcNow;
                 box.Clear();
                 string context;
-                if (contexts.TryGetValue(f[1], out context) && context.Length > 0) {
-                    box.Text = context;
-                    box.SelectionStart = box.TextLength;
-                } else context = "";
+                if (contexts.TryGetValue(f[1], out context) && context.Length > 0) box.Text = context;
+                else context = "";
                 box.Focus();
                 // Some input methods toggle on a mode key (TEKITO's No-convert): those keys once.
                 if (n == 1 || Environment.GetEnvironmentVariable("IMEBENCH_KEYS_ONCE") != "1") OpenJapanese();
