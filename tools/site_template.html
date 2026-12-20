@@ -143,6 +143,112 @@ td.none { color: var(--ink-3); }
 #exchart svg { width: 100%; height: auto; } .points { margin: 4px 0; padding-left: 1.2em; } .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
 @media screen and (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
 
+/* Screen pages (the redesign): groups as cards, one page per test and per input method. */
+:root { --vx-bg: #e8f5ee; --va-bg: #f4faf6; --vb-bg: #fff6e0; --vb-ink: #8a5a00; --vc-bg: #fdecea; --vc-ink: #b3261e; --vq-bg: #eeeeee; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --vx-bg: #0c472a; --va-bg: #12301f; --vb-bg: #3d3000; --vb-ink: #ffe28a; --vc-bg: #4a1410; --vc-ink: #ff9d96; --vq-bg: #333333; } }
+a.brand { text-decoration: none; }
+.nl { min-height: 44px; display: inline-flex; align-items: center; padding: 0 12px; text-decoration: none; font-weight: 700; color: var(--key); }
+.nl:hover { background: var(--key-bg); border-radius: var(--radius-s); }
+.right { flex-wrap: wrap; justify-content: flex-end; }
+.crumb { font-size: 14px; color: var(--ink-2); margin: 20px 0 0; }
+.crumb a { color: var(--key); }
+.kicker { font-size: 14px; color: var(--ink-2); margin-top: 16px; }
+.kicker + h1 { margin-top: 0; }
+.shead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; margin: 40px 0 8px; }
+.shead h2 { margin: 0; }
+.legend2 { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--ink-2); }
+.legend2 i { display: inline-block; width: 12px; height: 12px; vertical-align: -1px; margin-right: 4px; border-radius: 2px; }
+.legend2 i.ln { width: 14px; height: 2px; vertical-align: 4px; border-radius: 0; }
+.kind { border: 1px dashed var(--divider); border-radius: 14px; padding: 14px; margin: 14px 0; }
+.kind > .kl { font-size: 14px; font-weight: 700; color: var(--ink-2); margin-bottom: 10px; }
+.ggrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 14px; }
+.gcard { background: var(--surface); border: 1px solid var(--divider); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.gcard h3 { margin: 0; font-size: 18px; }
+.ghead { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; }
+.ghead > div:first-child { flex: 1 1 200px; }
+.meta { font-size: 13px; color: var(--ink-2); line-height: 1.6; }
+.seg { display: inline-flex; border: 1px solid var(--key); border-radius: var(--radius-s); overflow: hidden; flex: none; }
+.seg button { min-height: 34px; padding: 0 11px; border: 0; font: inherit; font-size: 13px; font-weight: 700; background: var(--surface); color: var(--key); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--key); color: var(--surface); }
+.seg button:hover:not([aria-pressed="true"]) { background: var(--key-bg); }
+.bars { display: flex; flex-direction: column; gap: 4px; }
+.brow { display: grid; grid-template-columns: minmax(118px, 38%) minmax(0, 1fr) 44px; gap: 8px; align-items: center; min-height: 26px; font-size: 13px; line-height: 1.3; }
+.brow:hover { background: var(--key-bg); border-radius: 4px; }
+.btrack { position: relative; height: 14px; background: var(--chip); border-radius: 3px; }
+.btrack i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 3px 3px 0; }
+.btrack i.ci { top: 6px; bottom: auto; height: 2px; background: var(--ink); border-radius: 0; }
+.btrack i.cl { top: 2px; bottom: auto; width: 1px; height: 10px; background: var(--ink); border-radius: 0; }
+.bv { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tie { font-size: 11px; padding: 0 5px; border: 1px solid var(--key); color: var(--key); border-radius: 4px; white-space: nowrap; }
+.tchips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; border-top: 1px solid var(--grid); padding-top: 10px; }
+.tchip { font-size: 13px; padding: 4px 10px; border: 1px solid var(--key); border-radius: 999px; text-decoration: none; background: var(--key-bg); color: var(--key); }
+.tchip:hover { background: var(--surface); }
+dl.dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 16px; font-size: 14px; margin: 0; }
+dl.dl dt { color: var(--ink-2); } dl.dl dd { margin: 0; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; margin: 16px 0; align-items: start; }
+.two > .card { margin: 0; }
+.card > h2:first-child, .card > h3:first-child { margin-top: 0; }
+.card h2.in { border: 0; padding: 0; margin: 0 0 8px; font-size: 20px; }
+.headrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+.headrow h2.in { flex: 1 1 200px; margin: 0; }
+.tpage-head { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px 24px; align-items: end; }
+.tpage-head .card { margin: 0; }
+table.sigm td.c { text-align: center; font-weight: 700; }
+table.sigm td.hi { background: var(--vx-bg); color: var(--win); } table.sigm td.lo { background: var(--vc-bg); color: var(--vc-ink); } table.sigm td.no { color: var(--ink-3); } table.sigm td.self { background: var(--chip); }
+table.sigm th { text-align: center; font-weight: 700; } table.sigm th:first-child { text-align: left; }
+.sent { border-top: 1px solid var(--grid); padding-top: 10px; margin-top: 10px; }
+.sent .sm { display: flex; gap: 10px; align-items: baseline; margin-bottom: 6px; }
+.sent .sid { font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.sent .smeant { font-size: 15px; font-weight: 700; }
+.souts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 4px 16px; }
+.sout { display: grid; grid-template-columns: 170px minmax(0, 1fr) max-content; gap: 8px; align-items: baseline; font-size: 13px; padding: 2px 6px; border-radius: 6px; }
+.sout .so { font-size: 14px; word-break: break-all; } .sout .sv { font-size: 12px; font-weight: 700; }
+.sout.exact { background: var(--vx-bg); } .sout.exact .sv, .sout.A .sv { color: var(--win); } .sout.A { background: var(--va-bg); }
+.sout.B { background: var(--vb-bg); } .sout.B .sv { color: var(--vb-ink); } .sout.C { background: var(--vc-bg); } .sout.C .sv { color: var(--vc-ink); } .sout.q { background: var(--vq-bg); }
+.more { display: flex; justify-content: center; margin-top: 12px; }
+.more button, .pnav a { min-height: 44px; padding: 0 18px; border: 1px solid var(--key); border-radius: var(--radius-s); background: var(--surface); color: var(--key); font: inherit; font-weight: 700; cursor: pointer; }
+.pnav { display: flex; justify-content: space-between; gap: 8px; margin: 24px 0 0; }
+.pnav a { display: inline-flex; align-items: center; text-decoration: none; }
+.tlist { border-top: 1px solid var(--grid); margin-top: 10px; }
+.tlist > div { display: grid; grid-template-columns: minmax(110px, 190px) minmax(0, 1fr) 72px; gap: 4px 12px; padding: 7px 0; border-bottom: 1px solid var(--grid); font-size: 14px; align-items: baseline; }
+.tlist a { font-weight: 700; color: var(--key); } .tlist .cnt { text-align: right; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.dotrow { display: grid; grid-template-columns: minmax(100px, 160px) minmax(0, 1fr) 44px; gap: 8px; align-items: center; min-height: 26px; }
+.dotrow a { font-size: 13px; color: var(--key); }
+.dtrack { position: relative; height: 20px; border-left: 1px solid var(--grid); border-right: 1px solid var(--grid); }
+.dtrack .base { position: absolute; left: 0; right: 0; top: 10px; height: 1px; background: var(--grid); }
+.dtrack .o { position: absolute; top: 6px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--line); opacity: 0.6; }
+.dtrack .ci { position: absolute; top: 9px; height: 3px; }
+.dtrack svg { position: absolute; top: 3px; margin-left: -7px; }
+.dscale { display: grid; grid-template-columns: minmax(100px, 160px) minmax(0, 1fr) 44px; gap: 8px; font-size: 11px; color: var(--ink-3); }
+.dscale div { display: flex; justify-content: space-between; }
+.grp3 { margin: 0 0 14px; } .grp3 h3 { font-size: 16px; margin: 0 0 6px; } .grp3 h3 span { font-weight: 400; font-size: 14px; color: var(--ink-2); }
+.radar2 svg { width: 100%; max-width: 380px; display: block; margin: 0 auto; overflow: visible; }
+.alinks { display: flex; flex-direction: column; gap: 6px; }
+.search2 { font: inherit; font-size: 14px; padding: 6px 10px; min-height: 36px; border: 1px solid var(--line); border-radius: var(--radius-s); background: var(--surface); color: var(--ink); }
+.seg.viewsw a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; text-decoration: none; font-weight: 700; color: var(--key); background: var(--surface); }
+.seg.viewsw a[aria-pressed="true"] { background: var(--key); color: var(--surface); }
+.legend svg { width: 14px !important; height: 14px !important; flex: none; }
+.bars svg { width: 12px !important; height: 12px !important; vertical-align: -1px; display: inline-block !important; }
+.bars.ref { opacity: 0.6; } tr.refrow td { color: var(--ink-2); }
+.refhead { font-size: 12px; color: var(--ink-2); border-top: 1px dashed var(--divider); margin: 8px 0 4px; padding-top: 6px; }
+body.scr #printonly, body:not(.scr) #page { display: none; }
+@media print { #page, .right .nl { display: none !important; } }
+@media (max-width: 640px) { .sout { grid-template-columns: 110px minmax(0, 1fr) max-content; } .tlist > div { grid-template-columns: 1fr 60px; } .tlist > div span:nth-child(2) { grid-column: 1 / -1; grid-row: 2; } }
+
+@media print {
+  .two { grid-template-columns: 1fr 1fr; gap: 6px; margin: 4px 0; }
+  .card h2.in { font-size: 10pt; margin: 0 0 3px; } .legend2 { font-size: 6.5pt; gap: 2px 10px; }
+  dl.dl { font-size: 7pt; gap: 0 10px; } .points { margin: 0; } .points li { margin: 0; }
+  .radar2 svg { max-width: 220px; } .radar2 .rlabel { font-size: 15px; }
+  .grp3 { margin: 0 0 4px; break-inside: avoid; } .grp3 h3 { font-size: 8pt; margin: 0 0 1px; } .grp3 h3 span { font-size: 7pt; }
+  .dotrow { min-height: 12px; grid-template-columns: 100px minmax(0, 1fr) 30px; gap: 4px; } .dotrow a { font-size: 6.5pt; text-decoration: none; }
+  .dotrow .bv { font-size: 6.5pt; } .dtrack { height: 12px; } .dtrack .base { top: 6px; } .dtrack .o { top: 3px; width: 6px; height: 6px; margin-left: -3px; }
+  .dtrack .ci { top: 5px; height: 2px; } .dtrack svg { top: -1px; width: 11px; height: 11px; margin-left: -5px; }
+  .dscale { grid-template-columns: 100px minmax(0, 1fr) 30px; gap: 4px; font-size: 6pt; }
+  body.one h1 svg { width: 16px; height: 16px; } .card.brk { break-inside: auto; }
+  .types .brow { grid-template-columns: 105px minmax(0, 1fr) 28px; gap: 4px; min-height: 13px; font-size: 6.5pt; } .types .btrack { height: 8px; } .types .btrack i.ci { top: 3px; } .types .btrack i.cl { top: 0; height: 8px; }
+  .types .brow > div:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .types .tie { font-size: 5.5pt; padding: 0 2px; } .types .refhead { font-size: 6pt; margin: 3px 0 2px; padding-top: 2px; } .bars svg { width: 8px !important; height: 8px !important; }
+}
 /* A4 landscape report: everything expanded, no controls, no sentence browser. */
 @page { size: A4 portrait; margin: 10mm 11mm; }
 @media print {
@@ -211,13 +317,16 @@ td.none { color: var(--ink-3); }
 </head>
 <body>
 <header><div class="wrap top">
-  <div class="brand"><img class="icon" src="icon.png" alt=""><img class="wordmark" src="logotext.svg" alt="IME精度測定 IME Benchmark system"></div>
-  <div class="right"><a class="pdf" href="report-summary.ja.pdf" data-t="pdfSummary"></a><a class="pdf full" href="report-full.ja.pdf" data-t="pdfFull"></a>
+  <a class="brand" href="#"><img class="icon" src="icon.png" alt=""><img class="wordmark" src="logotext.svg" alt="IME精度測定 IME Benchmark system"></a>
+  <nav class="right"><a class="nl" href="#tests" data-t="navTests"></a><a class="nl" href="#how" data-t="navHow"></a>
+  <a class="pdf" href="report-summary.ja.pdf" data-t="pdfSummary"></a><a class="pdf full" href="report-full.ja.pdf" data-t="pdfFull"></a>
   <div class="toggle" role="group" aria-label="Language">
     <button data-lang="ja">日本語</button><button data-lang="en">English</button>
-  </div></div>
+  </div></nav>
 </div></header>
 <main class="wrap">
+  <div id="page"></div>
+  <div id="printonly">
   <h1 data-t="title"></h1>
   <p class="lead" data-t="lead"></p>
   <p class="lead" id="oldlead"></p>
@@ -231,6 +340,7 @@ td.none { color: var(--ink-3); }
   <h2 data-t="howTitle"></h2>
   <div class="card note" data-t="how"></div>
   </section>
+  </div>
   <div class="navrow pagenav" id="pagenav"></div>
 </main>
 <footer class="wrap">
@@ -242,6 +352,8 @@ td.none { color: var(--ink-3); }
 <script>
 const DATA = /*DATA*/null;
 const T = {
+  imeExtra: ["参考：比較の対象外の区分", "For reference: groups outside the comparison"],
+  imeExtraNote: ["参考として計測した結果。全体の結果には含めていません。", "Measured for reference; not in the overall results."],
   imeListTitle: ["IME ごとの総評", "Per input method"], imeListNote: ["IME を選ぶと、その IME の総評ページを開きます。", "Pick an input method to open its page."],
   imeScores: ["セットごとの成績", "Scores per set"], imePdf: ["この IME の PDF", "PDF of this input method"],
   exTitle: ["いろいろな角度から見る", "Explore"], exNote: ["見方、セット、IME を選ぶと、グラフが変わります。", "Pick a view, sets and input methods; the chart follows."],
@@ -259,10 +371,10 @@ const T = {
   pointRank: ["{0}：fair {1}%（{3} IME 中 {2} 位{4}）", "{0}: fair {1}% ({2} of {3}{4})"],
   first: ["1 位", "first"], tieFirst: ["1 位と差なし", "no difference from the first"], belowFirst: ["1 位より低い", "below the first"],
   pointStrong: ["中央値より高いセット：{0}", "Above the median: {0}"], pointWeak: ["中央値より低いセット：{0}", "Below the median: {0}"],
-  set: ["セット", "Set"], rankCol: ["順位", "Rank"], medianCol: ["全 IME の中央値", "Median of all"],
+  set: ["試験", "Test"], rankCol: ["順位", "Rank"], medianCol: ["全 IME の中央値", "Median of all"],
   examples: ["この IME だけが間違えた文の例", "Rows only this input method got wrong"],
   title: ["IME の変換精度の比較", "How accurately input methods convert"],
-  oldLead: ["以前のセット（第 1・2 サイクル）で測った結果です。", "Results on the earlier sets (cycles 1 and 2)."],
+  oldLead: ["以前のセット（第 1・2 サイクル）と、計測アプリ v0.4.0 より前の結果です。v0.4.0 より前は、JA-CTX の前の文が IME に届いていませんでした。", "Results on the earlier sets (cycles 1 and 2), and results from before runner v0.4.0. Before v0.4.0, the sentence before in JA-CTX did not reach the input method."],
   toCurrent: ["現在の結果へ", "Current results"], toOld: ["以前のセットの結果", "Results on earlier sets"],
   lead: ["どの IME にも、同じキーを同じ手順で打ちました。数字は全部、公開している出力から計算したものです。", "Every input method gets the same keys, typed the same way. All numbers are computed from the published outputs."],
   segX: ["完全一致", "Exact"], segA: ["＋表記ちがい（A）", "+ notation (A)"], segB: ["＋言葉ちがいでも自然（B）", "+ other words, natural (B)"],
@@ -274,6 +386,7 @@ const T = {
   table: ["表で見る", "Show as a table"],
   ime: ["IME", "Input method"], n: ["文数", "Rows"], exact: ["完全一致 %", "Exact %"], plusB: ["+B %", "+B %"], cer: ["CER %", "CER %"],
   acc1: ["acc@1 %（AJIMEE 公式）", "acc@1 % (AJIMEE)"], mincer: ["MinCER", "MinCER"], version: ["バージョン", "Version"],
+  versionAdded: ["* 計測時に記録されなかったため、インストール記録から補いました。", "* Not recorded at measurement; taken from the install records."],
   learning: ["学習", "Learning"], measured: ["計測", "Measured"], verified: ["verified（メンテナー計測）", "verified (maintainers)"],
   community: ["community（提出）", "community (submitted)"], pending: ["未判定", "not judged"],
   sigTitle: ["有意差（McNemar 検定、同じ文で比較）", "Significance (McNemar test on the same rows)"],
@@ -295,7 +408,9 @@ const T = {
     postsmixB: ["POST-MIX-SP", "POST-MIX-SP"], postsmixC: ["POST-MIX-RUN", "POST-MIX-RUN"],
     en: ["EN-SLIP", "EN-SLIP"], enclean: ["EN", "EN"], postsen: ["POST-EN", "POST-EN"], postsentypo: ["POST-EN-SLIP", "POST-EN-SLIP"] },
   overviewNote: ["セットごとの点数（日本語・英語まじりは fair %、英語は正しい文の割合）。棒の長さは 0–100 %。", "Score per set (fair % for Japanese and mixed input, sentences right for English). Bar length: 0–100%."],
-  groupJa: ["日本語", "Japanese"], groupMix: ["英語まじり", "Japanese with English"], groupMix2: ["英語まじり（モードを切り替えて）", "With English, switching modes"], groupMixRun: ["英語まじり（1 つのモードで続けて）", "With English, one mode, run together"], groupEn: ["英語", "English"],
+  groupJa: ["日本語", "Japanese"], groupMix: ["英語まじり・空白で区切って入力", "Japanese with English, spaces around English words"], groupMix2: ["英語まじり（モードを切り替えて）", "With English, switching modes"], groupMixRun: ["英語まじり・区切らずに入力", "Japanese with English, typed without spaces"], groupEn: ["英語", "English"],
+  groupDesc_mix: ["英単語の前後に空白を入れ、入力モードは切り替えずに入力。例：kono pc haugokigaosoi. → このPCは動きが遅い。", "English words set off by spaces, without switching modes. Example: kono pc haugokigaosoi. → このPCは動きが遅い。"],
+  groupDesc_mixrun: ["空白を入れず、入力モードも切り替えずに続けて入力。例：konopchaugokigaosoi. → このPCは動きが遅い。", "No spaces and no mode switch. Example: konopchaugokigaosoi. → このPCは動きが遅い。"],
 conditions: ["計測条件", "Conditions"], scoresTitle: ["成績と計測条件", "scores and conditions"], sigShort: ["有意差", "significance"], webpage: ["文ごとの出力はウェブページにあります。", "Per-sentence outputs are on the web page."],
   footer: ["コードは Apache License 2.0。データはそれぞれのライセンスに従います（README を参照）。デザインはデジタル庁デザインシステムによるものです。", "Code: Apache License 2.0; data under its own licenses (see the README). Design: the Digital Agency Design System."],
   setNames: {
@@ -313,10 +428,87 @@ conditions: ["計測条件", "Conditions"], scoresTitle: ["成績と計測条件
     postsen: ["POST-EN（投稿・英語）", "POST-EN (posts, English)"],
     postsentypo: ["POST-EN-SLIP（投稿・打ち間違い入りの英語）", "POST-EN-SLIP (posts, English with slips)"] },
 };
-Object.assign(T.setShort, {"c3_jaA": ["JA-A", "JA-A"], "c3_jaB": ["JA-B", "JA-B"], "c3_jaC": ["JA-C", "JA-C"], "c3_jaslip": ["JA-SLIP", "JA-SLIP"], "c3_jactx": ["JA-CTX", "JA-CTX"], "c3_postsja": ["POST-JA", "POST-JA"], "c3_postsjaslip": ["POST-JA-SLIP", "POST-JA-SLIP"], "c3_mixA": ["MIX-A ①", "MIX-A ①"], "c3_mixB": ["MIX-B ①", "MIX-B ①"], "c3_mixC": ["MIX-C ①", "MIX-C ①"], "c3_mixslip": ["MIX-SLIP ①", "MIX-SLIP ①"], "c3_postsmix": ["POST-MIX ①", "POST-MIX ①"], "c3_postsmixslip": ["POST-MIX-SLIP ①", "POST-MIX-SLIP ①"], "c3_mixA2": ["MIX-A ②", "MIX-A ②"], "c3_mixB2": ["MIX-B ②", "MIX-B ②"], "c3_mixC2": ["MIX-C ②", "MIX-C ②"], "c3_mixslip2": ["MIX-SLIP ②", "MIX-SLIP ②"], "c3_postsmix2": ["POST-MIX ②", "POST-MIX ②"], "c3_postsmixslip2": ["POST-MIX-SLIP ②", "POST-MIX-SLIP ②"], "c3_en": ["EN", "EN"], "c3_enslip": ["EN-SLIP", "EN-SLIP"], "c3_postsen": ["POST-EN", "POST-EN"], "c3_postsenslip": ["POST-EN-SLIP", "POST-EN-SLIP"]});
-Object.assign(T.setNames, {"c3_jaA": ["JA-A（日本語・紛れが少ない文）", "JA-A (Japanese, little ambiguity)"], "c3_jaB": ["JA-B（日本語・紛れがほどほどの文）", "JA-B (Japanese, some ambiguity)"], "c3_jaC": ["JA-C（日本語・紛れが多い文（固有名詞、専門用語、数字））", "JA-C (Japanese, much ambiguity (names, terms, numbers))"], "c3_jaslip": ["JA-SLIP（日本語・打ち間違い 1 か所）", "JA-SLIP (Japanese, one slip)"], "c3_jactx": ["JA-CTX（日本語・前の文で決まる文（前の文つき））", "JA-CTX (Japanese decided by the sentence before (given))"], "c3_postsja": ["POST-JA（投稿・日本語）", "POST-JA (Posts, Japanese)"], "c3_postsjaslip": ["POST-JA-SLIP（投稿・日本語・文ごとに打ち間違い 1 か所まで）", "POST-JA-SLIP (Posts, Japanese, up to one slip a sentence)"], "c3_mixA": ["MIX-A ①（英語まじり・紛れが少ない文・1 つのモードで）", "MIX-A ① (With English, little ambiguity, one mode)"], "c3_mixB": ["MIX-B ①（英語まじり・ほどほど・1 つのモードで）", "MIX-B ① (With English, some ambiguity, one mode)"], "c3_mixC": ["MIX-C ①（英語まじり・紛れが多い文・1 つのモードで）", "MIX-C ① (With English, much ambiguity, one mode)"], "c3_mixslip": ["MIX-SLIP ①（英語まじり・打ち間違い 1 か所・1 つのモードで）", "MIX-SLIP ① (With English, one slip, one mode)"], "c3_postsmix": ["POST-MIX ①（投稿・英語まじり・1 つのモードで）", "POST-MIX ① (Posts with English, one mode)"], "c3_postsmixslip": ["POST-MIX-SLIP ①（投稿・英語まじり・打ち間違いあり・1 つのモードで）", "POST-MIX-SLIP ① (Posts with English, slips, one mode)"], "c3_mixA2": ["MIX-A ②（英語まじり・紛れが少ない文・モードを切り替えて）", "MIX-A ② (With English, little ambiguity, switching modes)"], "c3_mixB2": ["MIX-B ②（英語まじり・ほどほど・モードを切り替えて）", "MIX-B ② (With English, some ambiguity, switching modes)"], "c3_mixC2": ["MIX-C ②（英語まじり・紛れが多い文・モードを切り替えて）", "MIX-C ② (With English, much ambiguity, switching modes)"], "c3_mixslip2": ["MIX-SLIP ②（英語まじり・打ち間違い 1 か所・モードを切り替えて）", "MIX-SLIP ② (With English, one slip, switching modes)"], "c3_postsmix2": ["POST-MIX ②（投稿・英語まじり・モードを切り替えて）", "POST-MIX ② (Posts with English, switching modes)"], "c3_postsmixslip2": ["POST-MIX-SLIP ②（投稿・英語まじり・打ち間違いあり・モードを切り替えて）", "POST-MIX-SLIP ② (Posts with English, slips, switching modes)"], "c3_en": ["EN（英文）", "EN (English)"], "c3_enslip": ["EN-SLIP（英文・打ち間違い 1 か所）", "EN-SLIP (English, one slip)"], "c3_postsen": ["POST-EN（投稿・英語）", "POST-EN (Posts, English)"], "c3_postsenslip": ["POST-EN-SLIP（投稿・英語・打ち間違い 1 か所）", "POST-EN-SLIP (Posts, English, one slip)"]});
-Object.assign(T.setShort, {"c3_mixArun": ["MIX-A ①-RUN", "MIX-A ①-RUN"], "c3_mixBrun": ["MIX-B ①-RUN", "MIX-B ①-RUN"], "c3_mixCrun": ["MIX-C ①-RUN", "MIX-C ①-RUN"], "c3_mixsliprun": ["MIX-SLIP ①-RUN", "MIX-SLIP ①-RUN"], "c3_postsmixrun": ["POST-MIX ①-RUN", "POST-MIX ①-RUN"], "c3_postsmixsliprun": ["POST-MIX-SLIP ①-RUN", "POST-MIX-SLIP ①-RUN"]});
-Object.assign(T.setNames, {"c3_mixArun": ["MIX-A ①-RUN（英語まじり・紛れが少ない文・1 つのモードで続けて）", "MIX-A ①-RUN (With English, little ambiguity, one mode, run together)"], "c3_mixBrun": ["MIX-B ①-RUN（英語まじり・ほどほど・1 つのモードで続けて）", "MIX-B ①-RUN (With English, some ambiguity, one mode, run together)"], "c3_mixCrun": ["MIX-C ①-RUN（英語まじり・紛れが多い文・1 つのモードで続けて）", "MIX-C ①-RUN (With English, much ambiguity, one mode, run together)"], "c3_mixsliprun": ["MIX-SLIP ①-RUN（英語まじり・打ち間違い 1 か所・1 つのモードで続けて）", "MIX-SLIP ①-RUN (With English, one slip, one mode, run together)"], "c3_postsmixrun": ["POST-MIX ①-RUN（投稿・英語まじり・1 つのモードで続けて）", "POST-MIX ①-RUN (Posts with English, one mode, run together)"], "c3_postsmixsliprun": ["POST-MIX-SLIP ①-RUN（投稿・英語まじり・打ち間違いあり・1 つのモードで続けて）", "POST-MIX-SLIP ①-RUN (Posts with English, slips, one mode, run together)"]});
+Object.assign(T.setShort, {"c3_jaA": ["JA-A", "JA-A"], "c3_jaB": ["JA-B", "JA-B"], "c3_jaC": ["JA-C", "JA-C"], "c3_jaslip": ["JA-SLIP", "JA-SLIP"], "c3_jactx": ["JA-CTX", "JA-CTX"], "c3_postsja": ["POST-JA", "POST-JA"], "c3_postsjaslip": ["POST-JA-SLIP", "POST-JA-SLIP"], "c3_mixA": ["MIX-A-SP", "MIX-A-SP"], "c3_mixB": ["MIX-B-SP", "MIX-B-SP"], "c3_mixC": ["MIX-C-SP", "MIX-C-SP"], "c3_mixslip": ["MIX-SLIP-SP", "MIX-SLIP-SP"], "c3_postsmix": ["POST-MIX-SP", "POST-MIX-SP"], "c3_postsmixslip": ["POST-MIX-SLIP-SP", "POST-MIX-SLIP-SP"], "c3_mixA2": ["MIX-A ②", "MIX-A ②"], "c3_mixB2": ["MIX-B ②", "MIX-B ②"], "c3_mixC2": ["MIX-C ②", "MIX-C ②"], "c3_mixslip2": ["MIX-SLIP ②", "MIX-SLIP ②"], "c3_postsmix2": ["POST-MIX ②", "POST-MIX ②"], "c3_postsmixslip2": ["POST-MIX-SLIP ②", "POST-MIX-SLIP ②"], "c3_en": ["EN", "EN"], "c3_enslip": ["EN-SLIP", "EN-SLIP"], "c3_postsen": ["POST-EN", "POST-EN"], "c3_postsenslip": ["POST-EN-SLIP", "POST-EN-SLIP"]});
+Object.assign(T.setNames, {"c3_jaA": ["JA-A（日本語・紛れが少ない文）", "JA-A (Japanese, little ambiguity)"], "c3_jaB": ["JA-B（日本語・紛れがほどほどの文）", "JA-B (Japanese, some ambiguity)"], "c3_jaC": ["JA-C（日本語・紛れが多い文（固有名詞、専門用語、数字））", "JA-C (Japanese, much ambiguity (names, terms, numbers))"], "c3_jaslip": ["JA-SLIP（日本語・打ち間違い 1 か所）", "JA-SLIP (Japanese, one slip)"], "c3_jactx": ["JA-CTX（日本語・前の文で決まる文（前の文つき））", "JA-CTX (Japanese decided by the sentence before (given))"], "c3_postsja": ["POST-JA（投稿・日本語）", "POST-JA (Posts, Japanese)"], "c3_postsjaslip": ["POST-JA-SLIP（投稿・日本語・文ごとに打ち間違い 1 か所まで）", "POST-JA-SLIP (Posts, Japanese, up to one slip a sentence)"], "c3_mixA": ["MIX-A-SP（英語まじり・紛れが少ない文・空白で区切る）", "MIX-A-SP (With English, little ambiguity, spaced)"], "c3_mixB": ["MIX-B-SP（英語まじり・ほどほど・空白で区切る）", "MIX-B-SP (With English, some ambiguity, spaced)"], "c3_mixC": ["MIX-C-SP（英語まじり・紛れが多い文・空白で区切る）", "MIX-C-SP (With English, much ambiguity, spaced)"], "c3_mixslip": ["MIX-SLIP-SP（英語まじり・打ち間違い 1 か所・空白で区切る）", "MIX-SLIP-SP (With English, one slip, spaced)"], "c3_postsmix": ["POST-MIX-SP（投稿・英語まじり・空白で区切る）", "POST-MIX-SP (Posts with English, spaced)"], "c3_postsmixslip": ["POST-MIX-SLIP-SP（投稿・英語まじり・打ち間違いあり・空白で区切る）", "POST-MIX-SLIP-SP (Posts with English, slips, spaced)"], "c3_mixA2": ["MIX-A ②（英語まじり・紛れが少ない文・モードを切り替えて）", "MIX-A ② (With English, little ambiguity, switching modes)"], "c3_mixB2": ["MIX-B ②（英語まじり・ほどほど・モードを切り替えて）", "MIX-B ② (With English, some ambiguity, switching modes)"], "c3_mixC2": ["MIX-C ②（英語まじり・紛れが多い文・モードを切り替えて）", "MIX-C ② (With English, much ambiguity, switching modes)"], "c3_mixslip2": ["MIX-SLIP ②（英語まじり・打ち間違い 1 か所・モードを切り替えて）", "MIX-SLIP ② (With English, one slip, switching modes)"], "c3_postsmix2": ["POST-MIX ②（投稿・英語まじり・モードを切り替えて）", "POST-MIX ② (Posts with English, switching modes)"], "c3_postsmixslip2": ["POST-MIX-SLIP ②（投稿・英語まじり・打ち間違いあり・モードを切り替えて）", "POST-MIX-SLIP ② (Posts with English, slips, switching modes)"], "c3_en": ["EN（英文）", "EN (English)"], "c3_enslip": ["EN-SLIP（英文・打ち間違い 1 か所）", "EN-SLIP (English, one slip)"], "c3_postsen": ["POST-EN（投稿・英語）", "POST-EN (Posts, English)"], "c3_postsenslip": ["POST-EN-SLIP（投稿・英語・打ち間違い 1 か所）", "POST-EN-SLIP (Posts, English, one slip)"]});
+Object.assign(T.setShort, {"c3_mixArun": ["MIX-A-RUN", "MIX-A-RUN"], "c3_mixBrun": ["MIX-B-RUN", "MIX-B-RUN"], "c3_mixCrun": ["MIX-C-RUN", "MIX-C-RUN"], "c3_mixsliprun": ["MIX-SLIP-RUN", "MIX-SLIP-RUN"], "c3_postsmixrun": ["POST-MIX-RUN", "POST-MIX-RUN"], "c3_postsmixsliprun": ["POST-MIX-SLIP-RUN", "POST-MIX-SLIP-RUN"]});
+Object.assign(T.setNames, {"c3_mixArun": ["MIX-A-RUN（英語まじり・紛れが少ない文・空白なし）", "MIX-A-RUN (With English, little ambiguity, no spaces)"], "c3_mixBrun": ["MIX-B-RUN（英語まじり・ほどほど・空白なし）", "MIX-B-RUN (With English, some ambiguity, no spaces)"], "c3_mixCrun": ["MIX-C-RUN（英語まじり・紛れが多い文・空白なし）", "MIX-C-RUN (With English, much ambiguity, no spaces)"], "c3_mixsliprun": ["MIX-SLIP-RUN（英語まじり・打ち間違い 1 か所・空白なし）", "MIX-SLIP-RUN (With English, one slip, no spaces)"], "c3_postsmixrun": ["POST-MIX-RUN（投稿・英語まじり・空白なし）", "POST-MIX-RUN (Posts with English, no spaces)"], "c3_postsmixsliprun": ["POST-MIX-SLIP-RUN（投稿・英語まじり・打ち間違いあり・空白なし）", "POST-MIX-SLIP-RUN (Posts with English, slips, no spaces)"]});
+Object.assign(T, {
+  navTests: ["試験の一覧", "Tests"], navHow: ["測り方と判定", "How it is measured"],
+  title: ["IME 変換精度の比較", "Conversion accuracy of input methods"],
+  lead1: ["計測用アプリケーションから各 IME に同一のキー入力を送信し、確定された文を正解の文と比較しました。試験は入力方法によって区分に分かれています。区分をまたいだ合算は行っていません。", "A measuring application sent the same keys to every input method, and the committed text was compared with the correct sentence. Tests are grouped by how they are typed; groups are not added together."],
+  lead2: ["正解率は、正解の文と完全に一致した文に、表記の違いのみの文を加えた割合です。英語の区分は、完全に一致した文のみを正解としています。", "Accuracy is the share of sentences that match exactly, plus those that differ only in notation. In English, only exact matches count."],
+  byGroup: ["区分ごとの結果", "Results per group"],
+  kindCommon: ["共通の試験", "Tests for every input method"], kindSome: ["対応する IME のみの試験", "Tests for the input methods that support them"], kindLive: ["ライブ変換をオンにした計測", "Measured with live conversion on"],
+  g_ja: ["日本語", "Japanese"], g_mix: ["英語まじり・空白で区切って入力", "Japanese with English, spaces around English words"], g_mixrun: ["英語まじり・区切らずに入力", "Japanese with English, typed without spaces"], g_en: ["英語", "English"], g_live: ["日本語（ライブ変換あり）", "Japanese, live conversion"],
+  m_ja: ["ローマ字を区切らずに入力", "Romaji typed without breaks"], m_mix: ["英単語の前後に空白を入れ、入力モードは切り替えずに入力", "English words set off by spaces, without switching modes"], m_mixrun: ["空白を入れず、入力モードも切り替えずに続けて入力", "No spaces and no mode switch"], m_en: ["英文をそのまま入力", "English typed as is"], m_live: ["ライブ変換をオンにして入力し、変換キーを押さずに確定", "Live conversion on; committed without the convert key"],
+  nTests: ["{0} 試験・{1} 文", "{0} tests, {1} sentences"], graph: ["グラフ", "Chart"], tableV: ["表", "Table"],
+  legX: ["完全一致", "Exact"], legA: ["表記の違いのみ（ここまでが正解率）", "Notation only (accuracy ends here)"], legB: ["語の違いを含むが文として自然", "Other words, reads naturally"], legCI: ["正解率の 95% 信頼区間", "95% interval of accuracy"],
+  tieBadge: ["1 位と差なし", "No difference from first"], perTest: ["試験ごとの結果", "Per test"],
+  colExact: ["完全一致", "Exact"], colFair: ["正解率", "Accuracy"], colCI: ["95% 信頼区間", "95% interval"], colLen: ["語の違いを含む", "With other words"], colCer: ["文字誤り率", "Character error rate"], colDate: ["計測日時", "Measured"],
+  imesTitle: ["IME ごとの総評", "Per input method"], anaTitle: ["詳しい分析", "More analysis"],
+  ana_levels: ["紛れの多さと正解率", "Accuracy by ambiguity"], ana_explore: ["条件を選んで比較する", "Compare by your own choice"], ana_sets: ["試験ごとの正解率の一覧", "Accuracy per test, all at once"], ana_old: ["過去の結果", "Earlier results"],
+  condTitle: ["計測条件", "Conditions"], colEngine: ["変換エンジン", "Conversion engine"], colPeriod: ["計測期間", "Measured"],
+  condLearn: ["学習機能", "Learning"], condLearnV: ["全 IME で無効", "Off in every input method"], condLive: ["ライブ変換", "Live conversion"], condLiveV: ["無効（ライブ変換の区分を除く）", "Off (except in the live conversion group)"],
+  condOther: ["その他の設定", "Other settings"], condOtherV: ["各 IME の既定値", "Each input method's defaults"], verAdded2: ["* インストール記録による値", "* From the install records"],
+  crumbTop: ["結果", "Results"], tInput: ["入力方法", "Typed as"], tKeys: ["送信するキーの例", "Keys sent, for example"], tRows: ["文の数", "Sentences"], tImes: ["計測した IME", "Input methods measured"],
+  nRows: ["{0} 文", "{0}"], nImes: ["{0} 種", "{0}"], accTitle: ["正解率", "Accuracy"], liveSub: ["ライブ変換あり", "With live conversion"],
+  sigTitle2: ["有意差", "Significance"], sigNote2: ["McNemar 検定（同じ文での比較）、有意水準 5%。行の IME から見た結果。", "McNemar test on the same sentences, 5% level, read from the row's input method."],
+  sigHi: ["高", "Hi"], sigLo: ["低", "Lo"], sigHiL: ["有意に高い", "significantly higher"], sigLoL: ["有意に低い", "significantly lower"], sigNoL: ["有意差なし", "no significant difference"],
+  sigTip: ["{0} のみ正解 {1} 文、{2} のみ正解 {3} 文、p = {4}", "Only {0} right: {1}; only {2} right: {3}; p = {4}"],
+  sentsTitle: ["文ごとの出力", "Outputs sentence by sentence"], f_all: ["すべての文", "All"], f_bad: ["誤りを含む文", "With an error"], f_diff: ["結果が分かれた文", "Where results differ"],
+  shownN: ["{0} 文（全 {1} 文中）", "{0} of {1} sentences"], more: ["さらに表示", "Show more"],
+  vx: ["完全一致", "Exact"], vA: ["表記の違い", "Notation"], vB: ["語の違い・自然", "Other words, natural"], vC: ["誤り", "Error"], vq: ["未判定", "Not judged"],
+  testsLead: ["試験は入力方法によって区分に分かれています。打ち間違いを含む試験では、1 文につき最大 1 か所です。", "Tests are grouped by how they are typed. Tests with slips have at most one slip a sentence."],
+  radarTitle: ["日本語の試験ごとの正解率", "Accuracy per Japanese test"], radarBest: ["各試験の最高値", "Best per test"],
+  scoresTitle2: ["試験ごとの成績", "Scores per test"], ciLine: ["線は 95% 信頼区間", "line: 95% interval"], othersLbl: ["他の IME", "Other input methods"],
+  rankOf: ["正解率 {0}（{1} 種中 {2} 位）", "accuracy {0} ({2} of {1})"],
+  onlyTitle: ["この IME のみが誤った文", "Sentences only this input method got wrong"], onlyNote: ["日本語の区分で、他の IME がすべて正解し、この IME のみが誤った文（全 {0} 文）", "Japanese group: every other input method right, this one wrong ({0} in all)"],
+  kindsMeasured: ["計測した区分", "Groups measured"], liveName: ["（ライブ変換）", " (live conversion)"],
+  pointRank: ["{0}：正解率 {1}（{3} 種中 {2} 位{4}）", "{0}: accuracy {1} ({2} of {3}{4})"],
+  pointStrong: ["中央値より高い試験：{0}", "Above the median: {0}"], pointWeak: ["中央値より低い試験：{0}", "Below the median: {0}"],
+  pointsNote: ["数値から自動で作成。", "Written from the numbers alone."],
+  how: ["各文のローマ字を同じ手順で入力し、確定された文字を記録しました。正解の文と異なる出力は、IME 名を伏せた状態で言語モデルが判定しました。判定は、表記の違いのみ（A）、語の違いを含むが文として自然（B）、誤り（C）の 3 種類です。正解率は完全一致と A の合計です。漢数字と算用数字の違いは完全一致として扱いました。閉じ括弧の自動入力による差は採点に含めていません。", "Each sentence's romaji was typed the same way and the committed text recorded. Outputs that differ from the correct sentence were judged by a language model without input method names: notation only (A), other words that read naturally (B), or error (C). Accuracy is exact plus A. Kanji and Arabic numerals count as exact. Closing brackets added automatically are not scored."],
+  levelsNote: ["A：紛れが少ない文、B：紛れがほどほどの文、C：紛れが多い文。", "A: little ambiguity, B: some, C: much."],
+});
+Object.assign(T, {
+  dotTitle: ["試験ごとの正解率", "Accuracy per test"], dotNote: ["点 1 つが IME 1 つ。色と形で区別。", "One mark per input method, told apart by color and shape."],
+  overview: ["試験ごとの正解率の表", "Accuracy per test, as a table"], overviewNote: ["試験ごとの正解率（英語は完全に一致した文の割合）。棒の長さは 0–100 %。", "Accuracy per test (English: exact sentences). Bar length: 0–100%."],
+  typesTitle: ["区分ごとの正解率", "Accuracy per group"], typesNote: ["同じ種類のモードどうしの比較。全試験の文をまとめた正解率（英語は完全に一致した文の割合）と 95% 信頼区間。", "Input methods measured on every test of the group. Accuracy over all its sentences (English: exact sentences), with 95% intervals. \"=\": no difference from the first (McNemar test)."],
+  segX: ["完全一致", "Exact"], segA: ["＋表記の違い（A）", "+ notation (A)"], segB: ["＋語の違いを含むが自然（B）", "+ other words, natural (B)"],
+  fair: ["正解率（完全一致＋表記の違い）", "Accuracy (exact + notation)"], fairShort: ["正解率", "Accuracy"],
+  ci: ["右の数値は正解率（完全一致＋A）、ひげは 95% 信頼区間。棒のない部分は C。", "The number is accuracy (exact + A); whiskers are its 95% interval. The rest of the track is C."],
+  levelsTitle: ["紛れの多さと正解率", "Accuracy by ambiguity"], exTitle: ["条件を選んで比較する", "Compare by your own choice"],
+  exNote: ["見方、試験、IME を選ぶと、グラフが変わります。", "Pick a view, tests and input methods; the chart follows."],
+  ex_scatter: ["2 つの試験で比較", "Two tests against each other"], ex_oneSet: ["1 つの試験の順位", "One test, ranked"], ex_pair: ["2 つの IME の差", "Two input methods, test by test"],
+  exPairNote: ["{0} − {1}（正解率）。濃い棒と「*」は差あり（McNemar 検定、p < 0.05）。", "{0} minus {1} (accuracy). Dark bars and \"*\": a difference (McNemar test, p < 0.05)."],
+  exact: ["完全一致 %", "Exact %"], plusB: ["語の違いを含む %", "With other words %"], n: ["文の数", "Sentences"],
+  imeScores: ["試験ごとの成績", "Scores per test"], imeSets: ["試験ごとの正解率（他の IME との比較）", "Accuracy per test, against the others"],
+  rankCol: ["順位", "Rank"], medianCol: ["全 IME の中央値", "Median of all"], meant: ["正解の文", "Correct sentence"],
+  sigTitle: ["有意差（McNemar 検定、同じ文での比較）", "Significance (McNemar test on the same sentences)"],
+  sigNote: ["行の IME のみ正解した文の数 − 列の IME のみ正解した文の数。▲▼ は有意差あり（p < 0.05）、― は差なし。", "Sentences only the row's input method got right minus those only the column's got right. ▲▼ significant (p < 0.05), ― no difference."],
+  verified: ["メンテナーによる計測", "measured by the maintainers"],
+});
+Object.assign(T, {
+  viewLabel: ["結果の種類", "Results"], viewNormal: ["通常入力", "Normal input"], viewLive: ["ライブ変換", "Live conversion"],
+  mode_jp: ["日本語だけのモード", "Japanese-only modes"], mode_mm: ["日本語と英語をまとめて入力できるモード", "Modes for Japanese and English together"], mode_en: ["英語だけのモード（参考）", "English-only mode (for reference)"],
+  modeDesc_jp: ["日本語の入力専用のモードどうしの比較。このモードがない IME は参考として表示。", "Modes made for Japanese only, compared with each other. Input methods without such a mode are shown for reference."],
+  modeDesc_mm: ["切り替えずに日本語と英語を入力できるモードどうしの比較。", "Modes that take Japanese and English without switching, compared with each other."],
+  liveMmNote: ["TEKITO（Mix）はライブ変換での計測なし。", "TEKITO (Mix) not measured with live conversion."],
+  enOnlyNote: ["英語だけのモード（TEKITO（Auto））は比較の対象がないため、TEKITO のページに参考として掲載。", "The English-only mode (TEKITO (Auto)) has nothing to be compared with; it is on TEKITO's page for reference."],
+  refHead_jp: ["参考：日本語だけのモードがない IME", "For reference: input methods without a Japanese-only mode"], refHead_mm: ["参考", "For reference"], refShort: ["参考", "For reference"], otherRef: ["参考", "For reference"],
+  refBadge: ["参考", "reference"], modeJa: ["日本語", "Japanese"],
+  notInView: ["この試験は、この種類の結果では計測していません。", "This test was not measured for these results."],
+  pointRef: ["{0}：正解率 {1}（参考）", "{0}: accuracy {1} (reference)"], refOf: ["正解率 {0}（参考）", "accuracy {0} (reference)"],
+  howModes: ["入力モードは、日本語だけのモード、日本語と英語をまとめて入力できるモード、英語だけのモードに分け、同じ種類のモードどうしで比較しました。ライブ変換をオンにした結果は、通常入力の結果と分けて掲載しています。", "Input modes are split into Japanese-only modes, modes for Japanese and English together, and English-only modes, and compared only within the same kind. Results with live conversion on are shown apart from normal input."],
+  imeExtra: ["参考：比較の対象外のモード", "For reference: modes outside the comparison"], imeExtraNote: ["比較の対象がないモードの結果。", "Results of modes with nothing to be compared with."],
+});
+const EXAMPLE = { ja: "okutteokimashita.", mix: "kono pc haugokigaosoi.", mixrun: "konopchaugokigaosoi.", en: "I sent the email.", live: "okutteokimashita." };
+// Only what is published or checked; "—" where nothing is.
+const ENGINE = {
+  "TEKITO": ["独自の LSTM（AI モデルは無効）", "Own LSTM (AI model off)"], "shunti IME": ["独自の AI モデル（shuntelligence）", "Own AI model (shuntelligence)"],
+  "Microsoft IME": ["非公開", "Not published"], "Copilot Keyboard": ["非公開", "Not published"], "Google 日本語入力": ["非公開", "Not published"],
+  "Beki IME": ["独自（zenz は既定で無効）", "Own (zenz off by default)"], "Meltype": ["Mozc、zenz（既定で有効）", "Mozc with zenz (on by default)"],
+  "Mozc": ["Mozc", "Mozc"], "Mozkey": ["Mozc（Zenz ライブ補正は既定で無効）", "Mozc (Zenz live correction off by default)"] };
 const PRINT = new URLSearchParams(location.search).has("print");
 let saved = null;
 try { saved = localStorage.getItem("lang"); } catch (e) {}
@@ -389,9 +581,9 @@ function scoreTable(set) {
 function condTable(set) {
   let h = `<div class="scroll"><table class="conds"><tr><th>${t("ime")}</th><th>${t("version")}</th><th>${t("learning")}</th><th>${t("measured")}</th></tr>`;
   for (const s of set.systems) {
-    h += `<tr><td>${esc(s.name)}</td><td>${esc(s.version)}</td><td>${esc(s.learning)}</td><td>${esc(s.date)} · ${s.verified ? t("verified") : t("community")}</td></tr>`;
+    h += `<tr><td>${esc(s.name)}</td><td>${esc(s.version)}${s.versionAdded ? "*" : ""}</td><td>${esc(s.learning)}</td><td>${esc(s.date)} · ${s.verified ? t("verified") : t("community")}</td></tr>`;
   }
-  return h + "</table></div>";
+  return h + "</table></div>" + (set.systems.some(s => s.versionAdded) ? `<p class="note">${t("versionAdded")}</p>` : "");
 }
 
 function sigTable(set) {
@@ -508,12 +700,16 @@ const PIME = new URLSearchParams(location.search).get("ime") || "";
 // Fixed identity per input method (overview order): a color and a shape, so
 // print in black and white still tells them apart.
 const COLORS = ["#0072B2", "#D55E00", "#009E73", "#CC79A7", "#56B4E9", "#E69F00", "#6A3D9A", "#882255", "#999933", "#44AA99"];
-const SHAPES = ["circle", "square", "triangle", "diamond", "cross", "tri-down", "star", "ring", "square", "triangle"];
+const SHAPES = ["circle", "square", "triangle", "diamond", "cross", "tri-down", "star", "ring", "square", "plus"];
 function ident(name) {
   // Live conversion rows are left out of the comparisons, so they get no slot of their own.
   // Known input methods keep their slot on every page; others follow.
   const known = ["Beki IME", "Copilot Keyboard", "Google 日本語入力", "Meltype", "Microsoft IME", "Mozc", "TEKITO", "shunti IME"];
-  const others = DATA.overview.rows.filter(r => !r.name.includes("(live)") && !known.includes(r.name)).map(r => r.name);
+  const others = [...new Set(DATA.overview.rows.map(r => baseIme(r.name)))].filter(n => !known.includes(n)).sort();
+  name = name.replace(/ \(live\)$/, "");
+  // Another mode of a known input method (TEKITO Mix): its color, an open star.
+  const mode = known.find(k => name.startsWith(k + " "));
+  if (mode) return { color: COLORS[known.indexOf(mode)], shape: "ostar" };
   const i = Math.max(0, known.includes(name) ? known.indexOf(name) : known.length + others.indexOf(name));
   return { color: COLORS[i % COLORS.length], shape: SHAPES[i % SHAPES.length] };
 }
@@ -527,6 +723,8 @@ function mark(x, y, name, size, extra) {
     case "diamond": return `<polygon points="${xy(0, -s * 1.3)} ${xy(s * 1.3, 0)} ${xy(0, s * 1.3)} ${xy(-s * 1.3, 0)}" fill="${color}" ${a}/>`;
     case "cross": return `<path d="M${xy(-s, -s)}L${xy(s, s)}M${xy(-s, s)}L${xy(s, -s)}" stroke="${color}" stroke-width="2.5" ${a}/>`;
     case "star": return `<polygon points="${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(k => { const r = k % 2 ? s * 0.5 : s * 1.3, an = -Math.PI / 2 + k * Math.PI / 5; return xy(r * Math.cos(an), r * Math.sin(an)); }).join(" ")}" fill="${color}" ${a}/>`;
+    case "ostar": return `<polygon points="${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(k => { const r = k % 2 ? s * 0.5 : s * 1.3, an = -Math.PI / 2 + k * Math.PI / 5; return xy(r * Math.cos(an), r * Math.sin(an)); }).join(" ")}" fill="none" stroke="${color}" stroke-width="1.5" ${a}/>`;
+    case "plus": return `<path d="M${xy(-s * 1.2, 0)}L${xy(s * 1.2, 0)}M${xy(0, -s * 1.2)}L${xy(0, s * 1.2)}" stroke="${color}" stroke-width="3" ${a}/>`;
     case "ring": return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${s}" fill="none" stroke="${color}" stroke-width="2.5" ${a}/>`;
     default: return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${s}" fill="${color}" ${a}/>`;
   }
@@ -536,74 +734,68 @@ const cmpRows = () => DATA.overview.rows.filter(r => !r.name.includes("(live)"))
 const setLabel = n => (T.setShort[n] || T.setShort[DATA.sets[n].kind] || [n, n])[lang];
 const median = a => { const b = [...a].sort((x, y) => x - y), m = b.length >> 1; return b.length ? (b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2) : null; };
 
-// Ranks per kind of text: rows right over all of its sets, 95% interval, and
-// "tie" for an input method McNemar cannot tell from the first.
-function typeRanks(only) {
-  const groups = { ja: "groupJa", mix: "groupMix", mixrun: "groupMixRun", mix2: "groupMix2", en: "groupEn" };
+// Ranks per group, for the PDFs: each view, each mode kind, each kind of test.
+function typeRanks() {
   let h = "";
-  const R = span(Object.keys(groups).flatMap(g => DATA.types && DATA.types[g] ? DATA.types[g].systems.flatMap(e => [e.lo, e.hi, e.exact, e.lenient]) : []), "types");
-  for (const [g, key] of Object.entries(groups)) {
-    const ty = DATA.types && DATA.types[g];
-    if (!ty || !ty.systems.length) continue;
-    const W = 520, row = 26, top = 6, left = 140, right = 44, H = top + ty.systems.length * row + 22;
-    const xs = v => left + (W - left - right) * (clamp(v, R) - R[0]) / (R[1] - R[0]);
-    let s = ticks(R).map(v => `<line x1="${xs(v)}" y1="${top}" x2="${xs(v)}" y2="${H - 20}" stroke="var(--grid)"/><text x="${xs(v)}" y="${H - 6}" class="tick" text-anchor="middle">${v}</text>`).join("");
-    ty.systems.forEach((e, i) => {
-      const y = top + i * row + row / 2, hl = only && only !== e.name;
-      s += `<g opacity="${hl ? 0.35 : 1}"><text x="${left - 10}" y="${y + 4}" text-anchor="end" class="lbl">${esc(e.name)}</text>
-        ${e.lenient != null ? `<rect x="${xs(R[0])}" y="${y - 7}" width="${(xs(e.lenient) - xs(R[0])).toFixed(1)}" height="14" rx="3" fill="var(--seg-b)"/><rect x="${xs(R[0])}" y="${y - 7}" width="${(xs(e.fair) - xs(R[0])).toFixed(1)}" height="14" rx="3" fill="var(--surface)"/>` : ""}
-        ${[[e.fair, 0.6], [e.exact, 1]].filter(([v]) => v != null).map(([v, o]) => `<rect x="${xs(R[0])}" y="${y - 7}" width="${(xs(v) - xs(R[0])).toFixed(1)}" height="14" rx="3" fill="${ident(e.name).color}" fill-opacity="${o}"/>`).join("")}
-        <line x1="${xs(e.lo).toFixed(1)}" x2="${xs(e.hi).toFixed(1)}" y1="${y}" y2="${y}" stroke="var(--ink)" stroke-width="1.5"/>
-        <text x="${W - right + 6}" y="${y + 4}" class="val">${e.fair.toFixed(1)}${e.tie && i ? " =" : ""}</text></g>`;
-    });
-    h += `<div class="tycol"><h3>${t(key)} <span class="note">(${ty.sets.map(setLabel).join(", ")})</span></h3><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${t(key)}">${s}</svg></div>`;
+  for (const v of ["normal", "live"]) {
+    const gs = groupsIn(v);
+    if (!gs.length) continue;
+    h += `<h3 class="sub">${t(v === "live" ? "viewLive" : "viewNormal")}</h3><div class="types">${gs.map(g => `<div class="tycol"><h3>${esc(t("mode_" + g.mode) + "・" + t("g_" + g.test))}</h3>
+      ${bars(g.systems.map((e, i) => Object.assign({}, e, { tie: i > 0 && e.tie })))}${refBlock(g, bars(g.ref, true))}</div>`).join("")}</div>`;
   }
-  return h ? `<h2>${t("typesTitle")}</h2><div class="card">${zoomSw("types")}<p class="note">${t("typesNote")}</p>${segKey()}<div class="types">${h}</div></div>` : "";
+  return h ? `<h2>${t("typesTitle")}</h2><div class="card"><p class="note">${t("typesNote")}</p>${legend2()}${h}</div>` : "";
 }
 
-// One row per set, one mark per input method; the one asked for drawn on top.
-function dotPlot(only) {
-  const ov = DATA.overview;
-  const W = 640, row = PRINT ? (ov.sets.length > 12 ? 15 : 18) : (only ? 20 : 22), top = 8, left = 130, right = 16, H = top + ov.sets.length * row + 26;
-  // Always 0–100: the rows are read against each other (which sets are hard).
+// One row per set, one mark per mode, per mode kind; the input method asked for drawn on top.
+function dotChart(title, sets, names, only) {
+  const rows = names.map(rowOf).filter(Boolean), mine = r => only && baseIme(r.name) === only;
+  const W = 640, row = PRINT ? 15 : (only ? 20 : 22), top = 8, left = 130, right = 16, H = top + sets.length * row + 26;
   const xs = v => left + (W - left - right) * v / 100;
   let s = [0, 25, 50, 75, 100].map(v => `<line x1="${xs(v)}" y1="${top}" x2="${xs(v)}" y2="${H - 22}" stroke="var(--grid)"/><text x="${xs(v)}" y="${H - 8}" class="tick" text-anchor="middle">${v}</text>`).join("");
-  ov.sets.forEach((n, i) => {
+  sets.forEach((n, i) => {
     const y = top + i * row + row / 2;
     s += `<text x="${left - 8}" y="${y + 4}" text-anchor="end" class="lbl">${esc(setLabel(n))}</text><line x1="${xs(0)}" x2="${xs(100)}" y1="${y}" y2="${y}" stroke="var(--grid)" stroke-dasharray="2 3"/>`;
-    const rows = cmpRows().filter(r => r.values[n] != null).sort((a, b) => (a.name === only) - (b.name === only));
-    for (const r of rows) {
-      const dim = only && r.name !== only ? 'opacity="0.3"' : "";
-      s += mark(xs(r.values[n]), y, r.name, only && r.name === only ? 6 : 4.5, `${dim} class="dot" data-tip="${esc(r.name)} · ${esc(setLabel(n))}: ${r.values[n].toFixed(1)}"`);
-    }
+    for (const r of rows.filter(r => r.values[n] != null).sort((a, b) => mine(a) - mine(b)))
+      s += mark(xs(r.values[n]), y, r.name, mine(r) ? 6 : 4.5, `${only && !mine(r) ? 'opacity="0.3"' : ""} class="dot" data-tip="${esc(dispName(r.name))} · ${esc(setLabel(n))}: ${r.values[n].toFixed(1)}"`);
   });
-  const legend = cmpRows().filter(r => ov.sets.some(n => r.values[n] != null)).map(r => `<span class="lg"><svg width="14" height="14" viewBox="0 0 14 14">${mark(7, 7, r.name, 4.5)}</svg>${esc(r.name)}</span>`).join("");
-  const card = `<div class="card"><p class="note">${t("dotNote")}</p><div class="legend">${legend}</div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${t("dotTitle")}">${s}</svg></div>`;
+  const legend = rows.map(r => `<span class="lg"><svg width="14" height="14" viewBox="0 0 14 14">${mark(7, 7, r.name, 4.5)}</svg>${esc(dispName(r.name))}</span>`).join("");
+  return `<h3>${esc(title)}</h3><div class="legend">${legend}</div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)}">${s}</svg>`;
+}
+function dotPlot(only) {
+  const gs = groupsIn("normal"), jp = gs.find(g => g.mode === "jp"), mm = gs.filter(g => g.mode === "mm");
+  let h = "";
+  if (jp) h += dotChart(t("mode_jp"), jp.sets, jp.systems.concat(jp.ref).map(e => e.name), only);
+  if (mm.length) h += dotChart(t("mode_mm"), [...new Set(mm.flatMap(g => g.sets))], [...new Set(mm.flatMap(g => g.systems.map(e => e.name)))], only);
+  if (!h) return "";
+  const card = `<div class="card"><p class="note">${t("dotNote")}</p>${h}</div>`;
   return only ? card : `<h2>${t("dotTitle")}</h2>${card}`;
 }
 
-// Cycle 3 sets of three ambiguity levels (A, B, C): one line per input method.
+// The three ambiguity levels (A, B, C): one line per mode, per group.
 function levels(only) {
-  const pre = DATA.current || "";
-  const groups = [["groupJa", ["jaA", "jaB", "jaC"]], ["groupMix", ["mixA", "mixB", "mixC"]], ["groupMixRun", ["mixArun", "mixBrun", "mixCrun"]], ["groupMix2", ["mixA2", "mixB2", "mixC2"]]].map(([g, ns]) => [g, ns.map(n => pre + n)]).filter(([, ns]) => ns.every(n => DATA.overview.sets.includes(n)));
-  if (!groups.length) return "";
+  const pre = DATA.current || "", gs = groupsIn("normal");
+  const charts = [["jp", "ja", ["jaA", "jaB", "jaC"]], ["mm", "ja", ["jaA", "jaB", "jaC"]], ["mm", "mix", ["mixA", "mixB", "mixC"]], ["mm", "mixrun", ["mixArun", "mixBrun", "mixCrun"]]]
+    .map(([m, te, ns]) => { const g = gs.find(x => x.mode === m && x.test === te); return g ? { g, ns: ns.map(n => pre + n), names: g.systems.concat(g.ref).map(e => e.name) } : null; })
+    .filter(c => c && c.ns.every(n => DATA.overview.sets.includes(n)));
+  if (!charts.length) return "";
+  const vals = charts.flatMap(c => c.names.flatMap(nm => c.ns.map(n => (rowOf(nm) || { values: {} }).values[n])));
+  const R = span(vals, "levels");
   let h = "";
-  const R = span(groups.flatMap(([, ns]) => cmpRows().flatMap(row => ns.map(n => row.values[n]))), "levels");
-  for (const [g, ns] of groups) {
+  for (const c of charts) {
     const W = 300, H = 170, l = 34, r = 12, tp = 10, b = 24;
     const xs = i => l + (W - l - r) * i / 2, ys = v => tp + (H - tp - b) * (1 - (clamp(v, R) - R[0]) / (R[1] - R[0]));
     let s = ticks(R).filter((v, i, a) => a.length <= 6 || i % 2 === 0).map(v => `<line x1="${l}" x2="${W - r}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--grid)"/><text x="${l - 4}" y="${ys(v) + 3}" class="tick" text-anchor="end">${v}</text>`).join("");
-    s += ["A", "B", "C"].map((c, i) => `<text x="${xs(i)}" y="${H - 6}" class="tick" text-anchor="middle">${c}</text>`).join("");
-    for (const row of cmpRows()) {
-      if (!ns.every(n => row.values[n] != null)) continue;
-      const dim = only && row.name !== only ? 'opacity="0.3"' : "";
-      s += `<polyline points="${ns.map((n, i) => `${xs(i)},${ys(row.values[n]).toFixed(1)}`).join(" ")}" fill="none" stroke="${ident(row.name).color}" stroke-width="2" ${dim}/>`;
-      s += ns.map((n, i) => mark(xs(i), ys(row.values[n]), row.name, 3.5, dim)).join("");
+    s += ["A", "B", "C"].map((x, i) => `<text x="${xs(i)}" y="${H - 6}" class="tick" text-anchor="middle">${x}</text>`).join("");
+    for (const nm of c.names) {
+      const row = rowOf(nm);
+      if (!row || !c.ns.every(n => row.values[n] != null)) continue;
+      const dim = only && baseIme(nm) !== only ? 'opacity="0.3"' : "";
+      s += `<polyline points="${c.ns.map((n, i) => `${xs(i)},${ys(row.values[n]).toFixed(1)}`).join(" ")}" fill="none" stroke="${ident(nm).color}" stroke-width="2" ${dim}/>`;
+      s += c.ns.map((n, i) => mark(xs(i), ys(row.values[n]), nm, 3.5, dim)).join("");
     }
-    h += `<div class="tycol"><h3>${t(g)}</h3><svg viewBox="0 0 ${W} ${H}">${s}</svg></div>`;
+    h += `<div class="tycol"><h3>${esc(t("mode_" + c.g.mode) + "・" + t("g_" + c.g.test))}</h3><div class="legend">${c.names.map(nm => `<span class="lg"><svg width="14" height="14" viewBox="0 0 14 14">${mark(7, 7, nm, 4.5)}</svg>${esc(dispName(nm))}</span>`).join("")}</div><svg viewBox="0 0 ${W} ${H}">${s}</svg></div>`;
   }
-  const legend = cmpRows().filter(row => groups.some(([, ns]) => ns.every(n => row.values[n] != null))).map(r => `<span class="lg"><svg width="14" height="14" viewBox="0 0 14 14">${mark(7, 7, r.name, 4.5)}</svg>${esc(r.name)}</span>`).join("");
-  return `<h2>${t("levelsTitle")}</h2><div class="card">${zoomSw("levels")}<p class="note">${t("levelsNote")}</p>${only ? "" : `<div class="legend">${legend}</div>`}<div class="types levels">${h}</div></div>`;
+  return `<h2>${t("levelsTitle")}</h2><div class="card">${zoomSw("levels")}<p class="note">${t("levelsNote")}</p><div class="types levels">${h}</div></div>`;
 }
 
 // When and where the results were measured: dates, Windows builds, learning.
@@ -620,59 +812,11 @@ function imeList() {
 }
 
 // One input method: what the numbers say, written from the numbers only.
-function imePage(slug) {
-  const r = DATA.overview.rows.find(x => DATA.slugs[x.name] === slug);
-  if (!r) return `<p>${esc(slug)}?</p>`;
-  const sets = DATA.overview.sets.filter(n => r.values[n] != null);
-  const sys = sets.map(n => DATA.sets[n].systems.find(x => x.bundle === r.bundles[n] && Math.abs(x.fair - r.values[n]) < 1e-9)).filter(Boolean);
-  const versions = [...new Set(sys.map(s => s.version).filter(Boolean))].join(", ");
-  const dates = [...new Set(sys.map(s => s.date.slice(0, 10)))].sort();
-  const learning = [...new Set(sys.map(s => s.learning))].join(", ");
-  // Points: rank per kind of text, then the sets furthest above and below the median.
-  const pts = [];
-  for (const [g, key] of [["ja", "groupJa"], ["mix", "groupMix"], ["mixrun", "groupMixRun"], ["mix2", "groupMix2"], ["en", "groupEn"]]) {
-    const ty = DATA.types && DATA.types[g];
-    const i = ty ? ty.systems.findIndex(e => e.name === r.name) : -1;
-    if (i < 0) continue;
-    const e = ty.systems[i];
-    pts.push(fmt("pointRank", t(key), e.fair.toFixed(1), i + 1, ty.systems.length, i === 0 ? "" : (lang ? ", " : "、") + (e.tie ? t("tieFirst") : t("belowFirst"))));
-  }
-  const rows = sets.map(n => {
-    const all = cmpRows().map(x => x.values[n]).filter(v => v != null);
-    const rank = 1 + all.filter(v => v > r.values[n]).length, med = median(all);
-    const s = DATA.sets[n].systems.find(x => x.bundle === r.bundles[n] && Math.abs(x.fair - r.values[n]) < 1e-9);
-    return { n, v: r.values[n], lo: s ? s.lo : null, hi: s ? s.hi : null, rank, of: all.length, med, d: r.values[n] - med, others: all.length - 1 };
-  });
-  const cmp = rows.filter(x => x.others > 0).sort((a, b) => b.d - a.d);
-  const strong = cmp.filter(x => x.d > 0).slice(0, 3), weak = cmp.filter(x => x.d < 0).slice(-3).reverse();
-  if (strong.length) pts.push(fmt("pointStrong", strong.map(x => `${setLabel(x.n)} (+${x.d.toFixed(1)})`).join(", ")));
-  if (weak.length) pts.push(fmt("pointWeak", weak.map(x => `${setLabel(x.n)} (${x.d.toFixed(1)})`).join(", ")));
-  const table = `<table class="scores"><tr><th>${t("set")}</th><th class="num">${t("fairShort")}</th><th class="num">95% CI</th><th class="num">${t("rankCol")}</th><th class="num">${t("medianCol")}</th></tr>${rows.map(x =>
-    `<tr><td>${esc(setLabel(x.n))}</td><td class="num">${x.v.toFixed(1)}</td><td class="num">${x.lo == null ? "" : x.lo.toFixed(1) + "–" + x.hi.toFixed(1)}</td><td class="num">${x.rank} / ${x.of}</td><td class="num">${x.med.toFixed(1)}</td></tr>`).join("")}</table>`;
-  // Examples: rows only this input method got wrong (C; every other one measured got them right).
-  const ex = [];
-  for (const n of sets) {
-    const set = DATA.sets[n], me = set.systems.find(x => x.bundle === r.bundles[n] && Math.abs(x.fair - r.values[n]) < 1e-9);
-    if (!me || set.systems.filter(o => !o.name.includes("(live)")).length < 2) continue;
-    for (const row of set.rows) {
-      const v = me.verdict[row.id];
-      if (v !== "C") continue;
-      if (set.systems.every(o => o === me || o.name.includes("(live)") || o.verdict[row.id] === "exact" || o.verdict[row.id] === "A")) { ex.push({ n, meant: row.meant, out: me.out[row.id] }); if (ex.filter(e => e.n === n).length >= 1) break; }
-    }
-  }
-  const exh = ex.filter(e => e.meant.length <= 60).slice(0, 4).map(e => `<tr><td>${esc(setLabel(e.n))}</td><td>${esc(e.meant)}</td><td>${esc(e.out)}</td></tr>`).join("");
-  const pdf = `report.${slug}.${lang ? "en" : "ja"}.pdf`;
-  return `<section class="imepage">
-    ${PRINT ? "" : `<div class="navrow"><a class="pdf" href="#">${t("back")}</a>${DATA.old ? "" : `<a class="pdf" href="${pdf}">${t("imePdf")}</a>`}</div>`}
-    <h1>${esc(r.name)}</h1>
-    <p class="lead">${t("version")}: ${esc(versions || "—")}</p>${envLine(sys)}
-    <h2>${t("points")}</h2><div class="card"><ul class="points">${pts.map(p => `<li>${p}</li>`).join("")}</ul><p class="note">${t("pointsNote")}</p></div>
-    ${(() => { const sc = `<h2>${t("imeScores")}</h2><div class="card"><div class="scroll">${table}</div></div>`, dp = `<h2>${t("imeSets")}</h2>${dotPlot(r.name)}`;
-       return PRINT ? `<div class="cols"><div>${sc}</div><div>${dp}</div></div>` : sc + dp; })()}
-    ${levels(r.name)}
-    ${exh ? `<h2>${t("examples")}</h2><div class="card"><div class="scroll"><table class="scores"><tr><th>${t("set")}</th><th>${t("meant")}</th><th>${esc(r.name)}</th></tr>${exh}</table></div></div>` : ""}
-  </section>`;
-}
+// One line on an input method's own page, where how it was measured needs saying.
+const IME_NOTES = {
+  "TEKITO": ["日本語モードは日本語だけのモード、Mix モードは日本語と英語をまとめて入力できるモード、Auto モードは英語だけのモードとして扱いました。",
+             "Its Japanese mode counts as a Japanese-only mode, Mix as a mode for Japanese and English together, and Auto as an English-only mode."],
+};
 function fmt(key, ...a) { return t(key).replace(/\{(\d)\}/g, (_, i) => a[+i]); }
 
 // --- Explore: the person picks a view, the sets and the input methods.
@@ -687,8 +831,8 @@ function explore() {
   let ctl = "";
   if (EX.view === "scatter") ctl = `${t("ex_x")} <select data-k="x">${opt(ov.sets, EX.x, setLabel)}</select> ${t("ex_y")} <select data-k="y">${opt(ov.sets, EX.y, setLabel)}</select>`;
   if (EX.view === "oneSet") ctl = `${t("set")} <select data-k="set">${opt(ov.sets, EX.set, setLabel)}</select>`;
-  if (EX.view === "pair") ctl = `<select data-k="a">${opt(rows.map(r => r.name), EX.a)}</select> − <select data-k="b">${opt(rows.map(r => r.name), EX.b)}</select>`;
-  const imes = EX.view === "pair" ? "" : `<div class="exim">${rows.map(r => `<label><input type="checkbox" data-ime="${esc(r.name)}"${EX.off.has(r.name) ? "" : " checked"}><svg width="12" height="12" viewBox="0 0 14 14">${mark(7, 7, r.name, 4.5)}</svg>${esc(r.name)}</label>`).join("")}</div>`;
+  if (EX.view === "pair") ctl = `<select data-k="a">${opt(rows.map(r => r.name), EX.a, dispName)}</select> − <select data-k="b">${opt(rows.map(r => r.name), EX.b, dispName)}</select>`;
+  const imes = EX.view === "pair" ? "" : `<div class="exim">${rows.map(r => `<label><input type="checkbox" data-ime="${esc(r.name)}"${EX.off.has(r.name) ? "" : " checked"}><svg width="12" height="12" viewBox="0 0 14 14">${mark(7, 7, r.name, 4.5)}</svg>${esc(dispName(r.name))}</label>`).join("")}</div>`;
   return `<h2>${t("exTitle")}</h2><div class="card" id="explore"><p class="note">${t("exNote")}</p><div class="exctl">${views}</div><div class="exctl">${ctl}</div>${imes}<div id="exchart">${exChart()}</div></div>`;
 }
 function exChart() {
@@ -701,11 +845,11 @@ function exChart() {
     let s = ticks(R).map(v => `<line x1="${xs(v)}" x2="${xs(v)}" y1="${tp}" y2="${H - b}" stroke="var(--grid)"/><line x1="${l}" x2="${W - r}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--grid)"/><text x="${xs(v)}" y="${H - b + 14}" class="tick" text-anchor="middle">${v}</text><text x="${l - 6}" y="${ys(v) + 3}" class="tick" text-anchor="end">${v}</text>`).join("");
     s += `<line x1="${xs(R[0])}" y1="${ys(R[0])}" x2="${xs(R[1])}" y2="${ys(R[1])}" stroke="var(--line)" stroke-dasharray="4 4"/>`;
     s += `<text x="${(l + W - r) / 2}" y="${H - 6}" class="lbl" text-anchor="middle">${esc(setLabel(EX.x))}</text><text x="12" y="${(tp + H - b) / 2}" class="lbl" text-anchor="middle" transform="rotate(-90 12 ${(tp + H - b) / 2})">${esc(setLabel(EX.y))}</text>`;
-    for (const p of pts) s += mark(xs(p.values[EX.x]), ys(p.values[EX.y]), p.name, 6, `class="dot" data-tip="${esc(p.name)}: ${p.values[EX.x].toFixed(1)} / ${p.values[EX.y].toFixed(1)}"`);
+    for (const p of pts) s += mark(xs(p.values[EX.x]), ys(p.values[EX.y]), p.name, 6, `class="dot" data-tip="${esc(dispName(p.name))}: ${p.values[EX.x].toFixed(1)} / ${p.values[EX.y].toFixed(1)}"`);
     return `${zoomSw("ex")}<svg viewBox="0 0 ${W} ${H}">${s}</svg>${pts.length ? "" : `<p class="note">${t("exNone")}</p>`}`;
   }
   if (EX.view === "oneSet") {
-    const set = DATA.sets[EX.set], sys = set.systems.filter(x => rows.some(r => r.bundles[EX.set] === x.bundle && Math.abs(r.values[EX.set] - x.fair) < 1e-9));
+    const set = DATA.sets[EX.set], sys = set.systems.filter(x => rows.some(r => r.systems[EX.set] === x.system));
     return sys.length ? chart(EX.set, Object.assign({}, set, { systems: sys }), "ex") : `<p class="note">${t("exNone")}</p>`;
   }
   // pair: the difference per set, A minus B, with whether McNemar sees it.
@@ -716,15 +860,15 @@ function exChart() {
   let s = [-50, -25, 0, 25, 50].map(v => `<line x1="${mid + v * sc}" x2="${mid + v * sc}" y1="${tp}" y2="${Hh - 22}" stroke="var(--grid)"/><text x="${mid + v * sc}" y="${Hh - 8}" class="tick" text-anchor="middle">${v > 0 ? "+" : ""}${v}</text>`).join("");
   sets.forEach((n, i) => {
     const d = A.values[n] - Bq.values[n], y = tp + i * row + row / 2, w = Math.max(-50, Math.min(50, d)) * sc;
-    const sa = DATA.sets[n].systems.find(x => x.bundle === A.bundles[n] && Math.abs(x.fair - A.values[n]) < 1e-9);
-    const sb = DATA.sets[n].systems.find(x => x.bundle === Bq.bundles[n] && Math.abs(x.fair - Bq.values[n]) < 1e-9);
+    const sa = DATA.sets[n].systems.find(x => x.system === A.systems[n]);
+    const sb = DATA.sets[n].systems.find(x => x.system === Bq.systems[n]);
     const p = sa && sb && DATA.sets[n].pairs ? DATA.sets[n].pairs[sa.system + "|" + sb.system] : null;
     const sig = p && p.p < 0.05;
     s += `<text x="${l + 62}" y="${y + 4}" class="lbl" text-anchor="end">${esc(setLabel(n))}</text>
       <rect x="${Math.min(mid, mid + w)}" y="${y - 7}" width="${Math.abs(w)}" height="14" rx="3" fill="${ident(d >= 0 ? A.name : Bq.name).color}" fill-opacity="${sig ? 0.9 : 0.35}"/>
       <text x="${d >= 0 ? mid + w + 4 : mid + w - 4}" y="${y + 4}" class="tick" text-anchor="${d >= 0 ? "start" : "end"}">${d > 0 ? "+" : ""}${d.toFixed(1)}${sig ? " *" : ""}</text>`;
   });
-  return `<p class="note">${fmt("exPairNote", esc(A.name), esc(Bq.name))}</p><svg viewBox="0 0 ${W} ${Hh}">${s}</svg>`;
+  return `<p class="note">${fmt("exPairNote", esc(dispName(A.name)), esc(dispName(Bq.name)))}</p><svg viewBox="0 0 ${W} ${Hh}">${s}</svg>`;
 }
 function wireExplore() {
   const box = document.getElementById("explore");
@@ -737,10 +881,286 @@ function wireExplore() {
   wireZoom();
 }
 
+// --- Screen pages (the redesign). Routes: "" results, #tests, #how, #set=NAME, #ime=SLUG, #levels, #explore, #all;
+// "live/" in front of a route shows the live conversion results.
+const GOODV = v => v === "exact" || v === "A";
+const isLive = n => / \(live\)$/.test(n);
+const baseIme = n => n.replace(/ \(live\)$/, "").replace(/ (Mix|Auto|Direct)$/, "");
+const baseName = baseIme;
+const modeOf = n => (n.replace(/ \(live\)$/, "").match(/ (Mix|Auto|Direct)$/) || [0, ""])[1];
+const multiMode = b => DATA.overview.rows.some(r => baseIme(r.name) === b && modeOf(r.name));
+// A mode name in brackets only for input methods with several modes: TEKITO（日本語）, TEKITO（Mix）.
+const dispName = n => { const b = baseIme(n), m = multiMode(b) ? (modeOf(n) || t("modeJa")) : ""; return m ? b + (lang ? ` (${m})` : `（${m}）`) : b; };
+const swatch = (n, sz) => `<svg width="${sz || 12}" height="${sz || 12}" viewBox="0 0 14 14" aria-hidden="true">${mark(7, 7, n.replace(/ \(live\)$/, ""), 4.5)}</svg>`;
+const pct = v => Math.max(0, Math.min(100, v)).toFixed(2) + "%";
+const SEG = {};
+const segSw = (id, opts) => `<div class="seg" role="group">${opts.map(([v, k]) => `<button data-seg="${esc(id)}" data-v="${v}" aria-pressed="${(SEG[id] || opts[0][0]) === v}">${t(k)}</button>`).join("")}</div>`;
+let VIEW = "normal";
+const route = () => { const h = decodeURIComponent(location.hash.slice(1)); VIEW = h.startsWith("live/") ? "live" : "normal"; return h.replace(/^live\//, ""); };
+const L = r => "#" + (VIEW === "live" ? "live/" : "") + r;
+const viewSw = r => `<div class="seg viewsw" role="group" aria-label="${t("viewLabel")}">${[["normal", "viewNormal"], ["live", "viewLive"]].map(([v, k]) =>
+  `<a href="#${v === "live" ? "live/" : ""}${esc(r)}" aria-pressed="${VIEW === v}">${t(k)}</a>`).join("")}</div>`;
+const groupsIn = v => (DATA.groups || []).filter(g => g.view === v);
+const TESTS = ["ja", "mix", "mixrun", "en"];
+const rowOf = name => DATA.overview.rows.find(r => r.name === name);
+const sysFor = (name, n) => { const r = rowOf(name); return r && r.systems[n] ? DATA.sets[n].systems.find(x => x.system === r.systems[n]) : null; };
+const setDesc = n => { const m = (T.setNames[n] || T.setNames[DATA.sets[n].kind] || ["", ""])[lang].match(/[（(](.*)[）)]$/); return m ? m[1] : ""; };
+const nRowsOf = sets => sets.reduce((a, n) => a + DATA.sets[n].rows.length, 0);
+const testOfSet = n => TESTS.find(x => (DATA.groups || []).some(g => g.test === x && g.sets.includes(n)));
+const legend2 = () => `<div class="legend2"><span><i style="background:var(--ink)"></i>${t("legX")}</span><span><i style="background:var(--ink);opacity:0.5"></i>${t("legA")}</span><span><i style="background:var(--seg-b)"></i>${t("legB")}</span><span><i class="ln" style="background:var(--ink)"></i>${t("legCI")}</span></div>`;
+
+// One bar per mode: exact, then notation (half tone), then other words (gray); the line is the 95% interval.
+function bars(list, ref) {
+  return `<div class="bars${ref ? " ref" : ""}">${list.map(x => {
+    const c = ident(x.name.replace(/ \(live\)$/, "")).color;
+    const tipHtml = `<b>${esc(dispName(x.name))}</b><br>${t("colExact")} ${x.exact.toFixed(1)} · ${t("colFair")} <b>${x.fair.toFixed(1)}</b> (${x.lo.toFixed(1)}–${x.hi.toFixed(1)}) · ${t("colLen")} ${x.lenient.toFixed(1)}`;
+    return `<div class="brow" data-tip="${esc(tipHtml)}"><div>${swatch(x.name)} ${esc(dispName(x.name))}${x.tie ? ` <span class="tie">${t("tieBadge")}</span>` : ""}</div>
+      <div class="btrack"><i style="width:${pct(x.lenient)};background:var(--seg-b)"></i><i style="width:${pct(x.fair)};background:var(--surface)"></i><i style="width:${pct(x.fair)};background:${c};opacity:0.5"></i><i style="width:${pct(x.exact)};background:${c}"></i>
+      <i class="ci" style="left:${pct(x.lo)};width:${pct(x.hi - x.lo)}"></i><i class="cl" style="left:${pct(x.lo)}"></i><i class="cl" style="left:${pct(x.hi)}"></i></div>
+      <span class="bv">${x.fair.toFixed(1)}</span></div>`; }).join("")}</div>`;
+}
+function barTable(list, extra, refs) {
+  const ex = extra || [], all = list.concat((refs || []).map(x => Object.assign({}, x, { isRef: true })));
+  return `<div class="scroll"><table><tr><th>${t("ime")}</th><th class="num">${t("colExact")}</th><th class="num">${t("colFair")}</th><th class="num">${t("colCI")}</th><th class="num">${t("colLen")}</th>${ex.map(e => `<th class="num">${t(e[0])}</th>`).join("")}</tr>${all.map(x =>
+    `<tr${x.isRef ? ' class="refrow"' : ""}><td>${swatch(x.name)} ${esc(dispName(x.name))}${x.isRef ? ` <span class="badge">${t("refBadge")}</span>` : ""}</td><td class="num">${x.exact.toFixed(1)}</td><td class="num"><b>${x.fair.toFixed(1)}</b></td><td class="num">${x.lo.toFixed(1)}–${x.hi.toFixed(1)}</td><td class="num">${x.lenient.toFixed(1)}</td>${ex.map(e => `<td class="num">${e[1](x)}</td>`).join("")}</tr>`).join("")}</table></div>`;
+}
+const refBlock = (g, html) => g.ref && g.ref.length ? `<div class="refhead">${t("refHead_" + g.mode)}</div>${html}` : "";
+
+function groupCard(g) {
+  const id = `g:${g.view}:${g.mode}:${g.test}`, graph = (SEG[id] || "graph") === "graph";
+  const list = g.systems.map((e, i) => Object.assign({}, e, { tie: i > 0 && e.tie }));
+  return `<div class="gcard"><div class="ghead"><div><h3>${t("g_" + g.test)}</h3><div class="meta">${t("m_" + g.test)}・${fmt("nTests", g.sets.length, nRowsOf(g.sets).toLocaleString())}</div></div>${segSw(id, [["graph", "graph"], ["table", "tableV"]])}</div>
+    ${graph ? bars(list) + refBlock(g, bars(g.ref, true)) : barTable(list, null, g.ref)}
+    <div class="tchips"><span class="meta">${t("perTest")}</span>${g.sets.map(n => `<a class="tchip" href="${L("set=" + encodeURIComponent(n))}">${esc(setLabel(n))}</a>`).join("")}</div></div>`;
+}
+
+function conditions() {
+  const bases = [...new Set(DATA.overview.rows.map(r => baseIme(r.name)))].sort();
+  const day = d => (d || "").slice(0, 10);
+  let added = false;
+  const tr = bases.map(b => {
+    const sys = DATA.overview.rows.filter(r => baseIme(r.name) === b).flatMap(r => Object.entries(r.systems).map(([n, s]) => DATA.sets[n].systems.find(x => x.system === s))).filter(Boolean);
+    const vers = [...new Set(sys.map(s => s.version + (s.versionAdded ? "*" : "")).filter(Boolean))];
+    if (sys.some(s => s.versionAdded)) added = true;
+    const ds = [...new Set(sys.map(s => day(s.date)))].sort();
+    const period = ds.length > 1 ? `${ds[0]} – ${ds[ds.length - 1].slice(5)}` : (ds[0] || "—");
+    return `<tr><td>${swatch(b)} ${esc(b)}</td><td>${esc(vers.join(", ") || "—")}</td><td>${esc((ENGINE[b] || ["—", "—"])[lang])}</td><td class="num">${esc(period)}</td></tr>`;
+  }).join("");
+  const wins = [...new Set(allSystems().map(x => x.windows).filter(Boolean))].join(", ");
+  return `<div class="card"><h2 class="in">${t("condTitle")}</h2><div class="scroll"><table><tr><th>${t("ime")}</th><th>${t("version")}</th><th>${t("colEngine")}</th><th class="num">${t("colPeriod")}</th></tr>${tr}</table></div>
+    <dl class="dl" style="margin-top:12px"><dt>${t("condLearn")}</dt><dd>${t("condLearnV")}</dd><dt>${t("condLive")}</dt><dd>${t("condLiveV")}</dd><dt>${t("condOther")}</dt><dd>${t("condOtherV")}</dd><dt>Windows</dt><dd>${esc(wins || "—")}</dd></dl>
+    ${added ? `<p class="note" style="margin:8px 0 0">${t("verAdded2")}</p>` : ""}</div>`;
+}
+
+function modeBoxes(v) {
+  let h = "";
+  for (const mode of ["jp", "mm"]) {
+    const gs = groupsIn(v).filter(g => g.mode === mode);
+    if (!gs.length) continue;
+    const note = v === "live" && mode === "mm" && !gs.some(g => g.systems.some(e => baseIme(e.name) === "TEKITO")) ? `<p class="meta" style="margin:-6px 0 10px">${t("liveMmNote")}</p>` : "";
+    h += `<div class="kind"><div class="kl">${t("mode_" + mode)}</div><p class="meta" style="margin:-6px 0 10px">${t("modeDesc_" + mode)}</p>${note}<div class="ggrid">${gs.map(groupCard).join("")}</div></div>`;
+  }
+  return h;
+}
+function homePage() {
+  if (DATA.old) return oldHome();
+  let h = `<h1>${t("title")}</h1><p class="lead">${t("lead1")}</p><p class="lead">${t("lead2")}</p>`;
+  h += `<div class="shead"><h2>${t("byGroup")}</h2>${viewSw("")}</div>${legend2()}`;
+  h += modeBoxes(VIEW);
+  if (VIEW === "normal" && DATA.overview.rows.some(r => modeOf(r.name) === "Auto")) h += `<p class="note">${t("enOnlyNote")}</p>`;
+  const bases = [...new Set(DATA.overview.rows.map(r => baseIme(r.name)))].sort();
+  h += `<div class="two"><div class="card"><h2 class="in">${t("imesTitle")}</h2><div class="chips">${bases.map(b => `<a class="chip" href="${L("ime=" + DATA.slugs[b])}">${swatch(b)}${esc(b)}</a>`).join("")}</div></div>
+    <div class="card"><h2 class="in">${t("anaTitle")}</h2><div class="alinks"><a href="#levels">${t("ana_levels")}</a><a href="#explore">${t("ana_explore")}</a><a href="#all">${t("ana_sets")}</a><a href="old.html">${t("ana_old")}</a></div></div></div>`;
+  return h + conditions();
+}
+function oldHome() {
+  return `<h1>${t("ana_old")}</h1><p class="lead">${t("oldLead")}</p><div class="shead"><h2>${t("perTest")}</h2>${legend2()}</div><div class="ggrid">${Object.entries(DATA.sets).map(([n, set]) =>
+    `<div class="gcard"><h3><a href="#set=${encodeURIComponent(n)}">${esc((T.setNames[n] || T.setNames[set.kind] || [n, n])[lang])}</a></h3>${bars(set.systems)}</div>`).join("")}</div><div class="pnav"><a href="index.html">${t("toCurrent")}</a><span></span></div>`;
+}
+
+function testsPage() {
+  let h = `<p class="crumb"><a href="#">${t("crumbTop")}</a> › ${t("navTests")}</p><h1 style="margin-top:6px">${t("navTests")}</h1><p class="lead">${t("testsLead")}</p>`;
+  for (const test of TESTS) {
+    const g = (DATA.groups || []).find(x => x.test === test && x.view === "normal");
+    if (!g) continue;
+    const names = [...new Set(DATA.sets[g.sets[0]].systems.filter(s => !isLive(s.name)).map(s => dispName(s.name)))];
+    h += `<div class="card"><h2 class="in">${t("g_" + test)}</h2>
+      <dl class="dl"><dt>${t("tInput")}</dt><dd>${t("m_" + test)}</dd><dt>${t("tKeys")}</dt><dd><code>${esc(EXAMPLE[test])}</code></dd><dt>${t("tImes")}</dt><dd>${fmt("nImes", names.length)}${lang ? " (" : "（"}${names.map(esc).join(lang ? ", " : "、")}${lang ? ")" : "）"}</dd></dl>
+      <div class="tlist">${g.sets.map(n => `<div><a href="#set=${encodeURIComponent(n)}">${esc(setLabel(n))}</a><span>${esc(setDesc(n))}</span><span class="cnt">${fmt("nRows", DATA.sets[n].rows.length)}</span></div>`).join("")}</div></div>`;
+  }
+  return h;
+}
+
+function howPage() {
+  return `<p class="crumb"><a href="#">${t("crumbTop")}</a> › ${t("navHow")}</p><h1 style="margin-top:6px">${t("howTitle")}</h1><div class="card"><p style="margin:0">${t("how")}</p><p style="margin:8px 0 0">${t("howModes")}</p></div>
+    ${DATA.commitments.length ? `<h2>${t("heldoutTitle")}</h2><p class="note">${t("heldoutNote")}</p>${DATA.commitments.map(c => `<details class="card"><summary>${esc(c.cycle)}</summary><pre><code>${c.lines.map(esc).join("\n")}</code></pre></details>`).join("")}` : ""}`;
+}
+
+// One test in one view: a block per mode kind, then every sentence.
+const BR = { set: null, q: "", n: 20 };
+function testPage(n) {
+  const set = DATA.sets[n];
+  if (!set) return `<p>${esc(n)}?</p>`;
+  if (BR.set !== n + VIEW) Object.assign(BR, { set: n + VIEW, q: "", n: 20 });
+  const test = testOfSet(n), aj = set.kind === "ajimee";
+  const blocks = groupsIn(VIEW).filter(g => g.sets.includes(n)).map(g => ({ g, title: t("mode_" + g.mode),
+    main: g.systems.map(e => sysFor(e.name, n)).filter(Boolean), ref: g.ref.map(e => sysFor(e.name, n)).filter(Boolean) }));
+  const used = new Set(blocks.flatMap(b => b.main.concat(b.ref)));
+  const rest = set.systems.filter(s => isLive(s.name) === (VIEW === "live") && !used.has(s));
+  if (rest.length && !DATA.old) blocks.push({ g: null, title: t(modeOf(rest[0].name) === "Auto" ? "mode_en" : "otherRef"), main: [], ref: rest });
+  if (DATA.old) blocks.push({ g: null, title: "", main: set.systems, ref: [] });
+  const order = DATA.old ? Object.keys(DATA.sets) : [...new Set(groupsIn(VIEW).flatMap(g => g.sets))].sort((a, b) => DATA.overview.sets.indexOf(a) - DATA.overview.sets.indexOf(b));
+  const i = order.indexOf(n);
+  const extra = [["colCer", x => x.cer.toFixed(1)]].concat(aj ? [["acc1", x => x.acc1.toFixed(1)], ["mincer", x => x.mincer.toFixed(3)]] : [])
+    .concat([["version", x => esc(x.version) + (x.versionAdded ? "*" : "")], ["colDate", x => esc(x.date)]]);
+  const byFair = l => l.slice().sort((a, b) => b.fair - a.fair);
+  const ties = l => l.map((s, k) => { const p = k && set.pairs[l[0].system + "|" + s.system]; return Object.assign({}, s, { tie: !!(k && p && p.p >= 0.05) }); });
+  let h = `<p class="crumb"><a href="${L("")}">${t("crumbTop")}</a>${test ? ` › ${t("g_" + test)}` : ""} › ${esc(setLabel(n))}</p>
+    <div class="tpage-head"><div>${test ? `<div class="kicker">${t("g_" + test)}</div>` : ""}<h1>${esc(setLabel(n))}</h1><p style="margin:0">${esc(setDesc(n))}</p></div>
+    <div class="card"><dl class="dl">${test ? `<dt>${t("tInput")}</dt><dd>${t("m_" + test)}</dd><dt>${t("tKeys")}</dt><dd><code>${esc(EXAMPLE[test])}</code></dd>` : ""}<dt>${t("tRows")}</dt><dd>${fmt("nRows", set.rows.length)}</dd></dl></div></div>`;
+  if (!DATA.old) h += `<div class="shead" style="margin-top:24px"><span></span>${viewSw("set=" + n)}</div>`;
+  if (!blocks.some(b => b.main.length || b.ref.length)) return h + `<div class="card"><p style="margin:0">${t("notInView")}</p></div>`;
+  const id = "t:" + n, view = SEG[id] || "graph";
+  h += `<div class="card"><div class="headrow"><h2 class="in">${t("accTitle")}</h2>${segSw(id, [["graph", "graph"], ["table", "tableV"]])}</div>${legend2()}${blocks.map(b => {
+    const main = ties(byFair(b.main)), ref = byFair(b.ref);
+    const body = view === "graph" ? (main.length ? bars(main) : "") + (ref.length ? (main.length ? `<div class="refhead">${t(b.g ? "refHead_" + b.g.mode : "refShort")}</div>` : "") + bars(ref, true) : "")
+                                  : barTable(main, extra, ref);
+    return `${b.title ? `<h3 style="margin:16px 0 6px">${b.title}</h3>` : ""}<div style="max-width:900px">${body}</div>`; }).join("")}
+    ${set.systems.some(s => s.versionAdded) ? `<p class="note" style="margin:8px 0 0">${t("verAdded2")}</p>` : ""}</div>`;
+  const sigBlocks = blocks.filter(b => b.main.length > 1);
+  if (sigBlocks.length) h += `<div class="card"><h2 class="in">${t("sigTitle2")}</h2><p class="note" style="margin:0 0 8px">${t("sigNote2")}</p>${sigBlocks.map(b => `${sigBlocks.length > 1 || b.title ? `<h3 style="margin:12px 0 6px">${b.title}</h3>` : ""}${sigMatrix(set, byFair(b.main))}`).join("")}
+    <div class="legend2" style="margin-top:8px"><span><b style="color:var(--win)">${t("sigHi")}</b> ${t("sigHiL")}</span><span><b style="color:var(--vc-ink)">${t("sigLo")}</b> ${t("sigLoL")}</span><span><b>－</b> ${t("sigNoL")}</span></div></div>`;
+  BR.sys = [...new Set(blocks.flatMap(b => byFair(b.main).concat(byFair(b.ref))))];
+  h += `<div class="card" id="sents"><div class="headrow"><h2 class="in">${t("sentsTitle")}</h2>${segSw("br", [["all", "f_all"], ["bad", "f_bad"], ["diff", "f_diff"]])}<input type="search" class="search2" id="brq" placeholder="${t("search")}" value="${esc(BR.q)}"></div><div id="brbody">${sentRows(set)}</div></div>`;
+  h += `<div class="pnav">${i > 0 ? `<a href="${L("set=" + encodeURIComponent(order[i - 1]))}">← ${esc(setLabel(order[i - 1]))}</a>` : "<span></span>"}${i >= 0 && i < order.length - 1 ? `<a href="${L("set=" + encodeURIComponent(order[i + 1]))}">${esc(setLabel(order[i + 1]))} →</a>` : "<span></span>"}</div>`;
+  return h;
+}
+function sigMatrix(set, sys) {
+  const pv = p => p < 0.001 ? "<0.001" : p.toFixed(3);
+  return `<div class="scroll"><table class="sigm"><tr><th></th>${sys.map(s => `<th>${swatch(s.name)}<br>${esc(dispName(s.name))}</th>`).join("")}</tr>${sys.map(a => `<tr><td>${swatch(a.name)} ${esc(dispName(a.name))}</td>${sys.map(b => {
+    if (a === b) return `<td class="c self"></td>`;
+    const p = set.pairs[a.system + "|" + b.system], tip = fmt("sigTip", esc(dispName(a.name)), p.a, esc(dispName(b.name)), p.b, pv(p.p));
+    if (p.p >= 0.05) return `<td class="c no" title="${tip}">－</td>`;
+    return p.a > p.b ? `<td class="c hi" title="${tip}">${t("sigHi")}</td>` : `<td class="c lo" title="${tip}">${t("sigLo")}</td>`;
+  }).join("")}</tr>`).join("")}</table></div>`;
+}
+function sentRows(set) {
+  const f = SEG.br || "all", q = BR.q.trim(), sys = BR.sys || set.systems;
+  const list = set.rows.filter(r => {
+    const good = sys.map(s => GOODV(s.verdict[r.id] || "?"));
+    if (f === "bad" && good.every(Boolean)) return false;
+    if (f === "diff" && good.every(x => x === good[0])) return false;
+    return !q || r.meant.includes(q) || sys.some(s => (s.out[r.id] || "").includes(q));
+  });
+  const VK = { exact: "vx", A: "vA", B: "vB", C: "vC" };
+  let h = `<p class="note" style="margin:0">${fmt("shownN", list.length, set.rows.length)}</p>`;
+  for (const r of list.slice(0, BR.n)) {
+    h += `<div class="sent"><div class="sm"><span class="sid">${esc(r.id.replace(/^[^:]*:/, ""))}</span><span class="smeant">${esc(r.meant)}</span></div><div class="souts">${sys.map(s => {
+      const v = s.verdict[r.id] || "?";
+      return `<div class="sout ${v === "?" ? "q" : v}"><span>${swatch(s.name)} ${esc(dispName(s.name))}</span><span class="so">${esc(s.out[r.id] || "")}</span><span class="sv">${t(VK[v] || "vq")}</span></div>`; }).join("")}</div></div>`;
+  }
+  return h + (list.length > BR.n ? `<div class="more"><button id="brmore">${t("more")}</button></div>` : "");
+}
+function wireSents() {
+  const body = document.getElementById("brbody"), n = (BR.set || "").replace(/(normal|live)$/, ""), set = DATA.sets[n];
+  if (!body || !set) return;
+  const wireMore = () => { const m = document.getElementById("brmore"); if (m) m.onclick = () => { BR.n += 20; body.innerHTML = sentRows(set); wireMore(); }; };
+  wireMore();
+  const q = document.getElementById("brq"); if (q) q.oninput = () => { BR.q = q.value; BR.n = 20; body.innerHTML = sentRows(set); wireMore(); };
+}
+
+// One input method, every mode of it: points, a radar of the Japanese tests, each group against the others, its own misses.
+function radar2(name, sets, peers) {
+  const W = 340, H = 320, cx = 170, cy = 155, R = 110, n = sets.length, r = rowOf(name);
+  const ang = i => -Math.PI / 2 + 2 * Math.PI * i / n, pt = (i, v) => [cx + R * v / 100 * Math.cos(ang(i)), cy + R * v / 100 * Math.sin(ang(i))];
+  const poly = vs => vs.map((v, i) => pt(i, v == null ? 0 : v).map(c => c.toFixed(1)).join(",")).join(" ");
+  const c = ident(name).color;
+  let g = [25, 50, 75, 100].map(l => `<polygon points="${poly(sets.map(() => l))}" fill="none" stroke="var(--grid)"/>`).join("");
+  sets.forEach((s, i) => { const [x, y] = pt(i, 100), [lx, ly] = pt(i, 118), a = Math.abs(lx - cx) < 4 ? "middle" : lx < cx ? "end" : "start";
+    g += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--grid)"/><text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="${a}" class="rlabel">${esc(setLabel(s))}</text>`; });
+  const best = sets.map(s => Math.max(...peers.map(p => (rowOf(p) || { values: {} }).values[s]).filter(v => v != null)));
+  g += `<polygon points="${poly(best)}" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+  g += `<polygon points="${poly(sets.map(s => r.values[s]))}" fill="${c}" fill-opacity="0.2" stroke="${c}" stroke-width="2" stroke-linejoin="round"/>`;
+  sets.forEach((s, i) => { const v = r.values[s], [x, y] = pt(i, v == null ? 0 : v);
+    g += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="${c}" stroke="var(--surface)" stroke-width="2"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="10" fill="transparent" class="rhit" data-tip="${esc(setLabel(s))}: ${v == null ? "—" : v.toFixed(1)}"/>`; });
+  return `<div class="radar2"><svg viewBox="-30 -10 ${W + 60} ${H}" role="img" aria-label="${t("radarTitle")}">${g}</svg></div>`;
+}
+const groupName = g => `${g.view === "live" ? t("viewLive") + "・" : ""}${t("mode_" + g.mode)}・${t("g_" + g.test)}`;
+function imePage(slug) {
+  const b = Object.keys(DATA.slugs).find(k => DATA.slugs[k] === slug);
+  if (!b) return `<p>${esc(slug)}?</p>`;
+  const mine = DATA.overview.rows.filter(r => baseIme(r.name) === b), names = mine.map(r => r.name);
+  const sys = mine.filter(r => !isLive(r.name)).flatMap(r => Object.entries(r.systems).map(([n, s]) => DATA.sets[n].systems.find(x => x.system === s))).filter(Boolean);
+  const versions = [...new Set(sys.map(s => s.version + (s.versionAdded ? "*" : "")).filter(Boolean))].join(", ");
+  const ds = [...new Set(sys.map(s => (s.date || "").slice(0, 10)))].sort();
+  // Every group a mode of it is in: ranked, or shown for reference.
+  const gs = (DATA.groups || []).map(g => { const i = g.systems.findIndex(e => names.includes(e.name)), j = g.ref.findIndex(e => names.includes(e.name));
+    return i >= 0 ? { g, e: g.systems[i], i } : j >= 0 ? { g, e: g.ref[j], ref: true } : null; }).filter(Boolean);
+  const pts = gs.map(({ g, e, i, ref }) => ref ? fmt("pointRef", groupName(g), e.fair.toFixed(1))
+    : fmt("pointRank", groupName(g), e.fair.toFixed(1), i + 1, g.systems.length, i === 0 ? "" : (lang ? ", " : "、") + (e.tie ? t("tieFirst") : t("belowFirst"))));
+  const groupsHtml = gs.map(({ g, e, i, ref }) => {
+    const peers = g.systems.concat(g.ref).filter(x => x.name !== e.name).map(x => rowOf(x.name)).filter(Boolean), me = rowOf(e.name);
+    const rows = g.sets.filter(n => me.values[n] != null).map(n => {
+      const s = sysFor(e.name, n), v = me.values[n], c = ident(e.name.replace(/ \(live\)$/, "")).color;
+      return `<div class="dotrow"><a href="${g.view === "live" ? "#live/" : "#"}set=${encodeURIComponent(n)}">${esc(setLabel(n))}</a><div class="dtrack"><div class="base"></div>${peers.map(p => p.values[n]).filter(x => x != null).map(o => `<span class="o" style="left:${pct(o)}" title="${o.toFixed(1)}"></span>`).join("")}
+        ${s ? `<div class="ci" style="left:${pct(s.lo)};width:${pct(s.hi - s.lo)};background:${c}"></div>` : ""}<svg width="14" height="14" viewBox="0 0 14 14" style="left:${pct(v)}" class="dot" data-tip="${esc(setLabel(n))}: ${v.toFixed(1)}">${mark(7, 7, e.name.replace(/ \(live\)$/, ""), 5)}</svg></div><span class="bv">${v.toFixed(1)}</span></div>`; }).join("");
+    return `<div class="grp3"><h3>${esc(groupName(g))} <span>${esc(dispName(e.name))}・${ref ? fmt("refOf", e.fair.toFixed(1)) : fmt("rankOf", e.fair.toFixed(1), g.systems.length, i + 1)}</span></h3>${rows}<div class="dscale"><span></span><div><span>0</span><span>50</span><span>100</span></div><span></span></div></div>`; }).join("");
+  // Radar and misses: the Japanese tests in the Japanese-only group (ranked or reference).
+  const jg = gs.find(x => x.g.view === "normal" && x.g.mode === "jp");
+  const jaSets = jg ? jg.g.sets : [], jname = jg ? jg.e.name : null;
+  const only = [];
+  if (jg) for (const n of jaSets) {
+    const set = DATA.sets[n], me = sysFor(jname, n), others = jg.g.systems.concat(jg.g.ref).filter(x => x.name !== jname).map(x => sysFor(x.name, n)).filter(Boolean);
+    if (!me || others.length < 2) continue;
+    for (const row of set.rows) if (me.verdict[row.id] === "C" && others.every(o => GOODV(o.verdict[row.id]))) only.push({ n, meant: row.meant, out: me.out[row.id] });
+  }
+  // Modes in no group (an English-only mode): for reference.
+  const loose = mine.filter(r => !gs.some(x => x.e.name === r.name));
+  const pdf = `report.${slug}.${lang ? "en" : "ja"}.pdf`;
+  return `${PRINT ? "" : `<p class="crumb"><a href="#">${t("crumbTop")}</a> › ${t("imesTitle")} › ${esc(b)}</p>`}
+    <div class="headrow" style="margin-top:8px"><h1 style="margin:0;flex:1 1 300px">${swatch(b, 26)} ${esc(b)}</h1>${PRINT || DATA.old ? "" : `<a class="pdf" href="${pdf}">${t("imePdf")}</a>`}</div>
+    ${IME_NOTES[b] ? `<p class="note">${IME_NOTES[b][lang]}</p>` : ""}
+    <div class="two"><div class="card"><h2 class="in">${t("points")}</h2><ul class="points">${pts.map(p => `<li>${esc(p)}</li>`).join("")}</ul><p class="note" style="margin:4px 0 10px">${t("pointsNote")}</p>
+      <dl class="dl"><dt>${t("version")}</dt><dd>${esc(versions || "—")}</dd><dt>${t("colEngine")}</dt><dd>${esc((ENGINE[b] || ["—", "—"])[lang])}</dd><dt>${t("colPeriod")}</dt><dd>${esc(ds.length > 1 ? ds[0] + " – " + ds[ds.length - 1].slice(5) : ds[0] || "—")}</dd></dl>
+      ${versions.includes("*") ? `<p class="note" style="margin:6px 0 0">${t("verAdded2")}</p>` : ""}</div>
+      ${jaSets.length > 2 ? `<div class="card"><h2 class="in">${t("radarTitle")}</h2><div class="legend2"><span>${swatch(jname)} ${esc(dispName(jname))}</span><span><i class="ln" style="background:var(--line)"></i>${t("radarBest")}</span></div>${radar2(jname, jaSets, jg.g.systems.concat(jg.g.ref).map(x => x.name))}</div>` : ""}</div>
+    <div class="card brk"><h2 class="in">${t("scoresTitle2")}</h2><div class="legend2" style="margin-bottom:10px"><span>${swatch(b)} ${esc(b)}（${t("ciLine")}）</span><span><i style="background:var(--line);border-radius:50%;opacity:0.6"></i>${t("othersLbl")}</span></div>${groupsHtml}</div>
+    ${PRINT ? "" : levels(b)}
+    ${loose.length ? `<div class="card"><h2 class="in">${t("imeExtra")}</h2><p class="note">${t("imeExtraNote")}</p><div class="scroll"><table><tr><th>${t("ime")}</th><th>${t("set")}</th><th class="num">${t("colFair")}</th><th class="num">${t("colCI")}</th></tr>${loose.flatMap(r => Object.keys(r.values).map(n => { const s = sysFor(r.name, n);
+      return `<tr><td>${esc(dispName(r.name))}</td><td>${esc(setLabel(n))}</td><td class="num">${r.values[n].toFixed(1)}</td><td class="num">${s ? s.lo.toFixed(1) + "–" + s.hi.toFixed(1) : ""}</td></tr>`; })).join("")}</table></div></div>` : ""}
+    ${only.length ? `<div class="card"><h2 class="in">${t("onlyTitle")}</h2><p class="note" style="margin:0 0 8px">${fmt("onlyNote", only.length)}</p><div class="scroll"><table><tr><th>${t("set")}</th><th>${t("meant")}</th><th>${esc(dispName(jname))}</th></tr>${only.slice(0, PRINT ? 6 : 10).map(o =>
+      `<tr><td>${esc(setLabel(o.n))}</td><td>${esc(o.meant)}</td><td style="color:var(--vc-ink)">${esc(o.out)}</td></tr>`).join("")}</table></div></div>` : ""}`;
+}
+
+function screenPage() {
+  const hsh = route();
+  const back = `<p class="crumb"><a href="#">${t("crumbTop")}</a></p>`;
+  if (hsh.startsWith("set=")) return testPage(hsh.slice(4));
+  if (hsh.startsWith("ime=")) return imePage(hsh.slice(4));
+  if (hsh === "tests") return testsPage();
+  if (hsh === "how") return howPage();
+  if (hsh === "levels") return back + levels();
+  if (hsh === "explore") return back + explore();
+  if (hsh === "all") return back + dotPlot() + overview();
+  return homePage();
+}
+function wireScreen() {
+  document.querySelectorAll("button[data-seg]").forEach(b => b.onclick = () => { SEG[b.dataset.seg] = b.dataset.v; if (b.dataset.seg === "br") BR.n = 20; const y = scrollY; render(); afterRender(); scrollTo(0, y); });
+  document.querySelectorAll(".brow[data-tip]").forEach(c => { c.onmousemove = e => showTip(e, c.dataset.tip); c.onmouseleave = hideTip; });
+  wireSents();
+}
+
 function render() {
   document.documentElement.lang = lang ? "en" : "ja";
   document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
   document.querySelectorAll(".toggle button[data-lang]").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.lang === "en") === (lang === 1))));
+  document.body.classList.toggle("scr", !PRINT);
+  if (!PRINT) {
+    document.getElementById("page").innerHTML = screenPage();
+    wireScreen(); wireExplore(); wireZoom();
+    document.querySelectorAll(".rhit, .dot").forEach(c => { c.onmousemove = e => showTip(e, c.dataset.tip); c.onmouseleave = hideTip; });
+    return;
+  }
   let h = "", first = true;
   for (const [name, set] of Object.entries(DATA.sets)) {
     const title = (T.setNames[name] || T.setShort[name] || T.setShort[set.kind] || [name, name])[lang];
@@ -759,7 +1179,7 @@ function render() {
   }
   const ov = overview(), top = typeRanks() + dotPlot() + levels();
   const imeSlug = PMODE === "ime" ? PIME : (location.hash.match(/^#ime=(.+)$/) || [])[1];
-  const about = document.querySelector("section.pg.last"), head = [...document.querySelectorAll("main > h1, main > .lead")];
+  const about = document.querySelector("section.pg.last"), head = [...document.querySelectorAll("#printonly > h1, #printonly > .lead")];
   document.body.classList.toggle("one", PMODE === "summary" || PMODE === "ime");
   about.style.display = imeSlug || PMODE === "summary" ? "none" : "";
   head.forEach(e => e.style.display = imeSlug ? "none" : "");
@@ -799,9 +1219,9 @@ function render() {
 function afterRender() {
   // Old results: a line at the top; the way between the two pages is a button at the bottom.
   document.getElementById("oldlead").textContent = DATA.old ? t("oldLead") : "";
-  document.getElementById("pagenav").innerHTML = PRINT || location.hash.startsWith("#ime=") ? "" : DATA.old
+  document.getElementById("pagenav").innerHTML = PRINT || !DATA.old ? "" : DATA.old
     ? `<a class="pdf" href="index.html">${t("toCurrent")}</a>` : `<a class="pdf" href="old.html">${t("toOld")}</a>`;
-  document.querySelectorAll("header .pdf").forEach(a => a.style.display = DATA.old ? "none" : "");
+  document.querySelectorAll("header .pdf, header .nl[href='#tests']").forEach(a => a.style.display = DATA.old ? "none" : "");
   const L = lang ? "en" : "ja";
   document.querySelector(".pdf").href = `report-summary.${L}.pdf`;
   document.querySelector(".pdf.full").href = `report-full.${L}.pdf`;
