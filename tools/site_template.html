@@ -227,7 +227,7 @@ table.sigm th { text-align: center; font-weight: 700; } table.sigm th:first-chil
 .ubody { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 16px; align-items: center; } .ubody .radar2 svg { max-width: 260px; }
 .ubody > .udots:only-child { grid-column: 1 / -1; }
 @media (max-width: 700px) { .ubody { grid-template-columns: 1fr; } }
-table.sumt td:nth-child(-n+2), table.sumt td:last-child { white-space: nowrap; }
+table.sumt { min-width: 640px; } table.sumt td:nth-child(-n+2), table.sumt td:last-child { white-space: nowrap; }
 table.sumt tr.cont td { border-top: 0; padding-top: 0; }
 .radar2 svg { width: 100%; max-width: 380px; display: block; margin: 0 auto; overflow: visible; }
 .alinks { display: flex; flex-direction: column; gap: 6px; }
@@ -237,6 +237,8 @@ table.sumt tr.cont td { border-top: 0; padding-top: 0; }
 .legend svg { width: 14px !important; height: 14px !important; flex: none; }
 .bars svg { width: 12px !important; height: 12px !important; vertical-align: -1px; display: inline-block !important; }
 .bars.ref { opacity: 0.6; } tr.refrow td { color: var(--ink-2); }
+.aib { display: inline-block; font-size: 10px; font-weight: 700; line-height: 1; padding: 2px 4px; border-radius: 4px; border: 1px solid var(--ink-2); color: var(--ink-2); vertical-align: 1px; letter-spacing: 0.04em; }
+h1 .aib { font-size: 13px; vertical-align: 4px; }
 .refhead { font-size: 12px; color: var(--ink-2); border-top: 1px dashed var(--divider); margin: 8px 0 4px; padding-top: 6px; }
 body.scr #printonly, body:not(.scr) #page { display: none; }
 @media print { header .right { display: none !important; } }
@@ -523,6 +525,7 @@ Object.assign(T, {
   pointRef: ["{0}：正解率 {1}（参考）", "{0}: accuracy {1} (reference)"], refOf: ["正解率 {0}（参考）", "accuracy {0} (reference)"],
   howModes: ["入力モードは、日本語だけのモード、日本語と英語をまとめて入力できるモード、英語だけのモードに分け、同じ種類のモードどうしで比較しました。ライブ変換をオンにした結果は、通常入力の結果と分けて掲載しています。", "Input modes are split into Japanese-only modes, modes for Japanese and English together, and English-only modes, and compared only within the same kind. Results with live conversion on are shown apart from normal input."],
   imeExtra: ["参考：比較の対象外のモード", "For reference: modes outside the comparison"], imeExtraNote: ["比較の対象がないモードの結果。", "Results of modes with nothing to be compared with."],
+  aiTip: ["変換に AI モデルを使用（計測時の設定）", "Converts with an AI model (as measured)"],
   sumTitle: ["モードごとの結果", "Results per mode"], colView: ["入力", "Input"], colMode: ["モード", "Mode"], colTest: ["区分", "Group"], colCmp: ["比較", "Compared among"], colRank: ["順位", "Rank"],
   rankCell: ["{0} 種中 {1} 位", "{1} of {0}"], noCmp: ["比較の対象なし", "Nothing to compare with"], cmpWith: ["比較：", "compared among: "],
   notFound: ["ページが見つかりません", "Page not found"], toTop: ["トップへ", "To the top"],
@@ -916,6 +919,9 @@ const modeOf = n => (n.replace(/ \(live\)$/, "").match(/ (Mix|Auto|Direct)$/) ||
 const multiMode = b => DATA.overview.rows.some(r => baseIme(r.name) === b && modeOf(r.name));
 // A mode name in brackets only for input methods with several modes: TEKITO（日本語）, TEKITO（Mix）.
 const dispName = n => { const b = baseIme(n), m = multiMode(b) ? (modeOf(n) || t("modeJa")) : ""; return m ? b + (lang ? ` (${m})` : `（${m}）`) : b; };
+// Input methods that convert with an AI model as measured (published: shunti's own model, Meltype's zenz on by default).
+const AI_IMES = new Set(["shunti IME", "Meltype"]);
+const aib = n => AI_IMES.has(baseIme(n)) ? ` <span class="aib" title="${t("aiTip")}">AI</span>` : "";
 const swatch = (n, sz) => `<svg width="${sz || 12}" height="${sz || 12}" viewBox="0 0 14 14" aria-hidden="true">${mark(7, 7, n.replace(/ \(live\)$/, ""), 4.5)}</svg>`;
 const pct = v => Math.max(0, Math.min(100, v)).toFixed(2) + "%";
 const SEG = {};
@@ -932,14 +938,14 @@ const sysFor = (name, n) => { const r = rowOf(name); return r && r.systems[n] ? 
 const setDesc = n => { const m = (T.setNames[n] || T.setNames[DATA.sets[n].kind] || ["", ""])[lang].match(/[（(](.*)[）)]$/); return m ? m[1] : ""; };
 const nRowsOf = sets => sets.reduce((a, n) => a + DATA.sets[n].rows.length, 0);
 const testOfSet = n => TESTS.find(x => (DATA.groups || []).some(g => g.test === x && g.sets.includes(n)));
-const legend2 = () => `<div class="legend2"><span><i style="background:var(--ink)"></i>${t("legX")}</span><span><i style="background:var(--ink);opacity:0.5"></i>${t("legA")}</span><span><i style="background:var(--seg-b)"></i>${t("legB")}</span><span><i class="ln" style="background:var(--ink)"></i>${t("legCI")}</span></div>`;
+const legend2 = () => `<div class="legend2"><span><i style="background:var(--ink)"></i>${t("legX")}</span><span><i style="background:var(--ink);opacity:0.5"></i>${t("legA")}</span><span><i style="background:var(--seg-b)"></i>${t("legB")}</span><span><i class="ln" style="background:var(--ink)"></i>${t("legCI")}</span><span><span class="aib">AI</span> ${t("aiTip")}</span></div>`;
 
 // One bar per mode: exact, then notation (half tone), then other words (gray); the line is the 95% interval.
 function bars(list, ref) {
   return `<div class="bars${ref ? " ref" : ""}">${list.map(x => {
     const c = ident(x.name.replace(/ \(live\)$/, "")).color;
     const tipHtml = `<b>${esc(dispName(x.name))}</b><br>${t("colExact")} ${x.exact.toFixed(1)} · ${t("colFair")} <b>${x.fair.toFixed(1)}</b> (${x.lo.toFixed(1)}–${x.hi.toFixed(1)}) · ${t("colLen")} ${x.lenient.toFixed(1)}`;
-    return `<div class="brow" data-tip="${esc(tipHtml)}"><div>${swatch(x.name)} ${esc(dispName(x.name))}${x.tie ? ` <span class="tie">${t("tieBadge")}</span>` : ""}</div>
+    return `<div class="brow" data-tip="${esc(tipHtml)}"><div>${swatch(x.name)} ${esc(dispName(x.name))}${aib(x.name)}${x.tie ? ` <span class="tie">${t("tieBadge")}</span>` : ""}</div>
       <div class="btrack"><i style="width:${pct(x.lenient)};background:var(--seg-b)"></i><i style="width:${pct(x.fair)};background:var(--surface)"></i><i style="width:${pct(x.fair)};background:${c};opacity:0.5"></i><i style="width:${pct(x.exact)};background:${c}"></i>
       <i class="ci" style="left:${pct(x.lo)};width:${pct(x.hi - x.lo)}"></i><i class="cl" style="left:${pct(x.lo)}"></i><i class="cl" style="left:${pct(x.hi)}"></i></div>
       <span class="bv">${x.fair.toFixed(1)}</span></div>`; }).join("")}</div>`;
@@ -947,7 +953,7 @@ function bars(list, ref) {
 function barTable(list, extra, refs) {
   const ex = extra || [], all = list.concat((refs || []).map(x => Object.assign({}, x, { isRef: true })));
   return `<div class="scroll"><table><tr><th>${t("ime")}</th><th class="num">${t("colExact")}</th><th class="num">${t("colFair")}</th><th class="num">${t("colCI")}</th><th class="num">${t("colLen")}</th>${ex.map(e => `<th class="num">${t(e[0])}</th>`).join("")}</tr>${all.map(x =>
-    `<tr${x.isRef ? ' class="refrow"' : ""}><td>${swatch(x.name)} ${esc(dispName(x.name))}${x.isRef ? ` <span class="badge">${t("refBadge")}</span>` : ""}</td><td class="num">${x.exact.toFixed(1)}</td><td class="num"><b>${x.fair.toFixed(1)}</b></td><td class="num">${x.lo.toFixed(1)}–${x.hi.toFixed(1)}</td><td class="num">${x.lenient.toFixed(1)}</td>${ex.map(e => `<td class="num">${e[1](x)}</td>`).join("")}</tr>`).join("")}</table></div>`;
+    `<tr${x.isRef ? ' class="refrow"' : ""}><td>${swatch(x.name)} ${esc(dispName(x.name))}${aib(x.name)}${x.isRef ? ` <span class="badge">${t("refBadge")}</span>` : ""}</td><td class="num">${x.exact.toFixed(1)}</td><td class="num"><b>${x.fair.toFixed(1)}</b></td><td class="num">${x.lo.toFixed(1)}–${x.hi.toFixed(1)}</td><td class="num">${x.lenient.toFixed(1)}</td>${ex.map(e => `<td class="num">${e[1](x)}</td>`).join("")}</tr>`).join("")}</table></div>`;
 }
 const refBlock = (g, html) => g.ref && g.ref.length ? `<div class="refhead">${t("refHead_" + g.mode)}</div>${html}` : "";
 
@@ -969,7 +975,7 @@ function conditions() {
     if (sys.some(s => s.versionAdded)) added = true;
     const ds = [...new Set(sys.map(s => day(s.date)))].sort();
     const period = ds.length > 1 ? `${ds[0]} – ${ds[ds.length - 1].slice(5)}` : (ds[0] || "—");
-    return `<tr><td>${swatch(b)} ${esc(b)}</td><td>${esc(vers.join(", ") || "—")}</td><td>${esc((ENGINE[b] || ["—", "—"])[lang])}</td><td class="num">${esc(period)}</td></tr>`;
+    return `<tr><td>${swatch(b)} ${esc(b)}${aib(b)}</td><td>${esc(vers.join(", ") || "—")}</td><td>${esc((ENGINE[b] || ["—", "—"])[lang])}</td><td class="num">${esc(period)}</td></tr>`;
   }).join("");
   const wins = [...new Set(allSystems().map(x => x.windows).filter(Boolean))].join(", ");
   return `<div class="card"><h2 class="in">${t("condTitle")}</h2><div class="scroll"><table><tr><th>${t("ime")}</th><th>${t("version")}</th><th>${t("colEngine")}</th><th class="num">${t("colPeriod")}</th></tr>${tr}</table></div>
@@ -994,7 +1000,7 @@ function homePage() {
   h += modeBoxes(VIEW);
   if (VIEW === "normal" && DATA.overview.rows.some(r => modeOf(r.name) === "Auto")) h += `<p class="note">${t("enOnlyNote")}</p>`;
   const bases = [...new Set(DATA.overview.rows.map(r => baseIme(r.name)))].sort();
-  h += `<div class="two"><div class="card"><h2 class="in">${t("imesTitle")}</h2><div class="chips">${bases.map(b => `<a class="chip" href="${L("ime=" + DATA.slugs[b])}">${swatch(b)}${esc(b)}</a>`).join("")}</div></div>
+  h += `<div class="two"><div class="card"><h2 class="in">${t("imesTitle")}</h2><div class="chips">${bases.map(b => `<a class="chip" href="${L("ime=" + DATA.slugs[b])}">${swatch(b)}${esc(b)}${aib(b)}</a>`).join("")}</div></div>
     <div class="card"><h2 class="in">${t("anaTitle")}</h2><div class="alinks"><a href="#levels">${t("ana_levels")}</a><a href="#explore">${t("ana_explore")}</a><a href="#all">${t("ana_sets")}</a><a href="old.html">${t("ana_old")}</a></div></div></div>`;
   return h + conditions();
 }
@@ -1085,7 +1091,7 @@ function sentRows(set) {
   for (const r of list.slice(0, BR.n)) {
     h += `<div class="sent"><div class="sm"><span class="sid">${esc(r.id.replace(/^[^:]*:/, ""))}</span><span class="smeant">${esc(r.meant)}</span></div><div class="souts">${sys.map(s => {
       const v = s.verdict[r.id] || "?";
-      return `<div class="sout ${v === "?" ? "q" : v}"><span>${swatch(s.name)} ${esc(dispName(s.name))}</span><span class="so">${esc(s.out[r.id] || "")}</span><span class="sv">${t(VK[v] || "vq")}</span></div>`; }).join("")}</div></div>`;
+      return `<div class="sout ${v === "?" ? "q" : v}"><span>${swatch(s.name)} ${esc(dispName(s.name))}${aib(s.name)}</span><span class="so">${esc(s.out[r.id] || "")}</span><span class="sv">${t(VK[v] || "vq")}</span></div>`; }).join("")}</div></div>`;
   }
   return h + (list.length > BR.n ? `<div class="more"><button id="brmore">${t("more")}</button></div>` : "");
 }
@@ -1139,7 +1145,7 @@ function imePage(slug) {
   const viewTxt = u => t(u.live ? "viewLive" : "viewNormal");
   const rankTxt = c => c.ref ? t("refBadge") : fmt("rankCell", c.g.systems.length, c.i + 1) + (c.i > 0 && c.e.tie ? (lang ? " (" : "（") + t("tieFirst") + (lang ? ")" : "）") : "");
   const sumRows = units.flatMap(u => (u.cmps.length ? u.cmps : [null]).map((c, k) =>
-    `<tr${k ? ' class="cont"' : ""}><td>${k ? "" : esc(viewTxt(u))}</td><td>${k ? "" : swatch(u.name) + " " + esc(dispName(u.name))}</td><td>${k ? "" : esc(t("g_" + u.test))}</td><td class="num">${k ? "" : `<b>${u.fair.toFixed(1)}</b>`}</td><td>${c ? esc(t("mode_" + c.g.mode)) : esc(t("noCmp"))}</td><td class="num">${c ? esc(rankTxt(c)) : "—"}</td></tr>`)).join("");
+    `<tr${k ? ' class="cont"' : ""}><td>${k ? "" : esc(viewTxt(u))}</td><td>${k ? "" : swatch(u.name) + " " + esc(dispName(u.name)) + aib(u.name)}</td><td>${k ? "" : esc(t("g_" + u.test))}</td><td class="num">${k ? "" : `<b>${u.fair.toFixed(1)}</b>`}</td><td>${c ? esc(t("mode_" + c.g.mode)) : esc(t("noCmp"))}</td><td class="num">${c ? esc(rankTxt(c)) : "—"}</td></tr>`)).join("");
   const unitHtml = u => {
     const c = ident(u.name.replace(/ \(live\)$/, "")).color, me = rowOf(u.name);
     const rows = u.sets.map(n => {
@@ -1147,7 +1153,7 @@ function imePage(slug) {
       return `<div class="dotrow"><a href="${u.live ? "#live/" : "#"}set=${encodeURIComponent(n)}">${esc(setLabel(n))}</a><div class="dtrack"><div class="base"></div>${u.peers.map(p => (rowOf(p) || { values: {} }).values[n]).filter(x => x != null).map(o => `<span class="o" style="left:${pct(o)}" title="${o.toFixed(1)}"></span>`).join("")}
         ${s ? `<div class="ci" style="left:${pct(s.lo)};width:${pct(s.hi - s.lo)};background:${c}"></div>` : ""}<svg width="14" height="14" viewBox="0 0 14 14" style="left:${pct(v)}" class="dot" data-tip="${esc(setLabel(n))}: ${v.toFixed(1)}">${mark(7, 7, u.name.replace(/ \(live\)$/, ""), 5)}</svg></div><span class="bv">${v.toFixed(1)}</span></div>`; }).join("");
     const cmpTxt = u.cmps.length ? u.cmps.map(x => `${t("mode_" + x.g.mode)}${lang ? " " : ""}（${rankTxt(x)}）`).join(lang ? ", " : "、") : t("noCmp");
-    return `<div class="unit"><h3>${swatch(u.name)} ${esc(dispName(u.name))}・${esc(t("g_" + u.test))}${u.live ? `<span class="badge">${t("viewLive")}</span>` : ""}</h3>
+    return `<div class="unit"><h3>${swatch(u.name)} ${esc(dispName(u.name))}${aib(u.name)}・${esc(t("g_" + u.test))}${u.live ? `<span class="badge">${t("viewLive")}</span>` : ""}</h3>
       <p class="meta">${t("colFair")} ${u.fair.toFixed(1)}・${esc(t("cmpWith"))}${esc(cmpTxt)}</p>
       <div class="ubody">${u.sets.length > 2 ? radar2(u.name, u.sets, u.peers) : ""}<div class="udots">${rows}<div class="dscale"><span></span><div><span>0</span><span>50</span><span>100</span></div><span></span></div></div></div></div>`;
   };
@@ -1162,7 +1168,7 @@ function imePage(slug) {
     } }
   const pdf = `report.${slug}.${lang ? "en" : "ja"}.pdf`;
   return `${PRINT ? "" : `<p class="crumb"><a href="#">${t("crumbTop")}</a> › ${t("imesTitle")} › ${esc(b)}</p>`}
-    <div class="headrow" style="margin-top:8px"><h1 style="margin:0;flex:1 1 300px">${swatch(b, 26)} ${esc(b)}</h1>${PRINT || DATA.old ? "" : `<a class="pdf" href="${pdf}">${t("imePdf")}</a>`}</div>
+    <div class="headrow" style="margin-top:8px"><h1 style="margin:0;flex:1 1 300px">${swatch(b, 26)} ${esc(b)}${aib(b)}</h1>${PRINT || DATA.old ? "" : `<a class="pdf" href="${pdf}">${t("imePdf")}</a>`}</div>
     ${IME_NOTES[b] ? `<p class="note">${IME_NOTES[b][lang]}</p>` : ""}
     <div class="card"><h2 class="in">${t("sumTitle")}</h2><div class="scroll"><table class="sumt"><tr><th>${t("colView")}</th><th>${t("colMode")}</th><th>${t("colTest")}</th><th class="num">${t("colFair")}</th><th>${t("colCmp")}</th><th class="num">${t("colRank")}</th></tr>${sumRows}</table></div>
       <dl class="dl" style="margin-top:12px"><dt>${t("version")}</dt><dd>${esc(versions || "—")}</dd><dt>${t("colEngine")}</dt><dd>${esc((ENGINE[b] || ["—", "—"])[lang])}</dd><dt>${t("colPeriod")}</dt><dd>${esc(ds.length > 1 ? ds[0] + " – " + ds[ds.length - 1].slice(5) : ds[0] || "—")}</dd></dl>
