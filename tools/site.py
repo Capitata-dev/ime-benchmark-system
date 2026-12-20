@@ -274,7 +274,7 @@ def main() -> int:
     write_page(out / "index.html", data)
     if old["sets"]:
         finish(old)
-        write_page(out / "old.html", old)
+        write_page(out / "old.html", old, "site_template_old.html")
     shutil.copyfile(ROOT / "assets" / "logotext.svg", out / "logotext.svg")
     shutil.copyfile(ROOT / "assets" / "icon.png", out / "icon.png")
     for name in ("capitata.svg", "capitata-dark.png"):
@@ -285,8 +285,8 @@ def main() -> int:
     return 0
 
 
-def write_page(path: Path, data: dict) -> None:
-    page = (Path(__file__).parent / "site_template.html").read_text(encoding="utf-8")
+def write_page(path: Path, data: dict, template: str = "site_template.html") -> None:
+    page = (Path(__file__).parent / template).read_text(encoding="utf-8")
     data["slugs"] = {n: slug(n) for n in {base_ime(r["name"]) for r in data["overview"]["rows"]}}
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     path.write_text(page.replace("/*DATA*/null", payload), encoding="utf-8", newline="\n")
