@@ -8213,3 +8213,3207 @@ Amazonのsaleで本を十冊買ってしまった。	amqzonのsaleで本をじ�
 ビール吐いた	ビール履いた	C	履いた wrong
 これから行くさぁ	これからイクサァ	A	katakana notation
 もう着くさぁ	もうツクサァ	C	katakana for さぁ wrong
+Slackのstatusを会議中にした。	slack no status を会議中にしt。	C	romaji no, typo
+MacBookのBatteryが急に減る。	MacBook no battery が急に減る。	C	romaji no
+前年と比べて売り上げが一割ほど伸びた。	円年と比べて売上が一割ほど伸びた。	C	wrong word 円年
+川がきれいだ。	皮がきれいだ。	C	皮 does not fit context
+WebpackからViteに移行した。	Webpackkaravietniikoushita.	C	romaji
+週末にhikingへ行ってきた。	週末に位kingへ行ってきた。	C	位king garbled
+ニューギャラリーの開館にスウェーデンを代表して	ニュー・ギャラリーの会館にスウェーデンを代表して	C	会館 wrong, odd
+Gemini ProのAPIを試した。	GeminiPR 小野アピを試した。	C	garbled
+Penの書き心地がいい。	epn の書き心地が良い。	C	epn garbled
+CanvaのTemplateが可愛い。	canva no template が可愛い。	C	romaji no
+ぬるいお湯にゆっくり浸かった。	ぬるいようにゆっくり遣った。	C	garbled
+Notionのデータを移行した。	ノッチ音おデータを移行した。	C	garbled
+庭の草が伸びてきたので刈った。	庭の句亜が伸びてきたので買った。	C	wrong words
+三月の末までに百五十人を採用する計画です。	三月の末までに百語獣のんを採用する計画です。	C	wrong number garbled
+午後四時五十分発の特急は、十分遅れで到着した。	豪語4時50分発の特急は、10分遅れで到着した。	C	豪語 wrong
+今日はhomeで過ごしてmovieを二本見た。	今日はhpmeで過ごしてmovieをにほん見た。	C	typo, kana left
+Instagramに写真を載せたら友達がcommentをくれた。	instagramに写真を乗せたら友達がコメントぉくれた。	C	stray kana
+パスワードをresetしてください。	パスワードをreset 子hてください。	C	garbled
+PRを出したらCIが落ちた。	pr を出したら子が落ちた。	C	子 for CI
+このsizeで大丈夫ですか？	このしぜで大丈夫ですか？	C	garbled
+新しいjobが決まったよ。	新しいjobが木間tt書。	C	garbled
+今日のmeetingは長かった。	今日のメチンは長かった。	C	garbled
+RubyのGemを更新したらTestが落ちた。	rubyのgemを更新したらtestガチた。	C	garbled
+友達とgameで盛り上がった。	友達咎めで森ああgった。	C	garbled
+会費は一人三千五百円です。	会費は一人3,500論です。	C	論 for 円
+に転校し、「自分の居場所はここなんだ」と感じ	にてんこうし、「じぶんのいばしょはここなんだ」とかんじ」	C	kana left, extra bracket
+LINEのGroupに入れてね。	line no group に入れてね。	C	romaji no
+CIが通らないので原因を調べる。	子が通らないので原因を調べる。	C	子 for CI
+毎朝六時に起きて、散歩をしてから朝ごはんを作ります。	毎朝6時に起きて、sap のをしてから朝ごはんを作ります。	C	garbled
+GCPのProjectを整理した。	gcp no project を整理した。	C	romaji no
+段ボールの山を見てため息が出る。	ダンボールの山を見て溜息が出る。	A	notation only
+ここにnoteを書いておく。	ここにのてを書いておく。	C	garbled
+そのideaはいいと思う。	そのいidea はいいと思う。	C	stray kana
+田子浦	たゴウラ	C	garbled
+引っ越しの準備が全然進まない。	引っ越しの準備が全然吸うs混ない。	C	garbled
+この服、似合うかな？	おの服、似合うかな?	C	おの
+長く勤めている。	長く務めている。	C	務める wrong for employment
+あの二人、喧嘩したと思ったら、もう仲直りしてたよ。	あの2人、喧嘩したと思ったら、もう仲直りしてたよ。	A	numeral notation
+眠くてもう目が開かない。	眠くてもう目が空かない。	C	空かない wrong
+急に移動になった。	急二階堂になった。	C	garbled
+際に「不忠者」と非難し	際に「不駐車」と非難し」	C	wrong word, extra bracket
+新しいteamに入りました。	新しい多 m に入りました。	C	garbled
+三百六十度回転する椅子を、一万五千円で買った。	360度回転する椅子を、1万5000円で買った。	A	numeral notation
+友達のblogを読んで笑った。	友達のびぃを読んで笑った。	C	garbled
+TensorFlowからPyTorchに乗り換えた。	Tensorflowkaarpytorchninorikaeta.	C	romaji
+PowerPointのSlideを作成する。	powerポインtのslideを作成する。	C	garbled
+今夜のmovieは何にする？	今夜のもヴィラは何にする？	C	garbled
+Windowsのupdateで再起動された。	windows no update で再起動された。	C	romaji no
+FirebaseのAuthが動かない。	フィレ馬先発が動かない。	C	garbled
+渡辺先生の研究室は五号館にあります。	渡辺先生のkWん9室は5号館にあります。	C	garbled
+年末調整の書類を、人事部まで提出してください。	年末調整の書類を、中華人民共和国人事部まで提出してください。	C	extra text
+WebSocketの接続が切れる。	websocketの絵s付属が切れる。	C	garbled
+休みの日は、近くの図書館で本を読んだり、散歩をしたりして過ごします。	休みの日は、近くの図書館で本を読んだり、散歩をしたりしてusごします。	C	romaji left
+四月からCTOとしてStartupに入る。	４月からcととしてstartup に入る。	C	garbled
+このlistに名前を足して。	木の下に名前を足して。	C	wrong words
+UXの調査を来月行う。	うんおちょうすぉ来月行う。	C	garbled
+GoのGoroutineが増えすぎた。	五のゴロうち値が増えすぎた。	C	garbled
+そのstoryは泣けた。	Sonostoryhanaketa.	C	romaji
+（大政翼賛会傘下の日本移動演劇連盟に加盟	(大政翼賛会参加の日本移動演劇連盟に加盟)	C	参加 wrong, extra bracket
+四十二番の番号札をお持ちの方は、三番窓口へお越しください。	四重に番の番号札っをお持ちの方は、三番窓口へ起こしください。	C	garbled
+ここでtaxiを拾おう。	ここでたぃを拾おう。	C	garbled
+iPadのPenで絵を描く。	iPadのペンで永岡く。	C	garbled
+試験が終わって解放された。	試験が終わって開放された。	C	開放 wrong word
+商品が三日で売れた。	商品が三日でううれた。	C	garbled
+TailwindのClassが長すぎる。	tailwindのclassが流すgrいう。	C	garbled
+母の誕生日に花を贈った。	は半落誕生日に花を贈った。	C	garbled
+三十年ローンで四千万円の家を買うのは、勇気がいる。	30年ローンで4,000万円の家を買うのは、勇気がいる。	A	numeral notation
+隣の家の猫が、毎朝うちの庭を通っていく。	隣の家の猫が、毎朝うちの庭を通って行く。	A	notation only
+そのwebサイトにloginできない。	そのウェブサイトにおぎんできない。	C	garbled
+今夜はNetflixのDramaを見る。	今夜はnettflix no drama を見る。	C	romaji no
+GitHubの権限を変更した。	githubの権限wの変更した。	C	garbled
+IPOの価格が決まった。	イポの価格が決まった。	C	イポ wrong
+請求書の金額は十八万九千円でした。	請求書の金額は18万9,000円でした。	A	numeral notation
+iPhoneのbatteryが一日もたない。	iPhone の battery が1日もたない。	A	notation only
+基本かのように	基本下のように	C	wrong word
+RedisのCacheが溢れている。	てぢの価値が溢れている。	C	garbled
+CUDAのバージョンが合わない。	管のバージョンがあ合わない。	C	garbled
+きれいに描いた。	綺麗に描いた。	A	notation only
+IntelのCPUからAMDに替えた。	intel のcpuうからamd に変えた。	C	stray kana
+早起きして朝の空気を吸ってきた。	早起きして朝の空気を吸って来た。	A	notation only
+互換漢字	五感感じ	C	wrong words
+GitHubのActionsが失敗した。	GitHub no actions が失敗知った。	C	garbled
+地震の規模はマグニチュード五点二で、震度は四でした。	地震の規模はマグニチュード御殿にで、震度は読んでした。	C	wrong numbers
+四十五分の電車の遅れで、会議が三十分遅れて始まった。	45分の電車の遅れで、会議が30分遅れ始まった。	C	missing て
+このsoupは少し辛い。	この層は少し辛い。	C	層 wrong
+食後のcoffeeも欠かせない。	Shokugonocoffeemokaksenai.	C	romaji
+空港のgateはどこですか？	空港のが手はどこですか？	C	garbled
+夜中にDiscordで友達とgameをした。	夜中にdiscordで友達咎めをshチア。	C	garbled
+ElasticsearchのIndexが壊れた。	elasticsearch no index が壊れら。	C	garbled
+新幹線で名古屋を経由して広島に向かう。	新幹線で名古屋wokリユして広島に向かう。	C	garbled
+文字の大きさを変えても、レイアウトが崩れないようにした。	文字の大きさを変えても、レイアウトが崩れないようにshkta。	C	romaji left
+FirebaseのAuthが動かない。	firebase no auth ガウフォカない。	C	garbled
+週末はfriendとcafeに行く予定だ。	週末はfriend とカフェに行く予定だ。	A	notation only
+友達の子供が生まれた。	とmod可否の子どもが生まれた。	C	garbled
+UIのデザインを見直す。	有為のデザインを見直す。	C	有為 wrong
+お弁当を持って遠足に出かけた。	お弁当をもrteen足に出かけた。	C	garbled
+映画のチケットを二枚取ったよ。	映画んおチケットをに巻いとったよ。	C	garbled
+DeepLで英文のMailを翻訳した。	DeepL で英文のmail を本屋ukした。	C	garbled
+朝のtrainは混んでいる。	sanotrainhakondeiru.	C	romaji
+この道は車が速く走るので危ない。	この道は車が早く走るのでq部内。	C	garbled
+会費は一人三千五百円です。	回避は人risanzenngohyakurnです。	C	garbled
+SwiftUIのViewを分割した。	swフィ対のviewを分割した。	C	garbled
+千代田区の人口は約六万七千人だが、昼間は百万人を超える。	千代田区の人口は約6万7,000人だが、昼間は100万人を超える。	A	numeral notation
+この部屋は十二畳で、家賃は八万五千円です。	この部屋は重二条で、家賃ははちまんご千円です。	C	garbled
+このsettingは変えないで。	この雪隠gは変えないで。	C	garbled
+AzureのCostを毎月確認する。	azureのcostを見月確認する。	C	見月 wrong
+GmailのFilterを設定した。	Gmailnofliterwosetteishita.	C	romaji
+久しぶりに髪を切った。	久しぶりに会を切った。	C	会 wrong
+SQLiteのファイルが破損した。	Sqlitenofairughasonshita.	C	romaji
+MacのStorageが足りない。	mac no storage が足りない。	C	romaji no
+二の句が継げない	にのくが告げない	C	kana left, wrong word
+このbookは面白かった。	このbookはおもsしろかった。	C	stray kana
+突厥	トックツ	C	katakana for kanji
+受験が終わったら、みんなで打ち上げに行こうよ。	受験が終わったら、みんなで家 AEG に行こうよ。	C	garbled
+試験の結果が良くなかったけど、次は頑張るよ。	試験のっ結果がよくなかったけど、次は頑張るよ。	C	stray kana
+データベースのbackupを取った。	データベースのバクを取った。	C	garbled
+それ、いいアイデアだね。	れ、いいアイデアだね。	C	missing text
+ログを見るとtypoだった。	ログを見ると緒pだった。	C	garbled
+このビルは地上四十階、地下三階建てです。	このビル八条よん述懐、地下三階建てです。	C	garbled
+このmodeは電池を使う。	この藻では電池を使う。	C	garbled
+DockerのcontainerがMemoryを食いすぎている。	Dockernocontainergameomrywokuisugiteiru.	C	romaji
+朝のtaskを整理した。	浅野taskを整理した。	C	浅野 wrong
+Amazonの荷物が今日届く。	アマゾンお荷物が今日届く。	C	お for の
+会議は三月十五日の午後二時です。	会議は三月十五日の午後にじです。	C	kana number
+さっきのmessageは読んだよ。	さっきのメッサ下は読んだよ。	C	garbled
+新しいjobが決まったよ。	新しいjob ガキまっt書。	C	garbled
+この商品は税込みで四千九百八十円です。	この商品は税込みで4,980円です。	A	numeral notation
+２００５年９月２６日の放送をもって卒業	偽NGO年九月に十六日の放送を持って卒業	C	wrong number
+土に触れていると心が落ち着く。	土に触れているときころが落ち着く。	C	garbled
+ElasticsearchのIndexが壊れた。	elasticsearch no index が壊れた。	C	romaji no
+iPadのPenで絵を描く。	ipadのpenで絵御描く。	C	御 wrong
+MacBookをcafeで開いたら周りの視線を感じた。	MacBook をカフェで開いたら周りの視線を感じた。	A	notation only
+手紙を書くのが苦手なんだよね。	手g枚を描くのが苦手なんだよね。	C	garbled
+Figmaでデザインを共有した。	figまでデザインを共有した。	C	garbled
+仕事のcallが三件入った。	仕事のcllが散見は行った。	C	garbled
+iPhoneのBatteryがすぐ減る。	iPhone no battery がすぐベル。	C	garbled
+WebpackからViteに移行した。	Webpackkaraviteniikoushita.	C	romaji
+このsoundは耳に優しい。	この村では耳に優しい。	C	村 wrong
+DiscordのBotを作ってみる。	Discordnobotwotsuuttemiru.	C	romaji
+PowerPointのSlideを作成する。	Powerpoinntnoslidewosakuseisuru.	C	romaji
+空のboxを捨てておいた。	からの墓を捨てておいた。	C	墓 wrong
+バックアップを外部のストレージに退避させておく。	バックアップを愛撫のストレージに退避させておく。	C	愛撫 wrong
+CDNのCacheを無効化した。	cdb no cache を無効化した。	C	romaji no
+記者が来た。	汽車がきた。	C	汽車 does not fit context
+このmodeは電池を使う。	コンマでは電池を使う。	C	garbled
+このdrinkは冷たくておいしい。	このリブは冷たくて美味しい。	C	リブ wrong
+reviewが来るまで少し待とう。	れし絵wが来るまで少し纏う。	C	garbled
+設立関連事業として「電話網の中の見えないミュージアム」が電話網の中に開設さ	せつりつかんれんじぎょうとして「でんわもうのなかのみえないみゅーじあむ」がでんわもうのなかにかいせつさ」	C	kana left, extra bracket
+毎朝六時半に起きて、七時十分の電車に乗る。	毎朝六時版に生きて、七時十分の電車に乗る。	C	wrong words
+Instagramのstoryを見て旅行に行きたくなった。	instagram no story を見て旅行に行きたくなった。	C	romaji no
+EメールでなくLINEで送って。	えメールでなくline デオウって。	C	garbled
+InstagramのDMが届いた。	Instagramnodmgatodoita.	C	romaji
+DockerのImageをRegistryに送る。	dockerの今刳ぉregistryに送る。	C	garbled
+Notionの表を印刷した。	後の票を印刷した。	C	wrong words
+鮭を買ってきた。	酒を買って来た。	C	酒 does not fit context
+BCPの訓練を実施した。	bcp の訓練を実施shta。	C	romaji left
+買い物はAmazonが早い。	買い物はアマゾンが早い。	A	katakana proper noun
+YouTubeのChannelを登録した。	ヨウツベの張絵を登録はした。	C	garbled
+WindowsのPCを更新した。	インドwsのpcを更新した。	C	garbled
+UXの調査を来月行う。	uxの超sを来月行う。	C	garbled
+もう書くわぁ	Moukakuwala	C	romaji
+最近、夜はぐっすり眠れるようになってきたよ。	最近、夜はgys擦り眠れるようになってきたよ。	C	garbled
+、１日の将棋の勉強時間が１０時間を超えると答えたことが	、一日の将棋の勉強時間が重時間を超えると答えたことが	C	wrong number
+MacのStorageが足りない。	mac のstorage がたいない。	C	garbled
+BlenderのRenderが終わった。	Blenddernorendergaowatta.	C	romaji
+いつものcafeで会おう。	いつものcafeであろう。	C	であろう wrong
+LLaMAのモデルを量子化する。	っぁっ魔のモデルを量子化する。	C	garbled
+Excelの式が合わない。	excelの気が合わない。	C	気 wrong
+このlevelは難しいね。	このぇvdl は難しいね。	C	garbled
+YouTubeでpianoの練習方法を調べた。	YouTube でピアノの練習方法を調べた。	A	notation only
+電池が切れそうなので充電する。	den子hが切れそうなので充電する。	C	garbled
+一年は三百六十五日で、うるう年は三百六十六日になる。	一年は三百六十語日で、うるう年破産白緑十六日になる。	C	garbled numbers
+明日のtripは中止になった。	明日not李pは中止になった。	C	garbled
+ドラマのendingが予想外だった。	ドラマの塩dinvが予想外だった。	C	garbled
+今日はhomeで過ごしてmovieを二本見た。	今日はhomeで過ごしてmovieをにほん見た。	C	kana number
+最近、肩の凝りがひどくて整体に通い始めたよ。	最近、肩のこりがひどくて生体に通いはじけたよ。	C	wrong words
+寝る前にストレッチをして体をほぐす。	寝る前にusトレッチをして体をほぐす。	C	romaji left
+三百六十度回転する椅子を、一万五千円で買った。	360度回転する椅子を、1万5,000円で買った。	A	numeral notation
+printerの紙がなくなった。	Pinter の髪がなくなった。	C	wrong words
+今朝はcoffeeを二杯飲んだ。	今朝はcoffee をに杯のんだ。	C	kana number
+Penの書き心地がいい。	ペンおかき心地がいい。	C	garbled
+ChromeのTabが五十個も開いている。	chromeのtabが誤十個も開いている。	C	誤 wrong number
+大会には千人を超える選手が参加した。	大会には1,000人を超える選手が参加した。	A	numeral notation
+浜田は「マジで痛いみたいですよ」と発言	浜田は「マジで痛いみたいですよ」と発言」	C	extra bracket
+そのcommentには同意します。	そのこっめtn には同意します。	C	garbled
+映画のチケットを二枚取ったよ。	映画のチケットをに枚取ったよ。	C	kana number
+ReactのHookを書き換えた。	react no hook を書き換えた。	C	romaji no
+応募の総数は二万三千件で、倍率は約五倍になった。	総bの総数は23,000件で、倍率は約5倍になった。	C	garbled
+ホテルは一泊九千六百円でした。	ホテルは一拍級線六百円でした。	C	garbled
+PayPayのポイントが貯まった。	Paypaynopointogtamatta.	C	romaji
+ここにnoteを書いておく。	ここにのet を書いておく。	C	garbled
+最後の場面がずるい。	最後のbmenがずるい。	C	romaji
+今日はなんだかhappyだ。	今日はなんだかはアップだ。	C	garbled
+SwiftUIのViewを分割した。	Swfituinoviewwobunkatsushita.	C	romaji
+このmusicはよく眠れる。	この虫ちゃよく眠れる。	C	garbled
+そのwindowを閉じてください。	そのウィンドっを閉じてください。	C	garbled
+定期券は三か月で四万七千円、六か月で八万九千円になる。	定期券は三ヶ月で四万なな千円、六箇月ではちまん旧千円になる。	C	kana numbers, garbled
+あり（後述）、相撲部屋の数は減少傾向	あり(後述)、相撲部屋の数は減少傾向)	C	extra bracket
+今日のmemoを共有フォルダに入れた。	今日のメモを共有フォルダに入れた。	A	notation only
+NIKEのスニーカーが欲しい。	ニケのスニーカーが欲しい。	C	wrong proper noun
+GitHubのRepositoryを公開した。	GitHub no repository を公開した。	C	romaji no
+EメールでなくLINEで送って。	絵メールでなくlineで送って。	C	絵 wrong
+Bluetoothが突然切れた。	bluetooth が突然消えた。	B	消えた natural
+きれいに書いた。	綺麗に描いた。	C	描いた wrong for calligraphy
+原始共産主義	原子協賛主義	C	wrong words
+会議のagendaを共有します。	会議いのagenda を共有します。	C	stray kana
+ログを見るとtypoだった。	ログを見るとちょp だった。	C	garbled
+SupabaseでDBを立てた。	スパバスでを立てた。	C	garbled, missing
+OAuthのTokenが期限切れです。	おアクティの都県が期限切れです。	C	garbled
+SwiftのAsyncを学んでいる。	swift no async を学んでいる。	C	romaji no
+このlightは明るすぎる。	今尾lightは明るすぎる。	C	garbled
+bagを忘れて戻った。	bがを忘れて戻った。	C	garbled
+データベースのbackupを取った。	データベースのバクkpを取った。	C	garbled
+新潟の佐渡島まではフェリーで二時間ほどかかる。	新潟の佐渡島まではフェリーでに時間ほどかかる。	C	kana number
+３年９月１５日、友人のデニース・マクネーアが白人優越論者による１６番街聖ヨハネ教会での爆弾テロ	3年9月15日、友人のデニース・幕ねーアガ白人優越論者による16番街聖ヨハネ教会での爆弾テロ	C	garbled name
+DeepLで英文のMailを翻訳した。	deeplで英文のmailを本夜雨kshita。	C	garbled
+財布を落として焦った。	財布を落して焦った。	A	okurigana
+飼っている猫が最近太ってきた。	飼っている猫が浅い金太ってきた。	C	garbled
+Spotifyで音楽を聴きながら歩く。	Spotify で音楽を聴きながら有りく。	C	有りく wrong
+要旨をまとめた。	容姿をまとめた。	C	容姿 does not fit context
+NotionのPageをPDFで書き出す。	notionのpageをdfで書きだす。	C	missing P
+映画のチケットを二枚取ったよ。	映画のチケットをに巻いとったよ。	C	garbled
+お弁当を持って遠足に出かけた。	お弁当をmorteensokuに出かけた。	C	romaji
+BIOSの設定を初期化した。	びos の設定を初期化した。	C	garbled
+欲求の無闇な過熱を抑えたい	欲求の無闇な加熱を抑えたい	C	加熱 wrong
+WindowsのPCを更新した。	Indowsnopcwokoushinshita.	C	romaji
+台風が近づいているらしい。	退位風が近づいているらしい。	C	garbled
+朝からずっと頭が痛い。	朝からずっと頭がいたい。	A	notation only
+Excelの関数が分からず先輩に教わった。	エッセイの巻数が分からず先輩に教わった。	C	wrong words
+保健科に改称	保険日に解消	C	wrong words
+iPhoneの電源が入らない。	日本を電源が入らない。	C	wrong words
+さっきの話、本当なの？	さっきの話、hln等なの？	C	garbled
+DeNAの株価が上がった。	デナの株価が縣。	C	garbled
+MicrosoftのTeamsで会議を開いた。	microsoft のてmas で会議を開いた。	C	garbled
+AWSのLambdaでバッチを動かす。	aws no lambda でバッチをお動かす。	C	romaji no, extra お
+trainが運休するらしい。	train が運休するらしい異。	C	extra 異
+Instagramに写真を載せたら友達がcommentをくれた。	Instagram に写真をのせたら友達がコメントぉくれた。	C	stray kana
+QRコードを読み取ってください。	コードを読み取ってください。	C	missing QR
+HDMIケーブルが短い。	はケーブルが短い。	C	missing HDMI
+PowerPointのslideを深夜まで作った。	PowerPoint no sldie を深夜まで作った。	C	romaji no
+お腹がすいたから何か食べに行こう。	お腹が空いたから何か食べに行こう。	A	notation only
+ESLintのRuleを追加する。	eslint no rule を追加する。	C	romaji no
+新しいmouseは手に馴染む。	新しいもうっせは手に馴染む。	C	garbled
+訴権の濫用	訴権の乱用	A	variant kanji
+病院の待ち時間が長かった。	病院の町井j館が長かった。	C	garbled
+仕事のcallが三件入った。	仕事のcallが散見は行った。	C	wrong words
+汽車が来た。	汽車がきた。	A	notation only
+資料の準備が間に合わない。	資料の準備がまにawsない。	C	garbled
+MercariでSwitchを売った。	目r借りでっwitch を売った。	C	garbled
+浜田は「マジで痛いみたいですよ」と発言	はまだは「まじでいたいみたいですよ」とはつげん」	C	kana left, extra bracket
+返信はtomorrowでもいいよ。	変身はtomorrowでもいいよ。	C	変身 wrong
+四十二番の番号札をお持ちの方は、三番窓口へお越しください。	四十二番の番号札っをお持ちの方は、三番窓口へお越しください。	C	stray kana
+返信がかわいくて笑う。	返信が可愛くてわかる。	C	わかる wrong
+木村さんは宇都宮で餃子を食べたと言っていた。	木村さんは宇都宮でgっ用座を食べたと言っていた。	C	garbled
+は前週末）の試合を振り返るほか、担当アナウンサーが中継先の天候、練習の模様、選手・	は全週末）の試合を振り返るほか、担当アナウンサーが中継先の転向、練習の模様、選手・	C	wrong words
+Figmaでデザインを共有した。	firms でデザインを共有した。	C	wrong name
+printerの紙がなくなった。	ピンチの髪がなくなった。	C	wrong words
+WiFiの設定が合わない。	Wi-Fi の設定が合わない。	A	notation only
+GraphQLのSchemaを更新した。	graphql no schema を光←飲した。	C	garbled
+このsoftwareは無料です。	Koo software は無料です。	C	garbled
+NetflixのAccountを共有した。	Netflixnoavcountwokyouyuushita.	C	romaji
+今朝はcoffeeを二杯飲んだ。	今朝はcodfee を2杯飲んだ。	C	typo
+朝からemailの返信に追われている。	朝から絵馬lの返信に追われている。	C	garbled
+Panasonicの炊飯器が壊れた。	パナソにこの炊飯器が壊れた。	C	garbled name
+庭の草が伸びてきたので刈った。	庭の茎が伸びてきたのであった。	C	wrong words
+DiscordのServerに招待された。	discord no server に招待された。	C	romaji no
+バースデーソングを送ったりする仲。	バースデーソングを贈ったりする中。	C	中 for 仲
+今日はtestの日だ。	今日は鉄の日だ。	C	鉄 for test
+このmodeは電池を使う。	kのもでは電池を使う。	C	garbled
+雨が上がったので洗濯物を取り込んだ。	雨が上がったnodeswn炊くものを取り込んだ。	C	garbled
+具が多くて満足だ。	が多くて満足だ。	C	missing 具
+KafkaのTopicを三つ作る。	kafka no topic を３つ作る。	C	romaji no
+最近は天気がいい日が続いているので、洗濯がはかどります。	最近は天気がいい日が続いているので、洗濯が捗ります。	A	notation only
+Bluetoothが突然切れた。	Bluetooth が突然キレた。	C	キレた odd
+を射撃用に用いる準備をしたが、二度	を射撃ように用いる準備をしたが、二度	C	ように wrong
+ShopifyでStoreを開いた。	shopify でsっ取れを開いた。	C	garbled
+このfaxは使われていない。	このファンは使われていない。	C	ファン wrong
+今からshopping行ってくる。	今カラッショッピング行ってくる。	C	garbled
+SpotifyのPlaylistを作った。	spotify no playlist をつくた。	C	romaji, typo
+このlevelは難しいね。	このぇでは難しいね。	C	garbled
+WiFiの電波が弱い。	ウィキの電波が弱い。	C	ウィキ wrong
+契約書に印鑑を押してください。	契約書にい印鑑を押してください。	C	stray kana
+会議の結果を報告します。	会議の毛書くぉ報告します。	C	garbled
+SaaSの契約を見直す。	差asの契約を見直す。	C	garbled
+YahooのNewsを毎朝読む。	yahoo の熱sを毎朝読む。	C	garbled
+配列の要素を昇順に並べ替える。	配列の要素を省順に並べ替える。	C	省順 wrong
+StripeのWebhookを検証する。	Stripenowebhookwokenshousuru.	C	romaji
+Googleカレンダーを共有した。	google karenad-を共有した。	C	garbled
+足が笑っている。	足が笑ってる。	A	colloquial contraction
+大きなbugが見つかった。	大きなぶっが見つかった。	C	garbled
+WiFiの電波が弱い。	Wi-Fi の電波が弱い。	A	notation only
+さっきのmessageは読んだよ。	さあっ木の芽っ下げは読んだよ。	C	garbled
+ここのwifiは速いね。	ここボウィフィは早いね。	C	garbled
+冷蔵庫にsaladとsoupがある。	冷蔵庫にsalad to soup 柄う。	C	garbled
+Wi-Fiが急に切れて作業が止まった。	ウィフィが急に切れえつぁ業が止まった。	C	garbled
+エレベーターが故障して階段で八階まで登った。	エレベーアtーが故障して階段で8回まで上った。	C	8回 wrong
+iPhoneのCaseを変えたい。	iPhone の柏を変えt地。	C	garbled
+GoのGoroutineが増えすぎた。	goのgoroutineが増え過ぎた。	A	notation only
+ESLintのRuleを追加する。	Eslintnorulewotsuikasuru.	C	romaji
+道端に小さな花が咲いていた。	道端に小さな葉nagq咲いていた。	C	garbled
+GmailのFilterを設定した。	gmail no filter を設定した。	C	romaji no
+iPhoneの電源が入らない。	ip本wの電源が入らない。	C	garbled
+iPadのPenで絵を描く。	iPad のペンで絵を書く。	A	書く/描く same word
+GraphQLのSchemaを更新した。	graphql no schema を更新した。	C	romaji no
+SpotifyのPlaylistを作った。	spotify no playlist を作った。	C	romaji no
+を変えるべく挑戦した一作（本人談）」で、	を変えるべく挑戦した一作(本人談)」で、)	C	extra bracket
+Instagramに写真を載せたら友達がcommentをくれた。	instagram に写真を乗せたら友達がこめんt をくれた。	C	romaji left
+会場のseatは満席です。	顔状のseat は満席です。	C	顔状 wrong
+今日のmeetingは長かった。	今日のメエちんfは長かった。	C	garbled
+IntelのCPUからAMDに替えた。	intel no cpu からamd に変えた。	C	romaji no
+踠く	も楽	C	wrong word
+二人で割り勘にすると一人あたり二千三百円になる。	二人で割り勘にすると一人あたりに先さん百円になる。	C	garbled number
+五千円札	5,000円札	A	numeral notation
+友達とgameで盛り上がった。	友達咎めで盛り上がった。	C	咎め wrong
+TikTokで踊りを見るのが好き。	ちきょk で踊りを見るのが好き。	C	garbled
+新しいteamのメンバーとlunchに行った。	新しいえあm のメンバーとlunch に行った。	C	garbled
+四月からCTOとしてStartupに入る。	四月からctoとしてstartupにはいる。	A	notation only
+mainブランチにMergeしてください。	ミンブランチにmerge してください。	C	ミン wrong
+オンラインのlessonで英語を習っている。	オンラインのぇ損で英語を習っている。	C	garbled
+このsizeで大丈夫ですか？	こおのsize で大丈夫ですか?	C	stray kana
+LINEで写真を送った。	ぃべで写真を送った。	C	garbled
+散歩の途中で猫に会った。	散歩の途中でネォニあった。	C	garbled
+OKです、それでいきましょう。	おけです、それでいきましょう。	C	おけ wrong
+積立金は毎月二万円で、満期は十五年後の予定だ。	積立金は毎月に蔓延で、満期は重五年後の予定だ。	C	wrong numbers
+すぐ戻るから席を取っておいて。	すぐ戻る空咳をとっておいて。	C	garbled
+通信の暗号方式が古いので、最新の規格に移行する。	ts通信の暗号方式が古いので、最新の規格に移行する。	C	stray romaji
+渡辺先生の研究室は五号館にあります。	渡辺先生のkwn吸湿は五号館にあります。	C	garbled
+さんファン歴が高校時代から…）と政治関係の記事（若い時分にちょっぴり新党さきがけに関った時代有り）にも投稿すると思います	さんふぁんれきがこうこうじだいから。。。)とせいじかんけいのきじ(わかいじぶんにちょっぴりしんとうさきがけにかかわったじだいあり)にもとうこうするとおもいます)	C	kana left
+怪我の功名	ケガの巧妙	C	巧妙 wrong
+ご連絡が遅くなり申し訳ありません。	ご連絡が遅くなり申し訳airません。	C	romaji left
+））の高官（総称して議政官という）を指す用語	))のこうかん(そうしょうしてぎせいかんという)をさすようご)	C	kana left
+の結果、弱冠１３歳にし	の結果、若干重山菜にし	C	wrong words
+先生の声が子守唄に聞こえる。	先生のkpeが子守唄に聞こえる。	C	garbled
+Amazonの荷物が今日届く。	Amazon の荷物が京都毒。	C	garbled
+QRコードを読み取ってください。	qr コードを読みとttkeuダサい。	C	garbled
+青年誌で描くことの理由として、男性青年誌における男性優位の性意識（	青年誌で書くことの理由として、男性青年誌における男性優位の姓意識()	C	姓意識 wrong, extra bracket
+EメールでなくLINEで送って。	絵メールでなくlineデオウって。	C	garbled
+NotionにNoteを書いておいたよ。	落ち音にのてを書いておいたよ。	C	garbled
+朝一番に窓を開けて空気を入れ替える。	朝一晩に窓を開けて空気を入れ替える。	C	一晩 wrong
+NotionのPageを複製した。	notion のp替えを複製した。	C	garbled
+アルバイトの面接に落ちた。	アルバイトの面接にoc自他。	C	garbled
+Appleのイベントを見て欲しくなった。	appleのイベントwpmitehoshikunatta。	C	romaji
+今日のweatherは晴れだ。	今日のウェアthreは晴れだ。	C	garbled
+お茶を入れるから座って待っていて。	お茶を淹れるから座って待っていて。	A	variant kanji
+ており、「芸歴も浅く、専門学校での勉強やレッスンを受けていないので自分の力で頑張るしかない。今、	ており、「芸歴も浅く、専門学校での勉強やレッスンを受けていないので自分の力で頑張るしかない。今、」	C	extra bracket
+仕事の効率を上げる工夫をしている。	仕事の後逸を挙げる工夫をしている。	C	wrong words
+エレベーターが故障して階段で八階まで登った。	エレベーat-が故障して階段で八回まで登った。	C	garbled, 八回
+九月の第二月曜日は祝日で、会社は休みになる。	９月の第に月曜日は祝日で、会社は休み担う。	C	garbled
+MacのKeyboardは打ちやすい。	mac no keyboard は打ちやすい。	C	romaji no
+実際に計ってみた。	実際には買ってみた。	C	買って does not fit context
+ANAの便を予約した。	sナノ便を予約した。	C	garbled
+三匹も取れて自慢したい。	asnbikimo取れて自慢したい。	C	romaji
+みんなあまり変わっていなかった。	みんなあまり変っていなかった。	A	okurigana
+犬と一緒に公園を散歩した。	犬と一緒に公演を散歩しat。	C	公演, romaji
+TikTokで踊りを見るのが好き。	チョコで踊りを見るのが好き。	C	チョコ wrong
+蜜柑の皮を剥いていたら、指先が黄色くなっちゃった。	蜜柑の皮をむいていたら、指先が黄色くなっちゃった。	A	notation only
+会議の出席者を確認しておいてください。	会議の出席sファお確認しておいてください。	C	garbled
+点対称の位置	天体星の位置	C	wrong words
+PythonのPandasでCSVを読み込む。	Pythonnopandasdecsvwoyomikomu.	C	romaji
+旧幕府軍間の攻防の舞台は日光に移る	旧幕府軍館の工房の舞台は日光に映る	C	wrong words
+MongoDBのShardを追加する。	mongodbnoshardwotsuikasuru.	C	romaji
+GoのGoroutineが増えすぎた。	五のゴロうちねが増えすgit。	C	garbled
+昨日の夜ご飯はカレーだった。	昨日の夜ごはんはカレーだった。	A	notation only
+この部屋は十二畳で、家賃は八万五千円です。	この部屋は12畳で、家賃は8万5,000円です。	A	numeral notation
+OCRの認識結果を修正する。	俺の認識結果を修正する。	C	俺 wrong
+StripeのWebhookを検証する。	stripe no webhook をkn称する。	C	garbled
+雨の日はcoffeeとbookが一番だ。	Amenohihacoffeetobookgaichibanda.	C	romaji
+AIにメールの下書きを手伝ってもらった。	愛にメーrの下書きを手伝ってもらった。	C	garbled
+OutlookのSignatureを直す。	outlookノシっg夏れを直す。	C	garbled
+GCPのProjectを整理した。	gこのprojectを整理した。	C	garbled
+ネットのnewsを読んで落ち込んだ。	得っとのnewsを読んで落ち込んだ。	C	garbled
+桜島を望む鹿児島の温泉に泊まった。	桜島を望む鹿児島の温泉にot待った。	C	garbled
+ていたが１９９１年に大改修を施し、複合コーナーが多数配置され現在	ていたが千級百級重一年に大改修を施し、複合コーナーが多数配置され現在	C	wrong number
+WebSocketの接続が切れる。	websocket noesつ族が切れる。	C	garbled
+この部屋は十二畳で、家賃は八万五千円です。	この部屋は重自場で、家賃ははちまんご千円です。	C	garbled numbers
+昨日の地震には驚いた。	昨日の自死hんには驚いた。	C	garbled
+GitHubのActionsが失敗した。	GitHub no actions が失敗した。	C	romaji no
+BtoBの営業を担当している。	bとb の営業を暗闘している。	C	暗闘 wrong
+GitHub ActionsでLintを自動化した。	GitHub Actions で lint を自動化シア。	C	garbled
+Notionのデータを移行した。	ノッチ音のデータを移行した。	C	garbled name
+SlackのChannelにURLを貼っておく。	Slacknochannelniutlwohatteoku.	C	romaji
+新しいcafeがオープンした。	新しいカフェがオープンした。	A	notation only
+TypeScriptの型定義を修正した。	TypeScript の方定義を修正s自他。	C	garbled
+MacBookの電源を切った。	macびok の電源を切った。	C	garbled
+四月からCTOとしてStartupに入る。	４月からc都としてstartupに入る。	C	garbled
+ShopifyでStoreを開いた。	Shopifydestorewohiraita.	C	romaji
+息子が自転車に乗れるようになった。	息子が自転車になれるようになった。	C	なれる wrong
+DjangoのMigrationを実行する。	団子のみがチオンを実行する。	C	garbled
+YouTubeのCommentが怖い。	YouTube no comment が怖い。	C	romaji no
+そのcommentには同意します。	その子っ目tnには同意します。	C	garbled
+SafariのHistoryを消した。	サファリのhistoryを消した。	A	katakana proper noun
+、茶樹を遮光下	、荷重車効果	C	wrong words
+SpotifyのAppが重い。	spotify no app が重い。	C	romaji no
+ログを見るとtypoだった。	ログを見るとちょだった。	C	garbled
+））の高官（総称して議政官という）を指す用語	))の交換(総称して犠牲感という)を指す用語)	C	wrong words, extra bracket
+今日はremoteで仕事をした。	今日は右手で仕事をした。	C	右手 for remote
+後でteamに共有しよう。	後でテアに共有しよう。	C	garbled
+AdobeのIllustratorで描いた。	adobe no illustrator で書いた。	C	romaji no
+同僚とteamの目標について話した。	同僚とげam の目標について話した。	C	garbled
+travelの計画をGoogleで調べた。	travel の計画をごお fled 得調べた。	C	garbled
+SSDの寿命が心配だ。	ssdのジュミィウが心配だ。	C	garbled
+PayPayのポイントが貯まった。	paypayのポイントgtamatta。	C	romaji
+午後四時五十分発の特急は、十分遅れで到着した。	goo五夜事後十分発の特急は、十分遅れで到着した。	C	garbled
+Amazonのsaleで本を十冊買ってしまった。	Amazon のsale で本を10冊買ってしまった。	A	numeral notation
+今のtimingがちょうどいい。	imzのtiming が丁度いい。	C	garbled
+並列処理を導入して計算時間を大幅に短縮した。	系列処理を導入して計算時間を大幅に短縮した。	C	系列 wrong
+TeamsのMeetingに遅れそう。	て雨の名医ちんに遅れそう。	C	garbled
+たまにはoffにしたほうがいい。	たまにはおっに知ったほうがいい。	C	garbled
+隣の庭の柿の木が、塀を越えて枝を伸ばしている。	隣の庭の柿の木が、兵を超えて枝を伸ばしている。	C	兵 wrong
+設立関連事業として「電話網の中の見えないミュージアム」が電話網の中に開設さ	設立関連事業として「電話網の中の見えないミュージアム」が電話網の中に開設さ」	C	extra bracket
+StripeのWebhookを検証する。	Stripenowebhookwoknshousuru.	C	romaji
+新しいcardを作りました。	新しい彼を作りました。	C	彼 wrong
+InstagramのReelsを見た。	instagram no reels を見た。	C	romaji no
+VercelにDeployが完了した。	Vercelnideploygakanryoushita.	C	romaji
+冷蔵庫に卵が二つ残っている。	冷蔵庫に卵が二つん凍っている。	C	garbled
+Safariの画面が固まった。	サファリの画面が固まった。	A	katakana proper noun
+Teamsで急に呼び出された。	teams で球に呼び出された。	C	球 wrong
+FirebaseのAuthが動かない。	フィレバスの auth が動かない。	C	garbled
+iPhoneのbatteryが一日もたない。	ip本絵no battery が一日持たない。	C	garbled
+健康診断の結果が返ってきた。	健康心さんの結果が返ってきた。	C	wrong words
+最後の場面がずるい。	最後のb麺がずるい。	C	garbled
+二十四時間営業の店が駅前に三軒ある。	20余jキアン営業の店が駅前に3元ある。	C	garbled numbers
+SQLのJoinが遅い原因を探す。	sql のジョインが遅い原因を探す。	A	katakana for English
+ここにfolderを作ってね。	Kokonifloderwotsukuttene.	C	romaji
+空港のgateはどこですか？	空港のがet はどこですか？	C	garbled
+SEOの順位が上がってきた。	添えの順位が上がってきた。	C	添え wrong
+ZoomのRecordingを共有してください。	像のレコドリンを共有してください。	C	garbled
+朝はbreadと牛乳で済ませた。	朝はバレエだと牛乳で済ませた。	C	バレエ wrong
+OAuthのTokenが期限切れです。	oauth の都県がk元切れです。	C	garbled
+FigmaでDesignを共有します。	figまでdesignを共有し明日。	C	garbled
+ハーゾグ監督が「予言」した通り、本拠地ブッシュ・スタジアムで本塁打を打てないなど期待を裏切り、同年限りで解雇され	ハーゾグ監督が「予言」したとおり、本拠地ブッシュ・スタジアムで本塁打を打てないなど期待を裏切り、同年限りで解雇され」	C	extra bracket
+子どもの頃に住んでいた町を、久しぶりに訪ねてみた。	子供の頃に住んでいた町を、久しぶりにたずねてみた。	A	notation only
+OpenAIのAPIキーを再発行した。	OpenAI no spi キーを再発行した。	C	romaji no, spi
+商店街の福引で温泉旅行が当たった。	shoutん街のふくびきで温泉旅行があたった。	C	garbled
+海の近くに住むのが夢だった。	海の近く路住むのが夢だった。	C	garbled
+ここだけの話、実は転職を考えてるんだ。	ここだけの話、実は天h足を考えてるんだ。	C	garbled
+UnityのPrefabを複製した。	Unity のprefab を伏せした。	C	伏せ wrong
+InstagramのReelsを見た。	いんstagrsm no reels を見た。	C	garbled
+会議はonlineで行います。	会議はonlineでlのないます。	C	garbled
+お客様にinvoiceを送った。	お客様に invIOC 柄を送った。	C	garbled
+DockerのcontainerがMemoryを食いすぎている。	dockerのcontainergameomryを食いすぎている。	C	garbled
+SafariのHistoryを消した。	サファリno history wokeした。	C	romaji
+GrafanaのDashboardを作った。	grafana no dashboard を作った。	C	romaji no
+フリマアプリでMercariを使った。	フリマアプリでメルカリを使った。	A	katakana proper noun
+また行きたい。	Mataikitia.	C	romaji
+夕飯はcurryがいいな。	夕飯はcurry がいいじゃん。	C	いいじゃん wrong
+今夜はpizzaにしよう。	pizzaにしよう。	C	missing 今夜は
+母とvideo callをした。	母とヴィデオcall をした。	A	katakana for English
+空港のgateはどこですか？	空港の替えてゃどこですか？	C	garbled
+現場の状況を確認してから、改めて対応を検討します。	egnbaの状況を確認してから、改めて対応を検討します。	C	romaji left
+InstagramのDMが届いた。	instagram no dm が届いた。	C	romaji no
+このappは使いやすいね。	このアップは使いやすいね。	C	アップ wrong
+Outlookの予定が重なっている。	応答器の予定が重なっている。	C	応答器 wrong
+マラソンの距離は四十二点一九五キロメートルだ。	マラソンの距離は42点一級5キロメートルだ。	C	一級 wrong number
+GmailのInboxが満杯だ。	gmail のいんbox が満杯だ。	C	stray kana
+マラソンの距離は四十二点一九五キロメートルだ。	マラソンの距離は四重に点一級五キロ目ーtろうだ。	C	garbled
+三百六十度回転する椅子を、一万五千円で買った。	三百六十度回転する椅子を、一万ご千円で買った。	C	ご wrong number
+LinuxのKernelを更新した。	linux no kernel を更新した。	C	romaji no
+SwiftのAsyncを学んでいる。	swift no async を学んで言うr。	C	garbled
+LINEスタンプを三つ買った。	lineスタンプを見っつ買った。	C	見っつ wrong
+お疲れ様です。本日の作業は以上で終了です。	お疲れ様です。本日の作業は1上で終了です。	C	1上 wrong
+一号館の二階には、八つの会議室と二つの資料室があります。	一号館のに階には、８つの会議室と２つの資料室があります。	C	kana number
+雨の日はcoffeeとbookが一番だ。	雨の日はcoffee とbook がちなんだ。	C	garbled
+RedisのCacheが溢れている。	レヂの価値が溢れている。	C	garbled
+このbookは面白かった。	このbook は主sj色買った。	C	garbled
+AnsibleのPlaybookを書き直す。	Ansiblenoplaybookwokakinaosu.	C	romaji
+ChromeのTabが多すぎる。	chromenotabgaoosugiru.	C	romaji
+さっそく使ってくれているらしい。	sassこう使ってくれているらしい。	C	romaji left
+今日のweatherは晴れだ。	今日のweathreはそれだ。	C	typo, それ wrong
+新幹線は一日に百本以上走っている。	新幹線は一日2百本以上走っている。	C	wrong number
+新しいcameraを買いたい。	新しいカメラを買いたい。	A	katakana for English
+スマホのstorageがいっぱいだ。	スマホのstorageが1p時だ。	C	garbled
+TCPのハンドシェイクを調べる。	このハンドシェイクを調べる。	C	この for TCP
+LINEで写真を送った。	live で写真を送った。	C	live wrong
+空のboxを捨てておいた。	からのぼz を捨てておいた。	C	garbled
+UnityのPrefabを複製した。	unity no prefab をふくせした。	C	romaji, kana
+は、現在の本堂の裏を流れる小川にあったらしく、現在は岸辺に設置されたフェンスに「聖観音	は、現在の本堂の裏を流れる小川にあったらしく、現在は岸辺に設置されたフェンスに「聖観音」	C	extra bracket
+二人で割り勘にすると一人あたり二千三百円になる。	2人で割り勘にすると1人あたり2300円になる。	A	numeral notation
+URLの末尾にスラッシュを付ける。	urlの末尾にすらs←うをつける。	C	garbled
+MongoDBのShardを追加する。	MongoDB のしゃrd を追加する。	C	garbled
+WHOの発表を読んだ。	who の発表をよね。	C	よね wrong
+iPhoneのBatteryがすぐ減る。	iphoneのbatteryがすぐ寝る。	C	寝る wrong
+ありがとう、本当にniceだったよ。	ありがとう、本当に偽だったよ。	C	偽 wrong
+LLaMAのモデルを量子化する。	ぁっ魔のモデルを量子化する。	C	garbled
+Windowsの起動が速くなった。	うぃんふぉws の起動が早くなった。	C	garbled
+今日はmondayで気が重い。	今日は Monday でくが思い。	C	garbled
+ハーゾグ監督が「予言」した通り、本拠地ブッシュ・スタジアムで本塁打を打てないなど期待を裏切り、同年限りで解雇され	ハーゾグ監督が「予言」下とおり、本拠地ブッシュ/スタジアムで本塁打を打てないなど期待を裏切り、同年限りで解雇され	C	下とおり, slash
+公開鍵を登録すると、パスワードなしで接続できる。	後悔鍵を登録すると、パスワードなしで接続できる。	C	後悔 wrong
+朝はbreadと牛乳で済ませた。	朝はbれえあd と牛乳で済ませた。	C	garbled
+取引先に挨拶に行ってきます。	取引先の挨拶に行ってきます。	B	の挨拶 still natural
+今夜はNetflixのDramaを見る。	今夜はnetflix no drama を見る。	C	romaji no
+通勤時間を使って英語を勉強している。	通勤時kznを使って英語を勉強している。	C	garbled
+彼らが闇の仕置人であると見当をつけた	彼らが闇の塩貴人であると見当をつけた	C	塩貴人 wrong
+手紙を書くのが苦手なんだよね。	teg枚を書くのが苦手なんだよね。	C	garbled
+Bluetoothが突然切れた。	bluetoothが突然krieta。	C	romaji
+毎朝六時半に起きて、七時十分の電車に乗る。	毎朝六時半に行きて、七時十分の電車に乗る。	C	行きて wrong
+今夜はfamilyでdinnerに出かける。	Konnyahafamilydedinnernidekakerru.	C	romaji
+AdobeのIllustratorで描いた。	adobeのillustratorデカits。	C	garbled
+業務委託契約の更新は、双方の合意があれば可能です。	業務委託契約の更新は、双方の合意がareab可能です。	C	romaji left
+庭に小さな鳥が来ていました。	庭に小さな鳥がきていました。	A	notation only
+に転校し、「自分の居場所はここなんだ」と感じ	に転向し、「自分の居場所はここなんだ」と感じ」	C	転向 wrong, extra bracket
+TensorFlowからPyTorchに乗り換えた。	TensorFlow かar PyTorch に乗り換えた。	C	garbled
+bagを忘れて戻った。	場を忘れて戻った。	C	場 wrong
+iPhoneのCaseを変えたい。	iphoneのcaseを変えtzi。	C	garbled
+思い切って訪ねた。	思い切ってたずねた。	A	notation only
+UnityのPrefabを複製した。	Unity の prefab を服せした。	C	服せ wrong
+今日はremoteで仕事をした。	今日はれmte で仕事をした。	C	garbled
+TwitterのTrendを見ていた。	Twitter の tree んどぉ見ていた。	C	garbled
+いりなか駅	入中駅	C	wrong proper noun
+大きく加工した。	大きく下降した。	C	下降 does not fit context
+今朝はcoffeeを二杯飲んだ。	今朝はcoffee を2杯飲んだ。	A	numeral notation
+routerを替えようか悩んでいる。	ルテを変えようか悩んでいる。	C	garbled
+YouTubeのChannelを登録した。	YouTube no channel を登録した。	C	romaji no
+このradioは古いけど音がいい。	このラヂオは古いけど音がいい。	A	variant katakana
+週末は家でゆっくりするつもり。	集はmつは家でゆっくりするつもり。	C	garbled
+このtoolは便利だと思う。	このとうぃは便利だと思う。	C	garbled
+Spotifyで昔の曲を聴いたら懐かしくなった。	措置付で昔の曲を聴いたら懐かしくなった。	C	措置付 wrong
+QRコードを読み取ってください。	qrコードを読み取っtください。	C	garbled
+会議の時間は三十分の予定です。	会議の地kn破産十分の予定です。	C	garbled
+GitLabのRunnerが止まっている。	GitLab no runner が止まっている。	C	romaji no
+このsettingは変えないで。	このセッッチ NG は買えないで。	C	garbled
+YAMLのIndentがずれている。	yaml no indent ガズ売れている。	C	garbled
+仕事で知られるリック・ルービンをプロデューサーに迎えたアルバム「	しごとでしられるりっく・るーびんをぷろでゅーさーにむかえたあるばむ「」	C	kana left
+YAMLのIndentがずれている。	YAML の陰 dent がずれている。	C	garbled
+もう一週間続いている。	もう1週間続いている。	A	numeral notation
+収入と支出を帳簿に記入する。	収入と支出を眺望記入する。	C	眺望 wrong
+Wordで文書を校正した。	を六で文書を構成した。	C	garbled
+TensorFlowからPyTorchに乗り換えた。	tensorflow 母 rpytorch に乗り換えた。	C	garbled
+ないらしい（大切なものにユリを挙げ	ないらしい（大切なものに百合をあげ	A	notation only
+待ち合わせは七時四十五分に改札前です。	待ち合わせは七時四重五分に改札前でus。	C	garbled
+このdrinkは冷たくておいしい。	子nodribkは冷たくて美味しい。	C	garbled
+GoのGoroutineが増えすぎた。	go のゴロ内音が増えすぎた。	C	garbled
+IPアドレスを固定にした。	異パドレスを固定にした。	C	garbled
+（地球讃歌）は	(地球参加)は)	C	wrong word, extra bracket
+冷蔵庫にsaladとsoupがある。	Reizoukonisaladtosoupgarau.	C	romaji
+FacebookでFriendを探した。	Facebookdefriendwosagashits.	C	romaji
+InstagramのStoryを毎日見る。	instagram no story を毎日見る。	C	romaji no
+大きなbugが見つかった。	大きな火が見つかった。	C	火 wrong
+工程の遅延を取り戻すため、人員の増強を要請した。	皇帝の遅延を取り戻すため、人員の増強を要請した。	C	皇帝 wrong
+革がきれいだ。	皮がきれいだ。	C	皮 for leather bag
+仮骨	貨物	C	wrong word
+昨日の地震には驚いた。	機能のjisihnnには驚いた。	C	garbled
+新しいteamに入りました。	新しいたm に入りました。	C	garbled
+bagを忘れて戻った。	b我を忘れて戻った。	C	garbled
+彼女は優しい声で話しかけてきた。	彼女は優しい声で話しかけて来た。	A	notation only
+SlackでThreadを立てて。	slack でthread をたて毛。	C	garbled
+作業中のfileが消えた。	作業中のfileが気d田。	C	garbled
+MacBookの電源を切った。	Macbioknodengenwokitta.	C	romaji
+Claude CodeでBugを直した。	Claudecodedebugwonaoshiat.	C	romaji
+NDAを結んでから資料を渡す。	んだを結んでから資料を渡す。	C	garbled
+若死にしたため、跡を継いだ	若死したため、後を継いだ	A	okurigana, variant kanji
+今からshopping行ってくる。	今からっshopping 言ってくる。	C	言って wrong
+GitHubのActionsが失敗した。	GitHub の actions が失敗し TTA。	C	garbled
+今朝はcoffeeを二杯飲んだ。	今朝はcoffeeを2日飲んだ。	C	2日 wrong
+もう一週間続いている。	もう一周akん続いている。	C	garbled
+noteに今日の出来事を書いた。	のet に今日の出来事を書いた。	C	garbled
+windowsのupdateが終わった。	windows no update が終わった。	C	romaji no
+ここのwifiは速いね。	ここの Wi-Fi は早いね。	B	早い for speed
+最後のslideを直します。	サイトのslideを直します。	C	サイト wrong
+は「サラダパン」と呼ばれる、マヨネーズで和えたたくあんの細切りを挟んだ惣菜パンが製造	は「サラダパン」と呼ばれる、マヨネーズで和えたタクアンの細切りを挟んだ惣菜パンが製造	A	notation only
+StripeのWebhookを検証する。	stripe no webhook を検証する。	C	romaji no
+LinuxのKernelを更新した。	linux のっkernel を更新した。	C	stray kana
+このdataは古いかもしれない。	このっだたは古いかもしれない。	C	garbled
+な少なさ」であって、「糖分の過剰摂取」はあくまで	無少なさ」出会って、「当分の過剰摂取」はあくまで	C	wrong words
+今日は一日中パソコンの前に座っていた。	今日は一日じゅうパソコンの前に坐っていた。	A	variant kanji
+Penの書き心地がいい。	pen の書き心地が良い。	A	notation only
+昼間は暖かいが、朝晩はまだ冷えるので上着が欠かせない。	日rumsは温かいが、朝晩はまだ冷えるので上着が欠かせない。	C	garbled
+この商品は税込みで四千九百八十円です。	この商っひんは税込みで四線旧百八十円です。	C	garbled
+今夜のmovieは何にする？	今夜のmovirはなににする？	C	typo
+週末に草むしりをしなければ。	shuumatssuに草むしりをしなければ。	C	romaji
+このmodeは電池を使う。	kの藻では電池を使う。	C	garbled
+TeamsのMeetingに遅れそう。	teams のめええting に遅れそう。	C	garbled
+iPhoneのCaseを変えたい。	iPhoneのcaseを変えt地。	C	garbled
+今日のworkは終わりです。	今日の祖父は終わりです。	C	祖父 wrong
+TypeScriptの型定義を修正した。	Typescriptnokatateigiwoshuuseisjita.	C	romaji
+ETCカードを車に挿した。	Etcc カードを車に挿した。	C	typo
+ERPの導入に半年かかった。	エロの導入に半年かかった。	C	エロ wrong
+足元に気をつけて階段を下りる。	足下に気をつけて階段を下りる。	A	variant kanji
+商品が三日で売れた。	商品が3日で薄れた。	C	薄れた wrong
+友達にLINEで謝った。	友達nilインっで誤った。	C	garbled
+SvelteでSPAを作り直した。	Sveltedespawotsukurinaoshita.	C	romaji
+OAuthのTokenが期限切れです。	oauth の都県が期限切れです。	C	都県 wrong
+Penの書き心地がいい。	ペンとか着心地がいい。	C	wrong words
+REST APIとGraphQLを比較する。	Restapitographqlwohikakusuru.	C	romaji
+ソニーの新しいカメラが発売された。	ソニーの新しいカメラがハッパイされた。	C	garbled
+積立金は毎月二万円で、満期は十五年後の予定だ。	積立金は毎月に蔓延で、満期は重五年後の予定さ。	C	wrong numbers
+QRコードを読み取ってください。	qrコードを読み取っtkeudasai。	C	romaji
+MacBookの電源を切った。	mac美okの電源を切った。	C	garbled
+GrafanaのDashboardを作った。	Grafananodashboardwotaukutta.	C	romaji
+emailを送っておきました。	えまl を送っておきました。	C	garbled
+通信の暗号方式が古いので、最新の規格に移行する。	tっ数心の暗号方式が古いので、最新の企画に移行する。	C	garbled, 企画
+セットアップに半日かかった。	セットアップに班に近かった。	C	garbled
+OpenAIのAPIキーを再発行した。	オペ内のスキーを再発行した。	C	garbled
+新しい規則を周知します。	新しい規則を集vにします。	C	garbled
+LinkedInのMessageに返事した。	ぃんけど金おめっさげに返事した。	C	garbled
+返信がかわいくて笑う。	変身が可愛くてわかる。	C	wrong words
+Bluetoothが突然切れた。	Bluetoothgatotsuzennkrieta.	C	romaji
+会議のagendaを共有します。	会議位のagendaを共有します。	C	位 extra
+KubernetesのPodがCrashLoopBackOffになった。	kubernetes no pod がcrashloopbackoff 担った。	C	romaji no
+IPアドレスを固定にした。	いパドレスを固定にした。	C	garbled
+夕方にtalkイベントを聞きに行った。	夕方にal詭弁とを聞きに行った。	C	garbled
+切符は大人一枚三百二十円、子ども一枚百六十円です。	切符は大人1枚320円、子供1枚160円です。	A	numeral notation
+このsoftwareは無料です。	酵素割れは無料です。	C	garbled
+PrometheusでMetricsを収集する。	Prometheisdemetricswoshuushuusuru.	C	romaji
+際に「不忠者」と非難し	さいに「ふちゅうしゃ」とひなんし」	C	kana left, extra bracket
+FirebaseのAuthが動かない。	フィレ馬背のアウトが動かない。	C	garbled
+桜島を望む鹿児島の温泉に泊まった。	桜島を望む鹿児島の温泉におtまった。	C	garbled
+Zoomの招待を送りました。	Zoom の正体を置くリマ shit。	C	garbled
+YahooのNewsを毎朝読む。	yahooのねっすぉ毎朝読む。	C	garbled
+週末は家でゆっくりするつもり。	shuuamtsuは家でゆっくりするつもり。	C	romaji
+雪で電車が止まっている。	雪ででnshqが止まっている。	C	garbled
+まだ起きてる？	まだokt得る？	C	garbled
+小さなことだけど一日いい気分だった。	小さな子toadけど一日いい気分だった。	C	garbled
+TwitterのTrendに地元の名前が出ていた。	Twitternotrendniijmotononamaegadeteita.	C	romaji
+早起きして朝の空気を吸ってきた。	早起きして朝の空気をすうって来た。	C	kana left
+丁寧な字で近況が書かれていた。	丁寧な地で近況が描かれていた。	C	地 wrong
+白い雲がゆっくり流れていく。	白い雲がゆっくり流れて行く。	A	notation only
+駅前の本屋で雑誌を買った。	emi 前の本屋で雑誌を買った。	C	romaji left
+薬を飲んで少し休もう。	薬を飲んでskoshiyasumou。	C	romaji left
+佐藤さんの娘さんは仙台の大学に通っている。	砂糖さmnの娘さんは仙台の大学に通っている。	C	wrong name 砂糖
+ANAの便を予約した。	sなの瓶を予約した。	C	garbled
+波の音を聞いたら気持ちが軽くなった。	なものとを聞いたら気持ちが軽くなった。	C	garbled
+SwiftUIのViewを分割した。	swフィ対no view を分割した。	C	garbled
+UIのデザインを見直す。	ういのデザインを見直す。	C	kana left
+開店は十時ちょうどで、閉店は二十一時です。	回転は従事丁度で、閉店はに重一時です。	C	garbled numbers
+会場は三階の三〇二号室で、開始は午後一時半です。	会場は三界の三まるに号室で、開始は午後一時半です。	C	三界, wrong number
+雨の日はcoffeeとbookが一番だ。	雨の日はcoffee to book ガチバンだ。	C	garbled
+iPadのPenで絵を描く。	Ipad のpen でろかく。	C	garbled
+お茶を入れるから座って待っていて。	お茶を淹れるから座って待っていた。	C	待っていた wrong
+ChromeのTabが五十個も開いている。	chrome no tab ガゴ十個も開いている。	C	garbled
+会議はonlineで行います。	会議は onlinedel こないます。	C	garbled
+この道を真っすぐ行くと、右手に大きな公園があるよ。	この道をまっすぐ行くと、右手に大きな香煙があるよ。	C	香煙 wrong
+明日の会議はTeamsで行います。	ash日田の会議はteams で行います。	C	garbled
+HerokuからRenderへ移行した。	へ6から render 兵移行した。	C	garbled
+夜は涼しくなってきたので、薄手の毛布を一枚出した。	夜は涼しくなってきたので、薄手の毛布をいcっ暇いだした。	C	garbled
+このlightは明るすぎる。	Konnolighthaakarusugiru.	C	romaji
+Microsoft Officeのライセンスを更新した。	Mocrosoftofficenoraisensuwokoushinshita.	C	romaji
+京都駅から嵯峨野線に乗って、嵯峨嵐山駅で降りた。	京都駅から嵯峨野線に乗って、嵯峨嵐山駅で PR いた。	C	garbled
+週末に草むしりをしなければ。	周目tsすに草むしりをしなければ。	C	garbled
+TwitterのTrendに地元の名前が出ていた。	twitter のtrend2 次元の名前が出ていた。	C	garbled
+お砂糖とお酢	おさとう通す	C	wrong words
+ログを見るとtypoだった。	ログを見ると top だった。	C	top wrong
+気持ちを切り替えて次を探そう。	気持ちを切り替えて次を探す。	B	探す natural
+MicrosoftのTeamsで会議を開いた。	microsoft no teams で会議を開いた。	C	romaji no
+Androidの設定を開いた。	アムロイドの設定を開いた。	C	wrong name
+Googleカレンダーを共有した。	大声カレンダーを共有した。	C	大声 wrong
+そのimageは大きすぎる。	その見上げはお行き過ぎる。	C	garbled
+体重が二キロ減って六十五キロになった。	体重が二キロへって六十五キロになった。	A	notation only
+利息は年に二パーセントです。	利息は年にに％です。	C	kana number
+さっそくbookmarkを挟んで読み始めた。	早速っbookmark を挟んで読み始めた。	C	stray kana
+さんファン歴が高校時代から…）と政治関係の記事（若い時分にちょっぴり新党さきがけに関った時代有り）にも投稿すると思います	さんファン歴が高校時代から…)と政治関係の記事(若い自分にちょっぴり新党さきがけに関わった時代あり)にも投稿すると思います)	C	自分 wrong, extra bracket
+ExcelでbudgetをまとめたらZoomで報告する予定だ。	Exceldebudgetwomatomwtarazoomdehoukokusuruyoteida.	C	romaji
+急に降ってきた。	急に降って来た。	A	notation only
+待ち合わせは七時四十五分に改札前です。	待ち合わせは七時四十語墳に改札前です。	C	garbled
+Chromeのキャッシュを消した。	黒目のキャッシュを消した。	C	黒目 wrong
+革がきれいだ。	皮が綺麗だ。	C	皮 for leather bag
+LINEで写真を送った。	lib絵で写真を送った。	C	garbled
+このsoundは耳に優しい。	このsoundでゃ耳に優しい。	C	garbled
+iPhoneのbatteryが一日もたない。	iphonnenobatterygaichinichimotanai.	C	romaji
+MongoDBのShardを追加する。	MongoDBの車rdを追加する。	C	garbled
+WindowsのPCを更新した。	windows no pc を更新した。	C	romaji no
+あり（後述）、相撲部屋の数は減少傾向	あり(こうじゅつ)、すもうべやのかずはげんしょうけいこう)	C	kana left
+新しいmouseは手に馴染む。	新しい申せ果に馴染む。	C	garbled
+CanvaのTemplateが可愛い。	Canvanoetmplategakawaii.	C	romaji
+今日はhomeで過ごしてmovieを二本見た。	今日はほめで過ごしても家を2本見た。	C	wrong words
+しまったが、同じ富野由悠季監督作品である「伝説巨神イデオン」「機動戦士Ｚガンダム」に連なる、同監督独特の救いのないダークな物語に	しまったが、同じ富野由悠季監督作品である「伝説巨神イデオン」「機動戦士Ζガンダム」に連なる、同監督独特の救いのないダークな物語に」」	C	extra brackets
+travelの計画をGoogleで調べた。	travelの計画をgoofled絵調べた。	C	garbled
+朝のtaskを整理した。	浅野tsakを整理した。	C	garbled
+雨の日はcoffeeとbookが一番だ。	Amenohihacoffeetobookgachibanda.	C	romaji
+ROIを計算するのに時間がかかる。	ロイを計算するのに時間がかかる。	C	ロイ wrong
+今朝はcoffeeを二杯飲んだ。	Kesahacodfeewonihainonda.	C	romaji
+今日はhomeで過ごしてmovieを二本見た。	今日はhp目で過ごしてmovie を日本見た。	C	日本 wrong
+夏休みに家族で山へ行きました。	なt朱あすみに家族で山へ行きました。	C	garbled
+まだ起きてる？	まだ OK てる?	C	garbled
+参加者の約四割が三十代で、二割が四十代だった。	参加者の約四割が三重大で、に割が四重大だった。	C	wrong numbers
+NetflixのAccountを共有した。	netflix no account を共有した。	C	romaji no
+Amazonのsaleで本を十冊買ってしまった。	アマゾンお酒で本を10冊買ってしまった。	C	お酒 wrong
+CEOのスピーチが良かった。	っ瀬尾のスピーチが良かった。	C	garbled
+駅前のhotelに泊まりました。	駅前のhotel 二とmarkました。	C	garbled
+Wi-Fiが急に切れて作業が止まった。	ウィフィが急に切れて作業が止まった。	C	ウィフィ odd
+新しいmouseは手に馴染む。	新しい申せは手に馴染む。	C	garbled
+JiraのTicketを今週中に閉じる。	jira no ticket を今週中に閉じる。	C	romaji no
+このsettingは変えないで。	このせっっちんg は変えないで。	C	garbled
+このcodeは読みやすい。	この子では読みやすい。	C	子 wrong
+CanvaのTemplateが可愛い。	canvaノエtmplateが可愛い。	C	garbled
+iPhoneのCaseを変えたい。	Iphonenocasewokaetzi.	C	romaji
+バックアップを外部のストレージに退避させておく。	バックアップを相武のストレージに退避させておく。	C	相武 wrong
+ChromeのTabが五十個も開いている。	chromenotabgagojukkomohiraiteiru.	C	romaji
+地震の規模はマグニチュード五点二で、震度は四でした。	地震の規模はマグにチューフォ御殿にで、震度は読んでした。	C	garbled
+新しいiPhoneに替えた。	新しいおphone に変えた。	C	garbled
+WhatsAppのGroupに追加された。	Whatsapppnogroupnitsuikasareta.	C	romaji
+体が温まった。	身体が温まった。	A	variant kanji
+MercariでSwitchを売った。	目r借りでswitch を売った。	C	garbled
+iCloudの容量を増やした。	iCloud のyourゆおを増やした。	C	garbled
+古いphotoを整理しよう。	古いポhとを整理しよう。	C	garbled
+WiFiの設定が合わない。	wifi のseeっ体が合わない。	C	garbled
+Wordの画面を拡大した。	をr の画面を拡大した。	C	garbled
+Figmaでデザインを共有した。	フィンまでデザインを共有した。	C	garbled
+名古屋城の金の鯱は、街のシンボルになっている。	名古屋城の金の社ch比は、街のシンボルになっている。	C	garbled
+抗議に行った。	抗議に云った。	C	云った wrong
+CUDAのバージョンが合わない。	管のバージョンが合わない。	C	管 wrong
+三月の末までに百五十人を採用する計画です。	3月の末まで250ノンを採用する計画です。	C	wrong number
+今週のScheduleを確認した。	今週の設置フェを確認した。	C	garbled
+iPadのPenで絵を描く。	iPad のペン出えおかく。	C	garbled
+そのwindowを閉じてください。	そのウィンドwを閉じてください。	C	garbled
+電車が遅れていて、学校に着くのが少し遅くなった。	den差が遅れていて、学校につくのが少し遅くなった。	C	romaji left
+Amazonのsaleで本を十冊買ってしまった。	Amqzon のsale で本を10冊買ってしまった。	C	typo
+週末にhikingへ行ってきた。	週末にいking へ行ってきた。	C	garbled
+鳥の声で目が覚めた。	鳥の声で眼が覚めた。	A	variant kanji
+新聞を取るのをやめて、ニュースはスマホで見るようにした。	新聞を撮るのをやめて、ニュースはスマホで見るようにした。	C	撮る wrong
+officeが静かで集中できる。	お布施が静かで集中できる。	C	お布施 wrong
+夜中にDiscordで友達とgameをした。	夜中にdiscordで友達咎めをした。	C	咎め wrong
+emailを送っておきました。	絵馬lを送っておきました。	C	garbled
+こちら側	此方側	A	kanji form
+会議は三月十五日の午後二時です。	会議は３月中五日の午後に時です。	C	wrong numbers
+MicrosoftのUpdateを待つ。	microsoft no update を待つ。	C	romaji no
+MercariでSwitchを売った。	Mercaridewwitchwoutta.	C	romaji
+今夜はpizzaにしよう。	今夜はいpっ座にしよう。	C	garbled
+（地球讃歌）は	(地球讃歌)は)	C	extra bracket
+電気通信術の合格者は電気通信術を試験の翌月の初め	電気通信術の合格者は電気通信術を試験の翌月の一	C	text cut, wrong
+WHOの発表を読んだ。	書の発表を読んだ。	C	書 wrong
+立ち消え	断ち消え	C	断ち wrong
+HRの担当者に連絡した。	への担当者に連絡した。	C	missing HR
+DockerのcontainerがMemoryを食いすぎている。	docker no container がmemory を食いすぎている。	C	romaji no
+昨夜は嵐で停電して、蝋燭の灯りで夕飯を食べたんだ。	昨夜は嵐で停電して、ろうそくの明りで夕飯を食べたんだ。	A	notation only
+TSMCの工場が熊本にできた。	罪の向上が熊本にできた。	C	wrong words
+SamsungとAppleの決算を比べた。	samsung to apple の決算を比べた。	C	romaji to
+NetflixのTitleを検索する。	netflixのtitleをケンサゥする。	C	katakana leftover
+このcoffeeはおいしいね。	こおcoffee はおいしいね。	C	garbled
+Windowsの起動が速くなった。	ウィンドウの起動が早くなった。	C	wrong proper noun
+先週のmeetingは長かった。	senhsuuのmeetingは長かった。	C	romaji
+UnityのPrefabを複製した。	Unitynoprefabwofukuseshita.	C	romaji
+iPhoneの時間設定が違う。	いpHノエの時間設定が違う。	C	garbled
+このdataは古いかもしれない。	個乗っだ田は古いかもしれない。	C	garbled
+airportまで電車で行く。	いarport まで電車で行く。	C	garbled
+KafkaのTopicを三つ作る。	kafka のとpiic を３つ作る。	C	garbled
+GraphQLのSchemaを更新した。	Graphqlnoschemawokoushinshita.	C	romaji
+SwiftのAsyncを学んでいる。	Swiftnoasyncwomanandeiru.	C	romaji
+朝のrushを避けて早めに出勤した。	朝の流布を避けて早めに出勤した。	C	流布 wrong
+参加費の六千円を当日の受付でお支払いください。	参加費のロク千円を当日の受付でお支払いください。	C	katakana number
+このradioは古いけど音がいい。	このライドは古いけど音がいい。	C	ライド wrong
+会場は三階の三〇二号室で、開始は午後一時半です。	会場は三階の三丸2号室で、開始は午後1時半です。	C	丸 wrong
+次のplanを考えよう。	つぎnp plan を考えよう。	C	garbled
+NDAを結んでから資料を渡す。	灘を結んでから資料を渡す。	C	灘 wrong
+重い荷物ばかりで腕が痛い。	重い荷物ばかりでうっdが痛い。	C	garbled
+MBAを取るために留学する。	m場を取るために留学する。	C	garbled
+煩わしい手続きが多くて、ほとほと嫌になっちゃうよ。	煩わしい手続きが多くて、ほとほといやになっちゃうよ。	A	notation only
+iPhoneのBatteryがすぐ減る。	iphonenobatterygasuguberu.	C	romaji
+父のcarを借りた。	Chichinocarwokarrita.	C	romaji
+「朝駆け」、逆に深夜に集金を行う事を「夜駆け」という	「あさがけ」、ぎゃくにしんやにしゅうきんをおこなうことを「よがけ」という」」	C	kana left, extra brackets
+AzureのCostを毎月確認する。	Azure の cost を見付き確認する。	C	garbled
+CDNのCacheを無効化した。	Cdbnocachewomukoukashita.	C	romaji
+ありがとう、本当にniceだったよ。	ありがとう、本当ににc だったよ。	C	garbled
+昨夜は蚊の羽音が気になって、ほとんど眠れなかった。	昨夜はかの羽音が気になって、ほとんど眠れなかった。	C	kana か unclear
+最近は天気がいい日が続いているので、洗濯がはかどります。	さ1kんは天気が良い日が続いているので、選択がはかどります。	C	garbled, 選択
+このdataは古いかもしれない。	このだたは古いかもしれない。	C	garbled
+このPCは動きが遅い。	このp茶動きが遅お。	C	garbled
+Instagramに写真を載せたら友達がcommentをくれた。	Instagram に写真をのせたら友達が comment をくれた。	A	notation only
+友達の子供が生まれた。	ともd果皮の子供が生まれた。	C	garbled
+Amazonの荷物が今日届く。	amazon の荷物がキョウトォク。	C	garbled
+今日も余りを食べる。	今日も明かりを食べる。	C	明かり wrong
+Wordの画面を拡大した。	worn お画面を拡大した。	C	garbled
+契約の期間が終わる前に、更新の手続きを済ませておきます。	契約の期間が終わる前に、更新のtee続きを済ませておきます。	C	garbled
+会費は一人三千五百円です。	会費は一人3,500円です。	A	numeral notation
+YouTubeのChannelを登録した。	YouTube no channel を登録hした。	C	stray h
+函館山の夜景は世界的に有名だ。	h戸建て山の夜景は世界的に有名だ。	C	garbled
+最後のslideを直します。	再小野slideを直します。	C	garbled
+締め切りは九月三十日です。	締め切りは9月30日です。	A	numeral notation
+この橋は全長八百メートル、完成までに七年かかった。	この橋は全長800メートル、完成までに七年かかった。	A	numeral notation
+な少なさ」であって、「糖分の過剰摂取」はあくまで	なすくなさ」であって、「とうぶんのかじょうせっしゅ」はあくまで」	C	kana left
+山本さんは大阪支社に異動した。	山本さんは大阪SH氏はに異動した。	C	garbled
+KPIの数字を確認してください。	この数字を確認してください。	C	この for KPI
+Chromeのキャッシュを消した。	chromeのキャッシュをksehita。	C	romaji
+今夜のmovieは何にする？	今夜のもvir は何にする？	C	garbled
+会議は二時から始まります。	会議は虹から始まります。	C	虹 wrong
+このtableは少し重い。	この table は少し思い。	C	思い wrong
+AndroidのAppを入れてみた。	Androidnoappwoiretemmita.	C	romaji
+会場は三階の三〇二号室で、開始は午後一時半です。	会場は三界のサンマルに号しつで、開始は午後一時半です。	C	garbled
+iPadのPenで絵を描く。	ipadのpenで得お角。	C	garbled
+話題は主に近所の噂話だった。	話題はともに近所の噂話だった。	C	ともに wrong
+PrometheusでMetricsを収集する。	prometへis でmetrics を収集する。	C	garbled
+友達とgameで盛り上がった。	友達とがめで盛り上がった。	C	kana left
+画面の拡大率を百五十パーセントにすると文字が読みやすい。	画面の拡大率を150%にすると文字が読みやすい。	A	numeral notation
+emailを送っておきました。	絵馬を送っておきました。	C	絵馬 wrong
+一週間で三冊の本を読み終えた。	1週間で3冊の本を読み終えた。	A	numeral notation
+PowerPointのslideを深夜まで作った。	PowerPoint no slide を深夜まで作った。	C	romaji no
+そろそろ出発しようか。	sr大ソロ出発しようか。	C	garbled
+三月の末までに百五十人を採用する計画です。	3月の末まで250人を採用する計画です。	C	wrong number
+MicrosoftのTeamsで会議を開いた。	Microsoftnotemasdekaigiwohiraita.	C	romaji
+Claude CodeでBugを直した。	claudecodedebugを直しat。	C	garbled
+このradioは古いけど音がいい。	このラヂオは古いけど大都がいい。	C	大都 wrong
+今月から勤務時間が変わるので、通勤の経路を見直す必要があります。	今月から勤務時間が変わるので、通勤の経路を見直す必要が亜リンス。	C	garbled
+そのwindowを閉じてください。	そのウィンドウを閉じてください。	A	katakana for English
+SvelteでSPAを作り直した。	svelte でspa を作りなおsbiた。	C	garbled
+今日のconcertは行けない。	今日のふぉんcert はいけない。	C	garbled
+今日はなんだかhappyだ。	今日はなんだか葉っぱ。	C	葉っぱ wrong
+このmodeは電池を使う。	のmode は電池を使う。	C	missing こ
+山茶花の花びらが、庭一面に散り敷いていた。	山茶花の花弁が、庭一面に散り敷いていた。	A	kanji form
+ここでtaxiを拾おう。	孤高出たぃを拾おう。	C	garbled
+一年は三百六十五日で、うるう年は三百六十六日になる。	一年は365日で、閏年は360億日になる。	C	wrong number
+会議は二時から始まります。	会議はに時から始まります。	C	kana number
+PayPayで千円払った。	paypayで1,000円払った。	A	numeral notation
+画面を録画する際は音声の入力元を確認してください。	画面を録画sru際は音声の入力元を確認してください。	C	romaji left
+定価一万二千八百円の商品を、二割引きの特価で販売する。	低下一万に先八百円の商品を、に割引の特化で販売する。	C	garbled
+ハーゾグ監督が「予言」した通り、本拠地ブッシュ・スタジアムで本塁打を打てないなど期待を裏切り、同年限りで解雇され	はーぞぐかんとくが「よげん」したとおり、ほんきょちぶっしゅ・すたじあむでほんるいだをうてないなどきたいをうらぎり、どうねんかぎりでかいこされ」	C	kana left, extra bracket
+APIの仕様書を読んだ。	アピの仕様書を読んだ。	C	アピ wrong
+二千円札	2,000円札	A	numeral notation
+SDKのバージョンを揃えておく。	そのバージョンを揃えておく。	C	その for SDK
+GitHubの権限を変更した。	githubnokengewnohenkoushita.	C	romaji
+秋田の角館は武家屋敷が並ぶ静かな町だ。	秋田の角館は武家屋敷が並ぶshkずかな町だ。	C	garbled
+SoftBankの決算を読んだ。	softbankの決算を世bだ。	C	garbled
+このfaxは使われていない。	このふぁx は使われていない。	C	kana left
+AIにメールの下書きを手伝ってもらった。	愛にメールの下書きを手伝ってもらった。	C	愛 wrong
+そのcheckは終わっています。	そのcheckは終わっていm数。	C	garbled
+ここにnoteを書いておく。	ここにのえとぉ書いておく。	C	garbled
+Microsoft Officeのライセンスを更新した。	もcrosoft office のライセンスを更新した。	C	garbled
+座れた日は一日が違う。	吸われた日は一日g違う。	C	wrong words
+SwiftのAsyncを学んでいる。	swiftのasyncを学んでいるr。	C	stray r
+先にcheckしておくね。	先にへck しておくね。	C	garbled
+SlackのStatusを変えた。	slack no status を変えた。	C	romaji no
+三年前に買った時計は一万八千円だった。	3年前に買った時計は1万8,000円だった。	A	numeral notation
+夜中にDiscordで友達とgameをした。	Yonakanidiscorddetomodachitogamewoshtia.	C	romaji
+このpenは書きやすい。	このペンは書きやすい。	A	katakana for English
+CIが通らないので原因を調べる。	氏が通らないので原因を調べる。	C	氏 wrong
+全国高等学校野球選手権神奈川大会（リポーター	全国高等学校野球選手権神奈川大会(リポーター)	C	extra bracket
+WordPressでBlogを始めた。	Ordpressdeblogwohajimeta.	C	romaji
+雨に濡れて服が重くなった。	雨にnuretdfukuが重くなった。	C	romaji
+の男性方の土蔵から、棟方志功作品と思われる版画など、骨董品３００点が盗難	の男性方の土蔵から、棟方志功作品と思われる版画など、骨董品三百テンが盗難	C	テン wrong
+このdataは古いかもしれない。	こ乗っだ田は古いかもしれない。	C	garbled
+iPadのPenで絵を描く。	iPad の pen で鹵獲。	C	鹵獲 wrong
+Googleカレンダーにeventを入れ忘れた。	Google カレンダーにヴェインとぉ入れ忘れた。	C	garbled
+週末にcampingへ行く予定です。	Shuumatsunicampingheiukyoteidesu.	C	romaji
+読みかけの小説をやっと読み終えた。	よい掛の小説をやっと読み終えた。	C	garbled
+いつものcafeで会おう。	いつものカフェ出会おう。	C	出会おう wrong
+最後の十分間は息もできなかった。	最後の10分間は行きもできなかった。	C	行き wrong
+母とvideo callをした。	母とヴィデオcalll をした。	C	garbled
+子どもの頃に住んでいた町を、久しぶりに訪ねてみた。	子供の頃に住んでいた街を、久しぶりに訪ねてみた。	A	variant kanji
+そのmailは宛先が違う。	その毎は宛先が違う。	C	毎 wrong
+渡辺先生の研究室は五号館にあります。	渡邊先生の研究室は5号館にあります。	A	old/new kanji variant
+このmusicはよく眠れる。	この無死チャヨック眠れる。	C	garbled
+みんな親切で安心した。	みんなが親切で安心した。	B	みんなが natural
+このmapは古いね。	木の間は古いね。	C	木の間 wrong
+ご飯の後に果物を食べた。	御飯の後に宇だものを食べた。	C	garbled
+映画のチケットを二枚取ったよ。	映画んおチケットをに枚取ったよ。	C	garbled
+DockerのImageをRegistryに送る。	Dockernoimaegworegistryniokuru.	C	romaji
+ANAの便を予約した。	信濃便を予約した。	C	信濃 wrong
+は「サラダパン」と呼ばれる、マヨネーズで和えたたくあんの細切りを挟んだ惣菜パンが製造	は「さらだぱん」とよばれる、まよねーずであえたたくあんのこまぎりをはさんだそうざいぱんがせいぞう」	C	kana left, extra bracket
+CloudflareのWorkersを試す。	Cloudflarenoworekrswotamesu.	C	romaji
+きれいな花を花瓶に挿した。	きれいなは案を過敏に指した。	C	wrong words
+CPUの使用率が百パーセントに張り付いた。	cpu の使用率が100%に張り付いた。	A	numeral notation
+上司に相談してから返事をします。	上司に相談してkrああ返事をします。	C	garbled
+ExcelでbudgetをまとめたらZoomで報告する予定だ。	excelでbudgetをまとmwtarazoomで報告する予定だ。	C	romaji
+三匹も取れて自慢したい。	asn引きも取れて自慢したい。	C	garbled
+息子の運動会で応援しすぎて声が枯れた。	息子の運動会で応援しすぎて OK 描かれた。	C	garbled
+InstagramのReelsを見た。	インstagrsmのreelsを見た。	C	garbled
+は「サラダパン」と呼ばれる、マヨネーズで和えたたくあんの細切りを挟んだ惣菜パンが製造	は「サラダパン」と呼ばれる、マヨネーズで和えたたくあんの細切りを挟んだ惣菜パンが製造」	C	extra bracket
+PostgreSQLのIndexを張り直す。	PostgreSQL no index を貼り直す。	C	romaji no
+「朝駆け」、逆に深夜に集金を行う事を「夜駆け」という	「朝駆け」、逆に深夜に集金を行うことを「ヨガ家」という」」	C	ヨガ家, extra brackets
+そのnameは覚えやすい。	その舐めは覚えやすい。	C	舐め wrong
+今夜のdinnerはお任せします。	今夜の金子はお任せします。	C	金子 wrong
+三月の末までに百五十人を採用する計画です。	3月の末までに150本を採用する計画です。	C	本 wrong
+NetflixのTitleを検索する。	Netflixnotitlewokensalusuru.	C	romaji
+StripeのWebhookを検証する。	stripeのwebhookをk燃焼する。	C	garbled
+ここにnoteを書いておく。	ここに熱を書いておく。	C	熱 wrong
+新工場の稼働に向けて、設備の試運転を開始した。	新工場の稼働に向けて、設備の視点を開始した。	C	視点 wrong
+経理部に領収書を提出して、立て替えた交通費を精算した。	経理部に領収書を提出して、建て替えた交通費を精算した。	C	建て替えた wrong
+今月の売り上げは四百万円を超えた。	今月の売上は四百蔓延を超えた。	C	蔓延 wrong
+に転じたりすることは	に展示たりすることは	C	展示 wrong
+薔薇の棘に気をつけながら、剪定ばさみで枝を整えた。	薔薇の棘に気をつけながら、剪定ばさみで枝を調えた。	A	variant kanji same word
+このPCは動きが遅い。	このp茶動きが遅い。	C	garbled
+夜中にDiscordで友達とgameをした。	夜中にdiscordで友達とgameをSHたい。	C	garbled
+FigmaでDesignを共有します。	figmaでdesignを共有しだす。	C	しだす wrong
+パスワードをresetしてください。	パスワードをレスしてください。	C	レス wrong
+朝のtaskを整理した。	朝の差を整理した。	C	差 wrong
+朝からemailの返信に追われている。	朝から得 Mal の返信に追われている。	C	garbled
+原因はmemoryの不足だった。	gennihnamemorynofusokudatta.	C	romaji
+Googleで調べたけど答えが出てこない。	大声で調べたけど答えが出てこない。	C	大声 wrong
+SoftBankの決算を読んだ。	Softbanknokessanwoyobda.	C	romaji
+百メートルを十三秒で走れるようになった。	百メートルを重さん病で走れるようになった。	C	garbled number
+文書を印刷して配布する。	bunshlを印刷して配布する。	C	romaji
+週末にhikingへ行ってきた。	週末に行き NG へ行ってきた。	C	garbled
+TwitterのTrendに地元の名前が出ていた。	twitter no trend にij元の名前が出ていた。	C	garbled
+M&Aの交渉が進んでいる。	魔の交渉あ進んでいる。	C	garbled
+締め切りは九月三十日です。	締切は九月三十日です。	A	okurigana
+三年前に買った時計は一万八千円だった。	3年前に買ったときは1万8,000円だった。	B	ときは natural sentence
+八千メートル級の山に登るには数年の訓練が必要だ。	8000メートル級の山に登るには数年の訓練が必要だ。	A	numeral notation
+UXの調査を来月行う。	うん御調査を来月行う。	C	garbled
+目標の百万円まであと半分だ。	目標お百万円まで後半分だ。	C	お for の
+現場の状況を確認してから、改めて対応を検討します。	会gンバの状況を確認してから、改めて対応を検討します。	C	garbled
+毎朝六時半に起きて、七時十分の電車に乗る。	毎朝6時半に生きて、7時10分の電車に乗る。	C	生きて wrong
+夜は涼しくなってきたので、薄手の毛布を一枚出した。	夜は涼しくなってきたので、薄手の毛布をいch暇いだした。	C	garbled
+ケーキを焼いたら焦がしてしまった。	ケーキをやitsラコがしてしまった。	C	garbled
+打席を迎えた横浜ベイスターズの代打鈴木尚典をファーストゴロに打ち取っ	打席を迎えた横浜ベイスターズの代打鈴木貴教をファーストゴロに打ち取っ	C	wrong proper noun
+桜島を望む鹿児島の温泉に泊まった。	桜島を望む鹿児島の温泉に留まった。	C	留まった wrong
+稼働率が八十パーセントを下回ったため、原因を調査する。	稼働率が八十%を下回ったため、原因を調査すrj。	C	garbled
+Notionの表を印刷した。	のちpn の票を印刷した。	C	garbled
+ERPの導入に半年かかった。	erp の導入にahn年かかった。	C	garbled
+早起きして朝の空気を吸ってきた。	早起きして朝の空気を救ってきた。	C	救って wrong
+Slackの絵文字が楽しい。	Slack の emoji が楽しい。	A	English for same word
+九月の第二月曜日は祝日で、会社は休みになる。	９月の第に月曜日は祝日で、会社は休みになる。	C	kana number
+しまったが、同じ富野由悠季監督作品である「伝説巨神イデオン」「機動戦士Ｚガンダム」に連なる、同監督独特の救いのないダークな物語に	しまったが、同じ富野喜幸監督作品である「伝説巨神イデオン」「機動戦士Ζガンダム」に連なる、同監督独特の救いのないダークな物語に	C	wrong proper noun
+明日はbusで通勤する。	明日はバスで通勤する。	A	katakana for English
+原料が大変だ。	減量が大変だ。	C	減量 does not fit context
+新聞を取るのをやめて、ニュースはスマホで見るようにした。	新聞をとるのをやめて、ニュースはスマホで見るようにした。	A	notation only
+Wordで文書を校正した。	word でbusん穂を構成した。	C	garbled
+質問が多くて時間が足りなかった。	子rスモンが多くて時間が足りなかった。	C	garbled
+夏の思い出を絵日記に描いた。	夏の思い出woe日記に書いた。	C	garbled
+さっきの話、本当なの？	さっきの話、hlntounaの？	C	romaji
+公訴権の濫用	控訴権の濫用	C	控訴権 wrong term
+石川さんの案内で、鎌倉の古い寺を巡った。	石川山の案内で、鎌倉の古き寺をめぐった。	C	石川山 wrong
+妹は絵を描くのが好きだ。	妹亜屁を描くのが好きだ。	C	garbled
+道に迷って知らない町に着いた。	未cっ日に迷って知らない街についた。	C	garbled
+bedが固くてよく眠れなかった。	べが硬くてよく眠れなかった。	C	べ wrong
+庭の木を切って薪にした。	庭お気を切って巻きにした。	C	wrong words
+travelの計画をGoogleで調べた。	travel の計画をgoofぇで調べた。	C	garbled
+雨の日はcoffeeとbookが一番だ。	雨の日は coffee と book が地番だ。	C	地番 wrong
+雪で電車が止まっている。	雪でdenshqが止まっている。	C	romaji
+来週のpresentationが不安だ。	来週の折れ線達音が不安だ。	C	garbled
+Pythonのvenvを作り直した。	python no venvv を作り直した。	C	romaji no
+DeepLで英文のMailを翻訳した。	Deepldeeibunnnomailwohonnyaukshita.	C	romaji
+オンラインのlessonで英語を習っている。	オンラインのぇそんで英語を習っている。	C	garbled
+DropboxにfileをUpしたけど共有できない。	Dropbox に file を UPS ひたけど共有できない。	C	garbled
+ETCカードを車に挿した。	etccカードを車に差した。	C	typo etcc
+今日はスマホをdetoxしよう。	今日はスマホをでとx 使用。	C	garbled
+AIにメールの下書きを手伝ってもらった。	会いにメールの下書きを手伝ってもらった。	C	会い wrong
+会計の処理が終わりました。	会計の SSH 折が終わりました。	C	garbled
+会場のseatは満席です。	顔条のseatは満席です。	C	顔条 wrong
+cameraがきれいで感動した。	カメラがきれいで感動した。	A	katakana for English
+あとでゆっくり話そうね。	atでゆっくり話そうね。	C	romaji
+新しいteamのメンバーとlunchに行った。	新しいエアmのメンバーとlunchに行った。	C	garbled
+千九百九十九年に生まれた彼は今年で二十六歳になる。	1990九年に生まれた彼は今年で26歳になる。	C	wrong number
+AdobeのIllustratorで描いた。	adobeのillustratorで買いts。	C	garbled
+会議の時間は三十分の予定です。	会議の次kんは30分の予定です。	C	garbled
+定期券は三か月で四万七千円、六か月で八万九千円になる。	定期券は3ヶ月で4万7,000円、6ヶ月で8万9,000円になる。	A	numeral notation
+WebSocketの接続が切れる。	websocketの絵s津属が切れる。	C	garbled
+SpotifyのAppが重い。	Spotifynoappgaomoi.	C	romaji
+iPhoneのbatteryが一日もたない。	iPhone no battery が一日持たない。	C	romaji no
+午後四時五十分発の特急は、十分遅れで到着した。	午後4時50分発の特急は、10分遅れで到着した。	A	numeral notation
+KDDIの回線に乗り換えた。	この回線に乗り換えた。	C	この for KDDI
+AndroidのAppを入れてみた。	android no app を入れてっみた。	C	stray kana
+とても暖かい。	とても温かい。	C	温かい for weather
+予定が合わないので延ばします。	予定があかないので伸ばします。	C	あかない wrong
+買い物のついでに、郵便局で荷物を出してきました。	買い物のついでに、郵便局でnimトスを出してきました。	C	garbled
+TailwindのClassが長すぎる。	Tailwindnoclassganagasugriu.	C	romaji
+決定稿	決定校	C	決定校 wrong
+庭の木を切って薪にした。	庭沖を切って巻きにした。	C	wrong words
+DiscordのBotを作ってみる。	Discord の墓とぉ作ってみる。	C	garbled
+SEOの順位が上がってきた。	瀬尾の順位が上がってきた。	C	瀬尾 wrong
+八百屋さんでみかんをおまけしてもらった。	八百屋さんでみかんをおまけしてmoorあった。	C	garbled
+往復の運賃は合わせて二千四百八十円です。	往復の運賃は合わせてに先四百八十円です。	C	garbled number
+Amazonで頼んだ本が届いた。	アマゾンで頼んだ本が届いた。	A	katakana proper noun
+JRの電車が遅れている。	jrのでs版が遅れている。	C	garbled
+訴権の濫用	ソケンの乱用	C	katakana for kanji
+次のmeetingは来週の月曜です。	次の明珍は来週の月曜です。	C	明珍 wrong
+HerokuからRenderへ移行した。	Heroku からrender へ言いこうした。	C	言いこう wrong
+今日は朝から忙しい。	工は朝から忙しい。	C	工 wrong
+MercariでSwitchを売った。	Mercari で witch を売った。	C	witch wrong
+朝のtaskを整理した。	朝のつぁくぉ整理した。	C	garbled
+GCPのProjectを整理した。	Gcpnoprojectwoseirishita.	C	romaji
+WiFiの電波が弱い。	ウィ医の電波が弱い。	C	garbled
+ており、「芸歴も浅く、専門学校での勉強やレッスンを受けていないので自分の力で頑張るしかない。今、	ており、「げいれきもあさく、せんもんがっこうでのべんきょうやれっすんをうけていないのでじぶんのちからでがんばるしかない。いま、」	C	kana left, extra bracket
+TensorFlowからPyTorchに乗り換えた。	Tensorflowkarapytorchninorikaeta.	C	romaji
+この部屋は十二畳で、家賃は八万五千円です。	この部屋は12畳で、家賃は85,000円です。	A	numeral notation
+朝は紅茶を飲むことが多い。	asahkouc葉を飲むことが多い。	C	garbled
+Zoomで会議を開始します。	像で会議を開始します。	C	像 wrong
+AnsibleのPlaybookを書き直す。	ansible no playbook を書き直す。	C	romaji no
+iPhoneのBatteryがすぐ減る。	iPhone no battery がすぐ減る。	C	romaji no
+同僚とteamの目標について話した。	同僚と紙の目標について話した。	C	紙 wrong
+OutlookのSignatureを直す。	Outlooknosiggnaturewonaosu.	C	romaji
+Googleカレンダーを共有した。	google彼のd-を共有した。	C	garbled
+PRを出したらCIが落ちた。	prを出し垂らしが落ちた。	C	garbled
+SpotifyのPlaylistを作った。	spotify no playlost を作った。	C	romaji, typo
+GmailのFilterを設定した。	gmail no fliter を設定した。	C	romaji, typo
+OpenAIのAPIキーを再発行した。	OpenAIのs日キーを再発行した。	C	garbled
+Facebookの昔の投稿が出てきた。	Facebooknoumkashinotoukougadetekita.	C	romaji
+MercariでSwitchを売った。	目r借りdewwitchを売った。	C	garbled
+伊藤さんからの紹介で横浜の会社を訪ねた。	伊藤さんからの消化器で横浜の会社を訪ねた。	C	消化器 wrong
+ネットのnewsを読んで落ち込んだ。	ネットのnewsを呼んで落ち込んだ。	C	呼んで wrong
+窓の外を鳥が飛んでいった。	窓の外を取りが飛んで行った。	C	取り wrong
+この本は二百四十ページあります。	この本は二百ヨンジュッページあります。	C	katakana number
+NetflixのAccountを共有した。	netflix no avcount を共有した。	C	romaji no, typo
+LINEのGroupに入れてね。	line のgりup に入れてね。	C	garbled
+このlistに名前を足して。	このいst に名前を足して。	C	garbled
+二十四時間営業の店が駅前に三軒ある。	24時間営業の店が駅前に三軒ある。	A	numeral notation
+ここでtaxiを拾おう。	ここode taxi を拾おう。	C	garbled
+CEOのスピーチが良かった。	瀬尾のスピーチが良かった。	C	瀬尾 wrong
+OAuthのTokenが期限切れです。	oauthのtokenがk言ギレです。	C	garbled
+Teamsのチャットで質問した。	得たmsのチャットで質問した。	C	garbled
+さっきのmessageは読んだよ。	さあっきのmessageハヨンだよ。	C	garbled
+このsizeで大丈夫ですか？	この自然で大丈夫ですか？	C	自然 wrong
+BCPの訓練を実施した。	Bcpnokunrenwojisshishta.	C	romaji
+返信待ち	変身待ち	C	変身 wrong
+出席番号は十七番です。	出席番号は重七番です。	C	wrong number
+大震災被災地支援試合としてオープン戦・巨人対阪神が施行され、会場に募金箱が設置されたほか、半旗掲揚、黙祷が	大震災被災地支援慈愛としてオープン戦・巨人対阪神が施行され、会場に募金箱が設置された他、半旗掲揚、黙とうが	C	慈愛 wrong
+今日はとてもbusyだった。	今日はtoteもbusyだった。	C	romaji left
+Windowsの起動が速くなった。	ウィンフォwsの起動が早くなった。	C	garbled
+しばらくベランダで眺めていた。	しばらくベランダッで眺めていた。	C	stray kana
+会費は一人三千五百円です。	会費は1人3500rんです。	C	garbled
+REST APIとGraphQLを比較する。	rest api to graphql を比較する。	C	romaji to
+お疲れ様です。本日の作業は以上で終了です。	お疲れ様です。本日の作業は事情で終了です。	C	事情 wrong
+のブラスターキャノンを２基、トゥ・ケーブルの発射可能なハープーン・ガン（銛撃ち砲）を	のぶらすたーきゃのんをにき、とぅ・けーぶるのはっしゃかのうなはーぷーん・がん(もりうちほう)を)	C	kana left, extra bracket
+NotionのPageをPDFで書き出す。	notionのpageをpdfで書きだす。	A	notation only
+EメールでなくLINEで送って。	えメールでなくline で送って。	C	えメール odd
+InstagramのReelsを見た。	Instagrsmnoreelswomita.	C	romaji
+GitHubでPull requestを出す。	Githubdepullrequestwoasu.	C	romaji
+を変えるべく挑戦した一作（本人談）」で、	をかえるべくちょうせんしたいっさく(ほんにんだん)」で、)	C	kana left, extra bracket
+山本さんは大阪支社に異動した。	山本さんは多さ Kash 氏は2移動した。	C	garbled
+参加者の約四割が三十代で、二割が四十代だった。	参加者の約4割が30代で、2割が40代だった。	A	numeral notation
+JRの電車が遅れている。	jr のでsn葉が遅れている。	C	garbled
+クロワッサンがおいしかった。	くおrわっさんが美味しかった。	C	garbled
+Notionに議事録をまとめた。	後のに議事録をまとめた。	C	後の wrong
+窺える	伺える	B	伺える plausible
+今週のScheduleを確認した。	今週のsっチェづぇを確認した。	C	garbled
+今日のweatherは晴れだ。	今日のウェア連れは晴れだ。	C	garbled
+作業中のfileが消えた。	作業中のfile がkidた。	C	garbled
+iPhoneの時間設定が違う。	入江の時間設定が違う。	C	入江 wrong
+何人かからmessageが届いた。	んんインカからメッサ気が届いた。	C	garbled
+休みの日は、近くの図書館で本を読んだり、散歩をしたりして過ごします。	休みの日は、近くの図書館で本を読んだり、散歩をしたりしてうsごします。	C	garbled
+今朝はcoffeeを二杯飲んだ。	Kesahacoffeewonihainonda.	C	romaji
+蜘蛛が多い。	クモが多い。	A	katakana notation
+窓の外を眺めながら本を読む。	窓のs遠を眺めながら本を読む。	C	garbled
+AdobeのIllustratorで描いた。	Adobenoillustratordekaits.	C	romaji
+「朝駆け」、逆に深夜に集金を行う事を「夜駆け」という	「朝駆け」、逆に深夜に集金を行うことを「ヨガケ」という	C	katakana for kanji
+ここでtaxiを拾おう。	ここお出たぃを拾おう。	C	garbled
+応募の総数は二万三千件で、倍率は約五倍になった。	応募の総数は2万3,000件で、倍率は約5倍になった。	A	numeral notation
+OAuthのTokenが期限切れです。	oauthのtokenがk元切れです。	C	garbled
+SONYのカメラを使っている。	ソニョンカメラを扱っている。	C	garbled
+Teamsのチャットで質問した。	ETAMSN おチャットで質問した。	C	garbled
+夕方からrainになるそうだ。	夕方からラインにあるそうだ。	C	ライン wrong
+定員は五十名で、残りはあと七席です。	定員は五十名で、残りはあとなな席です。	C	kana number
+PayPayで支払いを済ませた。	Paypay でしばらいを済ませた。	C	kana left
+会議のagendaを共有します。	会議の上げんだを共有します。	C	garbled
+FigmaでDesignを共有します。	figまでdesignを共有します。	C	figまで garbled
+RubyのGemを更新したらTestが落ちた。	ruby no gem を更新したらtest が落ちた。	C	romaji no
+Teamsのチャットで質問した。	えたms のチャットで質問した。	C	garbled
+WhatsAppで家族と話した。	ワツァっぽで家族と話した。	C	garbled
+「笑いの野球	「笑いの野球」	C	extra bracket
+YAMLのIndentがずれている。	YAML のイン dent が図売れている。	C	garbled
+BlenderのRenderが終わった。	blender no render が終わった。	C	romaji no
+Claude CodeでBugを直した。	claudecodedebugを直した。	C	romaji
+契約は二年更新で、解約には三か月前の通知が必要です。	契約は二年抗shにで、解約には三か月前の通知が必要です。	C	garbled
+新幹線の窓から富士山が見えた。	新幹線の窓から富士山ためた。	C	garbled
+宇治の平等院は十円玉の絵柄になっている。	氏の平等院は十円玉の絵柄になっている。	C	氏 wrong
+Zoomの画面共有ができない。	その画面共有ができない。	C	その for Zoom
+FlutterのWidgetが重い。	Flutternowidgetgaomoi.	C	romaji
+稼働率が八十パーセントを下回ったため、原因を調査する。	稼働率が80%を下回ったため、原因を調査する。	A	numeral notation
+土に触れていると心が落ち着く。	土に触れているところが落ち着く。	C	ところ wrong
+TailwindのClassが長すぎる。	tailwind no class が流すgrいう。	C	garbled
+気温が三十八度を超える猛暑日が続いた。	気温が三十鉢度を超える猛暑日が続いた。	C	鉢 wrong number
+冷たい風が吹いてきたので、上着を羽織って外に出た。	冷たい風が吹いて来たので、上着を羽織って外に出た。	A	notation only
+ここのwifiは速いね。	ここぼうぃフィは早いね。	C	garbled
+奈良の東大寺で大仏を見学した。	7rの東大寺で大仏を見学した。	C	garbled
+家族で食卓を囲む時間を大切にしている。	家族でshpく卓を囲む時間を大切にしている。	C	garbled
+デスクのlightを変えたら作業がはかどる。	デスクのlightを買えたら作業がはかどる。	C	買えたら wrong
+新しいPCが届いた。	Atarahsiipcgatodoita.	C	romaji
+AmazonのReviewを参考にする。	amazon no review を参考にする。	C	romaji no
+LINEで写真を送った。	libえで写真を送った。	C	garbled
+庭の木に実がなった。	庭の木に実が鳴った。	C	鳴った wrong
+新しいteamのメンバーとlunchに行った。	新しいエマのメンバートゥン地に行った。	C	garbled
+GrafanaのDashboardを作った。	grafana no dashboard ヲタ浮くった。	C	garbled
+特殊な能力を有しており、スペキュラーはその能力を戦闘中でも増幅して活用できるように本機を強化しており、これによって本機特有の『幻影	特殊な能力を有しており、スペキュラーはその能力を戦闘中でも増幅して活用できるように本気を強化しており、これによって本機特有の「幻影」	C	本気 wrong, bracket changed
+DjangoのMigrationを実行する。	django no migration を実行する。	C	romaji no
+RAIDの構成を見直したい。	ライドの構成を見直したい。	C	ライド wrong
+SupabaseでDBを立てた。	spabasededbwotateta.	C	romaji
+ShopifyでStoreを開いた。	shopifyでst取れを開いた。	C	garbled
+第三回の審査は十一月六日に行われる。	第3回の審査は十一月6日に行われる。	A	numeral notation
+SaaSの契約を見直す。	さas の契約を見直す。	C	garbled
+Hugging Faceでモデルを探す。	Hugginggfacedemoderuwosagasu.	C	romaji
+CSSのGridで配置を直した。	css no grid では位置を直した。	C	wrong words
+printerの紙がなくなった。	Printer の髪がなくなった。	C	髪 wrong
+KotlinでAndroidアプリを作る。	Kotlindeandroidapuriwotsjkuru.	C	romaji
+LINEスタンプを三つ買った。	lineスタンプを見つかった。	C	見つかった wrong
+今日はなんだかhappyだ。	今日はなんだかはappy だ。	C	garbled
+二段階認証を有効にして安全性を高める。	に段階認証を有効にして安全性を高める。	C	kana number
+マラソンの距離は四十二点一九五キロメートルだ。	マラソンの距離は四十二点イ地球ごきろめーとるだ。	C	garbled
+さっそくbookmarkを挟んで読み始めた。	早速っボコまりを挟んで読み始めた。	C	garbled
+UnityのPrefabを複製した。	unity no prefab を複製した。	C	romaji no
+夜のwalkは気持ちがいい。	夜の脇は気持ちがいい。	C	脇 wrong
+CloudflareのWorkersを試す。	cloudflare no workers を試す。	C	romaji no
+の共同実施を背景に協力・連携関係の積み重ねが有り、県内でも合併までの所要期間は最速であっ	の共同実施を背景に協力・連携関係の積み重ねがあり、県内でも合併までの所要期間は細則であっ	C	細則 wrong
+青森のねぶた祭りは毎年八月に開かれる。	青森のねぶた祭は毎年八月に開かれる。	A	okurigana
+デザインを直すのに時間がかかった。	デザインを直すのにじkznがかかった。	C	garbled
+玄関の靴を揃えて並べた。	玄関の靴を揃えてならbta。	C	romaji left
+夏休みはtripに行きたい。	natsuyasmuiはtripに行きたい。	C	romaji
+来年の一月二十七日に結婚式を挙げる予定だ。	来年の一月に十七日に結婚式を上げる予定だ。	C	kana number, 上げる
+ドラマのendingが予想外だった。	ドラマのえんdinv が予想外だった。	C	garbled
+WhatsAppのGroupに追加された。	WhatsAppp no group に追加された。	C	romaji no
+ゲームのbossが強すぎて倒せない。	ゲームのボソが強すぎて倒せない。	C	ボソ wrong
+新しいwebサイトを公開した。	新しいウェブサイトを公開した。	A	katakana for English
+InstagramのStoryを毎日見る。	Instagramnosorywomainichimiru.	C	romaji
+ぬるいお湯にゆっくり浸かった。	ぬるいようにゆっくり使った。	C	wrong words
+試験が終わって解放された。	試験が終わって解放asれた。	C	garbled
+Penの書き心地がいい。	ESPN の書き心地がいい。	C	ESPN wrong
+HerokuからRenderへ移行した。	へ6から render 並行した。	C	garbled
+iPadで絵を描くのにはまっている。	iPad で絵を書くのにはなっている。	C	はなっている wrong
+RabbitMQのQueueが詰まった。	Rabbitmqnoqueuegatsjmatta.	C	romaji
+今月の売り上げは先月より良かったです。	今月のういrageは先月より良かったです。	C	garbled
+今月のbudgetは足りない。	今月のbug出てゃ足りない。	C	garbled
+映画のチケットを二枚取ったよ。	映画のチケットを2枚撮ったよ。	C	撮った wrong
+JRの電車が遅れている。	JRnodes ん歯が遅れている。	C	garbled
+Excelの関数が分からず先輩に教わった。	えっせl の関数がわからず先輩に教わった。	C	garbled
+ポルティチの唖娘	ポルティチの推し娘	C	推し wrong
+SamsungとAppleの決算を比べた。	Samsungtoapplenokessanwokurabeta.	C	romaji
+次のplanを考えよう。	次ンッplanを考えよう。	C	garbled
+RAIDの構成を見直したい。	raided の構成を見直したい。	C	raided wrong
+NPMのパッケージを更新する。	のみのパッケージを更新する。	C	のみ wrong
+でもlessonで習った所が出て助かった。	でmole損で習ったところが出て助かった。	C	garbled
+Penの書き心地がいい。	ペンのか着心地がいい。	C	wrong words
+のブラスターキャノンを２基、トゥ・ケーブルの発射可能なハープーン・ガン（銛撃ち砲）を	のブラスターキャノンを2基、トゥ・ケーブルの発射可能なハープーン・ガン（森内砲）を	C	森内砲 wrong
+千葉の幕張メッセで開かれる展示会に行く。	千葉の幕張messedr開かれる展示会に行く。	C	romaji
+YAMLのIndentがずれている。	yaml no indent がズレている。	C	romaji no
+SlackのChannelにURLを貼っておく。	slack no channel にうtl を貼っておく。	C	garbled
+AIにメールの下書きを手伝ってもらった。	兄メールの下書きを手伝ってもらった。	C	兄 wrong
+今月のbudgetは足りない。	今月の bug で that あり無い。	C	garbled
+QRコードを読み取ってください。	レコードを読み取ってください。	C	レコード wrong
+GmailのInboxが満杯だ。	gmailノインboxが満杯だ。	C	garbled
+週末に草むしりをしなければ。	週matsすに草むしりをしなければ。	C	garbled
+今からshopping行ってくる。	今からっしょっピン切ってくる。	C	garbled
+揚げたては何よりもおいしい。	和えたてはなによりも美味しい。	C	和えたて wrong
+今日はmondayなのに元気が出ない。	今日は MondayNaN に元気が出ない。	C	garbled
+今日のtestは満点だった。	今日のtest はマネtnだった。	C	garbled
+青年誌で描くことの理由として、男性青年誌における男性優位の性意識（	せいねんしでかくことのりゆうとして、だんせいせいねんしにおけるだんせいゆういのせいいしき()	C	kana left, extra bracket
+何も言わずに行ってしまった。	何も言わずに言ってしまった。	C	言って wrong
+OutlookのSignatureを直す。	outlook のしggnature を直す。	C	garbled
+甲板脇のハッチから対空機銃群	甲板脇のハッチから対空機銃軍	C	軍 wrong
+HRの担当者に連絡した。	の担当者に連絡した。	C	missing HR
+明日のtripは中止になった。	明日のチリは中止になった。	C	チリ wrong
+今日のtestは満点だった。	Kyounotesthamanetndatta.	C	romaji
+RedisのCacheが溢れている。	tedis no cache が溢れている。	C	garbled, romaji no
+ChromeのTabが多すぎる。	chrome no tab が多すぎる。	C	romaji no
+ERPの導入に半年かかった。	への導入に半年かかった。	C	missing ERP
+軍として編成し始めたが、基準に合ったコサックは殆どいなかったので、内務人民委員部の士官や赤軍の兵士	ぐんとして編成し始めたが、基準にあったコサックはほとんどいなかったので、内務人民委員部の士官や赤軍の兵士	C	kana ぐん left
+二十代から六十代までの幅広い年齢の人が集まった。	二重台から六十台までの幅広い年齢の人が集まった。	C	wrong numbers
+契約は二年更新で、解約には三か月前の通知が必要です。	契約はにnennkoushにで、解約には三ヶ月前の通知が必要です。	C	romaji
+今日のlessonは楽しかった。	この欠損は楽しかった。	C	欠損 wrong
+TwitterのTrendに地元の名前が出ていた。	twitter no trend に地元の名前が出ていた。	C	romaji no
+スマホのstorageがいっぱいだ。	スマホのstorage 外っp地だ。	C	garbled
+Slackのstatusを会議中にした。	slack のstatus を会議中に shit。	C	garbled
+電車の運賃が十円値上がりして、二百三十円になった。	電車の運賃が重円値上がりして、二百三十円になった。	C	重円 wrong number
+最後のslideを直します。	西尾の slide を治します。	C	wrong words
+GitHubの権限を変更した。	GitHub のけんgewの変更した。	C	garbled
+毎朝六時に起きて、散歩をしてから朝ごはんを作ります。	毎朝六時に起きて、sapのをしてから朝ごはんを作ります。	C	garbled
+Appleの発表を待っている。	Apple の発表を待ってる。	A	colloquial contraction
+母とvideo callをした。	母とヴィデオかぉぉした。	C	garbled
+今日のmeetingは長かった。	今日のめえちんf は長かった。	C	garbled
+意外とうまくできた。	以外当m買うできた。	C	garbled
+ないらしい（大切なものにユリを挙げ	ないらしい(たいせつなものにゆりをあげ)	C	kana left, extra bracket
+作業中のfileが消えた。	作業中のfileがきd多。	C	garbled
+四十五分の電車の遅れで、会議が三十分遅れて始まった。	四十語墳の電車の遅れで、会議が三十分遅れて始まった。	C	wrong number
+PhotoshopのLayerを統合する。	pjoとshop no layer を統合する。	C	garbled
+Slackのstatusを会議中にした。	slack no status を会議中にした。	C	romaji no
+Pythonのvenvを作り直した。	ぷてょんオヴェンッを作り直した。	C	garbled
+大震災被災地支援試合としてオープン戦・巨人対阪神が施行され、会場に募金箱が設置されたほか、半旗掲揚、黙祷が	大震災被災地支援地合いとしてオープン戦・巨人対阪神が施工され、会場に募金箱が設置されたほか、搬器掲揚、黙祷が	C	wrong words
+MercariでSwitchを売った。	Mercarideswitchwoutta.	C	romaji
+出張でhotelに泊まった。	出張でホテに止まった。	C	garbled
+空がだんだん暗くなってきた。	空が編んだん暗くなって来た。	C	編んだん wrong
+Googleの会議に参加した。	午後下の会議に参加した。	C	wrong words
+AdobeのIllustratorで描いた。	adobe no illustrator デカits。	C	garbled
+PostgreSQLのIndexを張り直す。	PostgreSQL のいねdx を貼り直す。	C	garbled
+駅前のhotelに泊まりました。	駅前のホティに泊まりました。	C	ホティ wrong
+近所の祭りで金魚をすくった。	近所のmayスリで金魚を救った。	C	garbled
+そのcheckは終わっています。	そのcheckは終わって異msau。	C	garbled
+無く、ガミラスのデスラー総統から初めて入電した時には、作画スタッフに	なく、ガミラスのデスラー掃討から初めて入電した時には、作画スタッフに	C	掃討 wrong
+駅前の本屋で雑誌を買った。	笑前の本屋で雑誌を買った。	C	笑前 wrong
+空のboxを捨てておいた。	からのボズぉ捨てておいた。	C	garbled
+たまにはoffにしたほうがいい。	たまにはオフにしたほうがいい。	A	katakana for English
+今朝はcoffeeを二杯飲んだ。	今朝はcodfeeを2日飲んだ。	C	2日 wrong
+これ以降の続編を書くことを何度か依頼されるも、「ゴジラを殺すのがかわいそうだから	これいこうのぞくへんをかくことをなんどかいらいされるも、「ごじらをころすのがかわいそうだから」	C	kana left, extra bracket
+近所の子どもに勉強を教えている。	kin野の子どもに勉強を教えている。	C	romaji left
+SvelteでSPAを作り直した。	svelteでspaを作りのsビタ。	C	garbled
+今朝はcoffeeを二杯飲んだ。	今朝はcodfee をに杯のんだ。	C	kana number
+先週のmeetingは長かった。	千h数のmeetingは長かった。	C	garbled
+URLの末尾にスラッシュを付ける。	売りの末尾にスラッシュをつける。	C	売り wrong
+決算の数字を精査した結果、一部の計上に誤りが見つかった。	決算の数字を精査したけkじゃ、一部の形状に誤りが見つかった。	C	garbled, 形状
+さんファン歴が高校時代から…）と政治関係の記事（若い時分にちょっぴり新党さきがけに関った時代有り）にも投稿すると思います	さんファン歴が高校時代から。。。）と政治関係の記事（若い自分にちょっぴり新党さきがけに関わった時代あり）にも投稿すると思います	C	自分 wrong
+YahooのMailを確認した。	yahoo no mail を確認した。	C	romaji no
+MBAを取るために留学する。	間を取るために留学する。	C	間 wrong
+体重が二キロ減って六十五キロになった。	体重がにキロ減って六重五キロになった。	C	wrong numbers
+海で貝殻を拾って帰った。	意味で貝殻を拾って帰った。	C	意味 wrong
+SQLiteのファイルが破損した。	SQL いてのファイルが破損した。	C	garbled
+事で、縦５０ｃｍ横５０ｃｍのバースデーケーキと長さ５０ｃｍの	ことで、立て五十センチメートル横五十センチメートルのバースデーケーキと長さ五十センチメートルの	C	立て wrong
+TypeScriptの型定義を修正した。	Typescript の形定義を修正した。	C	形定義 wrong
+今日は一日中、家でごろごろしていたよ。	今日はいcっ日にち中、家でゴロゴロしていたよ。	C	garbled
+冷蔵庫にsaladとsoupがある。	冷蔵庫にsalad to soup がある。	C	romaji to
+KafkaのTopicを三つ作る。	か神戸日を3つ作る。	C	garbled
+朝から賑やかな一日だ。	朝から賑やかないchにchiだ。	C	romaji
+その会社のWebsiteを見た。	その会社のヲシテを見た。	C	garbled
+決定稿	決定後	C	決定後 wrong
+契約は二年更新で、解約には三か月前の通知が必要です。	契約はに年更新で、解約には三ヶ月前の通知が必要です。	C	kana number
+NotionにNoteを書いておいたよ。	notion にのてを書いておいたよ。	C	garbled
+山本さんは大阪支社に異動した。	山本さんは尾osakash子はに移動した。	C	garbled
+IPOの価格が決まった。	歩の価格が決まった。	C	歩 wrong
+DropboxにfileをUpしたけど共有できない。	dropbox にfile をup 下けど共有できない。	C	下けど wrong
+RubyのGemを更新したらTestが落ちた。	ruby no gem を更新したらtest ガチた。	C	garbled
+これから行くぞー	これからいくぞー	A	notation only
+ETCカードを車に挿した。	テックカードを車に刺した。	C	テック wrong
+新しいcameraを買いたい。	新しいカメラを解体。	C	解体 wrong
+三年前に買った時計は一万八千円だった。	三年前に買った時計は一万はっ千円だった。	C	kana number
+眠くてもう目が開かない。	ねむk杖も埋めがあかない。	C	garbled
+gRPCでサービス間を繋ぐ。	下痢でサービス間をつなぐ。	C	下痢 wrong
+冷たい風が吹いてきたので、上着を羽織って外に出た。	冷たい風が吹いて駅他ので、上着を羽織って外に出た。	C	garbled
+このビルは地上四十階、地下三階建てです。	このビウr8畳40階、地下三階建てです。	C	garbled
+lunchは何を食べる？	lunxhはなにを食べる？	C	typo
+RabbitMQのQueueが詰まった。	Rabbitmqnoqueuegatsumatta.	C	romaji
+外に出ないで過ごした。	外に dna 位で過ごした。	C	garbled
+このtableは少し重い。	この他bっぇは少し重い。	C	garbled
+古いphotoを整理しよう。	古いpohとを整理しよう。	C	garbled
+YahooのNewsを毎朝読む。	yahoo no news を毎朝読む。	C	romaji no
+このcoffeeはおいしいね。	子起こっフェイはおいしいね。	C	garbled
+週末はfriendとcafeに行く予定だ。	週末はfriend とカフェに浮く予定だ。	C	浮く wrong
+昔の友達に会う機会があって、懐かしい話をたくさんしたんだ。	昔の友達に会う機会があって、ナツァしい話をたくさんしたんだ。	C	garbled
+TailwindのClassが長すぎる。	tailwind no class が長すぎる。	C	romaji no
+NHKの番組を録画する。	2の番組を録画する。	C	2 wrong
+データベースの索引を作り直したら検索が速くなった。	データベースの作品を作り直したら検索が早くなった。	C	作品 wrong
+reviewが来るまで少し待とう。	レシewが来るまで少し纏う。	C	garbled
+BlenderのRenderが終わった。	blendでrのrenderが終わった。	C	garbled
+新しいcafeがオープンした。	新しいカフェgal-punした。	C	garbled
+ペテルブルグ軍の拠点跡から北斗らが発掘	ペテルブルグ軍の拠点跡から北杜らが発掘	C	wrong proper noun
+の慣行に従うべきこと、において、株式会社は、法務省令（会社計算規則）で定めるところにより、	のかんこうにしたがうべきこと、において、かぶしきがいしゃは、ほうむしょうれい(かいしゃけいさんきそく)でさだめるところにより、)	C	kana left, extra bracket
+キーボードの配列を変えてみた。	キーボードのはいえrつを変えてみた。	C	garbled
+このmusicはよく眠れる。	この虫茶よっく眠れる。	C	garbled
+終わった後にlunchを食べて少し休んだ。	終わったあとにlunch を食べて少しay住んだ。	C	garbled
+契約は二年更新で、解約には三か月前の通知が必要です。	契約はに年校sh二で、解約には三ヶ月前の通知が必要です。	C	garbled
+会議室の鍵を借りてきます。	会議室の鍵を借りていきます。	B	借りていきます natural
+Terraformで環境をコード化する。	テッラフォルムで環境をコード化する。	C	wrong name
+Amazonで頼んだ本が届いた。	あまゾオンで頼んだ本が届いた。	C	garbled
+hotelを探さなくては。	hptelwosagasanakuteha.	C	romaji
+Googleマップでrouteを調べた。	ゴゴエマップでローテを調べた。	C	garbled
+このsoundは耳に優しい。	この sounded は耳に優しい。	C	sounded wrong
+CSSのGridで配置を直した。	css のgrid で配置をなおおした。	C	stray kana
+SSDの寿命が心配だ。	ssdnojumyiugashinpaida.	C	romaji
+花瓶に新しい花を飾ったら、部屋が明るくなった。	花瓶に新しい花をkqざったら、部屋が明るくなった。	C	garbled
+PowerPointのslideを深夜まで作った。	Powerpointnosldiewoshinnyamadetsukutta.	C	romaji
+歳をとると病院の話ばかりになる	歳を取ると病院の話ばかりになる	A	notation only
+二段階認証を有効にして安全性を高める。	二段kia認証を有効にして安全性を高める。	C	garbled
+NotionにNoteを書いておいたよ。	落ち音医の手を書いておいたよ。	C	garbled
+名古屋城の金の鯱は、街のシンボルになっている。	名古屋城の金の鯱は、町のシンボルになっている。	A	variant kanji
+来週から新しい学校に通うんだ。緊張するなあ。	raishuukaraatarashiigakkounikayounda.kinhcousurunaa。	C	romaji
+そのideaはいいと思う。	そのアイデアはいいと思う。	A	katakana for English
+３年９月１５日、友人のデニース・マクネーアが白人優越論者による１６番街聖ヨハネ教会での爆弾テロ	三年九月十五日、友人のデニース・膜ねーアガ白人優越論者による十六番外聖ヨハネ協会での爆弾テロ	C	garbled, 協会
+冷蔵庫にsaladとsoupがある。	冷蔵庫にさぁ塗装がある。	C	wrong words
+この橋は全長八百メートル、完成までに七年かかった。	この橋は前h高八百メートル、完成までに七年かかった。	C	garbled
+このdataは古いかもしれない。	この方は古いかもしれない。	C	方 for data
+今日のworkは終わりです。	今日のをfk は終わりです。	C	garbled
+今夜のdinnerはお任せします。	今夜nodいんねrはおまかせします。	C	garbled
+されます』と言う表現は、いかにも私がどこかのサイトから画像を盗用し	されます」という表現は、いかにも私がどこかのサイトから画像を盗用し	A	bracket style, notation
+NotionのPageを複製した。	のチノのパゲを複製した。	C	garbled
+FastAPIでエンドポイントを書く。	fast日でエンドポイントを書く。	C	garbled
+秋田の角館は武家屋敷が並ぶ静かな町だ。	秋田の角館は武家屋敷が奈良bushkずかな町田。	C	garbled
+中国工程院	中国皇帝院	C	皇帝 wrong
+お腹がすいたから何か食べに行こう。	おなかが吸ういたから何か食べに行こう。	C	吸ういた wrong
+KDDIの回線に乗り換えた。	kっどの回線に乗り換えた。	C	garbled
+公園で犬を放して遊ばせた。	公園で犬を離して遊ばせた。	B	離して natural
+体重が二キロ減って六十五キロになった。	体重がにキロ減って六重五キロになた。	C	wrong numbers, なた
+きれいな花を花瓶に挿した。	綺麗な鼻を花瓶に挿した。	C	鼻 wrong
+の慣行に従うべきこと、において、株式会社は、法務省令（会社計算規則）で定めるところにより、	の慣行に従うべきこと、において、株式会社は、法務省令(会社計算規則)で定めるところにより、)	C	extra bracket
+名古屋城の金の鯱は、街のシンボルになっている。	名古屋城の金の車cっ火は、街のシンボルになっている。	C	garbled
+iPadで絵を描くのにはまっている。	iPad で絵を描くのに放っている。	C	放って wrong
+このdataは古いかもしれない。	小野田田は古いかもしれない。	C	garbled
+夏休みはtripに行きたい。	natsuyasmuihatripniikitai.	C	romaji
+のるかそるか	伸るか反るか	A	kanji form
+百メートルを十三秒で走れるようになった。	百メートルを重さん病ではしれ得るようになった。	C	garbled
+急に雨が降ってきたので、近くの店で雨宿りをしながら止むのを待った。	急に雨が降って来たので、近くの店で雨宿りをしながら止むのを待った。	A	notation only
+JRの電車が遅れている。	jrの出sん派が遅れている。	C	garbled
+BIOSの設定を初期化した。	美osの設定を初期化した。	C	garbled
+iPhoneで写真を撮る機会が増えた。	iPhone で写真をっ撮る機会が増えた。	C	stray kana
+DeNAの株価が上がった。	で名の株価が上がった。	C	garbled
+SwiftのAsyncを学んでいる。	Swiftnoasyncwomanandeiur.	C	romaji
+昭和六十年に建てられた校舎が取り壊される。	昭和六十年に立てられた校舎が取り壊される。	C	立てられた wrong
+夕方からrainになるそうだ。	夕方からラインになるそうだ。	C	ライン wrong
+夏目漱石の小説を久しぶりに読み返した。	夏目そうskiの小説を久しぶりに読み返した。	C	romaji left
+新しいjobが決まったよ。	新しいジョンが決まったよ。	C	ジョン wrong
+同期の競合が発生したので、手動で統合を行った。	同期の競合が発生したので、手動で統合を行なった。	A	okurigana
+電子書籍の端末は、紙の本より軽くて持ち運びやすい。	dens異書籍の端末は、紙の本より軽くて持ち運びやすい。	C	garbled
+その服、かわいいね。	その服、可愛ね。	C	missing い
+しまったが、同じ富野由悠季監督作品である「伝説巨神イデオン」「機動戦士Ｚガンダム」に連なる、同監督独特の救いのないダークな物語に	しまったが、おなじとみのよしゆきかんとくさくひんである「でんせつきょじんいでおん」「きどうせんしぜーたがんだむ」につらなる、どうかんとくどくとくのすくいのないだーくなものがたりに」」	C	kana left, extra brackets
+稼働率が八十パーセントを下回ったため、原因を調査する。	稼働率が鉢樹っ％を下回ったため、原因を調査すrj。	C	garbled
+二十四時間営業の店が駅前に三軒ある。	二重よj起案営業の店が駅前に三元ある。	C	garbled
+きれいな花を花瓶に挿した。	きれいな花を過敏にさした。	C	過敏 wrong
+冗長な構成にして障害時にも止まらないようにする。	冗長な構成にして障害時にも留まらないようにする。	C	留まらない wrong
+夏は暑さで寝苦しいので、扇風機をつけたまま眠ることが多い。	夏は暑さで寝苦しいので、扇風機をつけたまま眠る皓tが多い。	C	garbled
+合計で千二百円になります。	合計で1,200円になります。	A	numeral notation
+与党一強	与党一橋	C	一橋 wrong
+SLAの条件を確認してください。	差の条件を確認してください。	C	差 wrong
+このPCは動きが遅い。	このpc は動きが襲う。	C	襲う wrong
+このsizeで大丈夫ですか？	河野氏是で大丈夫ですか？	C	garbled
+ESGの報告書を作成する。	戦後報告書を作成する。	C	戦後 wrong
+今朝はcoffeeを二杯飲んだ。	今朝はcodfeeをにはいのんだ。	C	kana left
+万一のために週一で続けている。	万一のために週1で続けている。	A	numeral notation
+（制作局	(制作局)	C	extra bracket
+PhotoshopのLayerを統合する。	Pjotoshopnolayerwotougousuru.	C	romaji
+LLaMAのモデルを量子化する。	Lama のモデルを量子化する。	C	wrong proper noun
+今日のweatherは晴れだ。	今日のうぇあthre は晴れだ。	C	garbled
+KotlinでAndroidアプリを作る。	kotlinでandroidアプリをtsjkuru。	C	romaji left
+仕事で知られるリック・ルービンをプロデューサーに迎えたアルバム「	仕事で知られるリック・ルービンをプロデューサーに迎えたアルバム「」	C	extra bracket
+KPIの数字を確認してください。	期の数字を確認してください。	C	期 wrong
+歯医者の予約を入れておいた。	歯医者の予約を入れて置いた。	A	kanji form
+フリマアプリでMercariを使った。	フリマアプリで目r借りを使った。	C	garbled
+散歩の途中で猫に会った。	散歩の途中でネォにあった。	C	garbled
+友達と電話で話した。	友達と電話で Ana した。	C	Ana wrong
+そのimageは大きすぎる。	その見上げは大きすぎる。	C	見上げ wrong
+JRの電車が遅れている。	jrのdesn葉が遅れている。	C	garbled
+最後のslideを直します。	最後の slide を治します。	C	治します wrong
+noteに今日の出来事を書いた。	の手に今日の出来事を書いた。	C	の手 wrong
+PowerPointのSlideを作成する。	PowerPoint no slide を作成する。	C	romaji no
+ログを見るとtypoだった。	ログを見るとつぽだった。	C	つぽ wrong
+映画のチケットを二枚取ったよ。	映画ンおチケットを二枚撮ったよ。	C	garbled, 撮った
+四十二番の番号札をお持ちの方は、三番窓口へお越しください。	四重に番の番号札woo持ちの方は、三番窓口へ起こしください。	C	garbled
+PythonのPandasでCSVを読み込む。	python no pandas でcsv を読み込む。	C	romaji no
+RubyのGemを更新したらTestが落ちた。	rubynogemwokoushinshitaratestgachita.	C	romaji
+朝のrushを避けて早めに出勤した。	朝乗るフォ避けて早めに出勤した。	C	garbled
+マラソンの距離は四十二点一九五キロメートルだ。	マラソンの距離は42.195キロ目-t量だ。	C	garbled
+BtoBの営業を担当している。	bとb の営業を担当している。	C	garbled
+彼は六月二日生まれの双子座だ。	彼は六月二日生のふたご座だ。	A	notation only
+取引先の担当者と電話で日程を調整した。	取引askいの担当者と電話で日程を調整した。	C	garbled
+千九百九十九年に生まれた彼は今年で二十六歳になる。	千級百級獣九年に生まれた彼は今年で二重録再になる。	C	garbled numbers
+試験が終わって解放された。	試験が終わって解放はsれた。	C	garbled
+SlackのStatusを変えた。	Slacknosttuswokaeta.	C	romaji
+三十年ローンで四千万円の家を買うのは、勇気がいる。	三十年ローンで四銭蔓延の家を買うのは、勇気がいる。	C	wrong number
+地震の規模はマグニチュード五点二で、震度は四でした。	地震の規模はマグニチュード5点2で、震度は4でした。	A	numeral notation
+Windowsの起動が速くなった。	winfows の起動が速くなった。	C	typo
+夕方のtalkは中止です。	夕方の武博士です。	C	wrong words
+友達とgameで盛り上がった。	友達とgame でもリアあgった。	C	garbled
+EメールでなくLINEで送って。	へメールでなく LINE で送って。	C	へメール wrong
+windowsのupdateが終わった。	Widowsnoupdategaowatta.	C	romaji
+同僚とteamの目標について話した。	同僚トゲamの目標について話した。	C	garbled
+GitHubでPull requestを出す。	githubでpull requestを指す。	C	指す wrong
+TeamsのMeetingに遅れそう。	teams no meeting に遅れそう。	C	romaji no
+WiFiが遅くて動画が止まる。	Wi-Fi が遅くて動画が止まる。	A	notation only
+一号館の二階には、八つの会議室と二つの資料室があります。	一号館の2階には、8つの会議室と2つの資料室があります。	A	numeral notation
+このwebサイトは見やすい。	このウェブサイトは見やすい。	A	katakana for English
+Penの書き心地がいい。	ペンお書き心地がいい。	C	お for の
+FigmaのCommentに返事する。	figma no comment に返事する。	C	romaji no
+今日は朝から忙しい。	公は朝から忙しい。	C	公 wrong
+朝のrushを避けて早めに出勤した。	朝のるh を避けて早めに出勤した。	C	garbled
+latteがとてもおいしかった。	ぁっ手がとても美味しかった。	C	garbled
+UnityのPrefabを複製した。	Unitynoprefabwofukuseishita.	C	romaji
+データベースのbackupを取った。	データベースのばくkp を取った。	C	garbled
+fileを保存するのを忘れた。	file を保存するのをわすうれた。	C	garbled
+今夜はNetflixのDramaを見る。	今夜はねってぃんドラマを見る。	C	garbled
+Appleの発表を待っている。	Apple の発表を Matt いる。	C	Matt wrong
+SwiftUIのViewを分割した。	Swiftuinoviewwobunkatsushita.	C	romaji
+今日はtestの日だ。	今日初の日だ。	C	初 wrong
+会議のagendaを共有します。	会議イノア原題を共有します。	C	garbled
+SlackでThreadを立てて。	Slackdethreadwotatege.	C	romaji
+Amazonのsaleで本を十冊買ってしまった。	amqゾンno sale で本を十冊買ってしまった。	C	garbled
+URLの末尾にスラッシュを付ける。	url の末尾にすらsz負をつける。	C	garbled
+GrafanaのDashboardを作った。	Grafananodashboardwotsukutta.	C	romaji
+MongoDBのShardを追加する。	もjgodb のしゃrd を追加する。	C	garbled
+OAuthのTokenが期限切れです。	oauthのtokenがk減切れです。	C	garbled
+DiscordのBotを作ってみる。	discord no bot を作ってみる。	C	romaji no
+信書開封罪	新書海風材	C	wrong words
+次のplanを考えよう。	次のパンを考えよう。	C	パン wrong
+週末にcampingへ行く予定です。	週末にcamping 塀uk予定です。	C	garbled
+Figmaで線を引き直した。	figまで線を引き直した。	C	garbled
+iPhoneのbatteryが一日もたない。	ip本絵のbatteryが一日持たない。	C	garbled
+地震の規模はマグニチュード五点二で、震度は四でした。	地震の規模はマグニチュード五店にで、震度は四でした。	C	wrong number
+は、現在の本堂の裏を流れる小川にあったらしく、現在は岸辺に設置されたフェンスに「聖観音	は、げんざいのほんどうのうらをながれるおがわにあったらしく、げんざいはきしべにせっちされたふぇんすに「しょうかんのん」	C	kana left, extra bracket
+待ち合わせは七時四十五分に改札前です。	待ち合わせは七時四十語墳に改札前でうs。	C	garbled
+二十四時間営業の店が駅前に三軒ある。	24時間営業の店が駅前に宣言ある。	C	宣言 wrong
+作業中のfileが消えた。	作業中のフェが来た。	C	wrong words
+寝落ち通話	寝オチ通話	A	katakana notation
+ドラマのendingが予想外だった。	ドラマのエンヂン VGA 予想外だった。	C	garbled
+参加者の約四割が三十代で、二割が四十代だった。	参加者の約4割が30代で、2割が40台だった。	C	40台 wrong
+NotionのPageを複製した。	後の野替えを複製した。	C	garbled
+このtoolは便利だと思う。	このとおっlは便利だと思う。	C	garbled
+駅のbenchで待っている。	駅の bench で Matt ている。	C	Matt wrong
+JSONのパースでエラーが出た。	そのパースでエラーが出た。	C	その for JSON
+空港のgateはどこですか？	空港の方はどこですか?	C	方 wrong
+ネットのnewsを読んで落ち込んだ。	えっとの音を読んで落ち込んだ。	C	garbled
+windowsのupdateが終わった。	widows no update が終わった。	C	typo, romaji no
+この荷物の重さは約七キロで、送料は千五十円です。	この荷物の重さは約7キロで、送料は1,050円です。	A	numeral notation
+オンラインのlessonで英語を習っている。	オンラインの Les 音で英語を習っている。	C	garbled
+GoのGoroutineが増えすぎた。	五のゴロうちねが増えすぎた。	C	garbled
+八月二十日に引き渡しが完了した。	八月は柄に引き渡しが完了した。	C	wrong date
+急に移動になった。	急に異動になった。	C	異動 does not fit context
+マラソンの距離は四十二点一九五キロメートルだ。	マラソンの距離は読ん十二天市旧五キロメートルだ。	C	garbled number
+latteがとてもおいしかった。	ぁってがとても美味しかった。	C	garbled
+DeNAの株価が上がった。	でなの株価が縣。	C	garbled
+朝は紅茶を飲むことが多い。	朝日紅茶を飲むことが多い。	C	朝日 wrong
+Safariが急に落ちた。	サファリが急に落ちた。	A	katakana proper noun
+のブラスターキャノンを２基、トゥ・ケーブルの発射可能なハープーン・ガン（銛撃ち砲）を	のブラスターキャノンを2期、トゥ・ケーブルの発射可能なハープーン・ガン(森内法)を)	C	wrong words, extra bracket
+RAGの精度が思ったより低い。	らの精度が思ったより低い。	C	garbled
+KubernetesのPodがCrashLoopBackOffになった。	Kubernetesnopodgacrashloopbackoffninatta.	C	romaji
+千代田区の人口は約六万七千人だが、昼間は百万人を超える。	千代田区の人口は約六万奈々千人だが、昼間は百万人を超える。	C	奈々 wrong
+NotionにNoteを書いておいたよ。	option に note を書いておいたよ。	C	option wrong
+会場は三階の三〇二号室で、開始は午後一時半です。	開場は三階の三まる2号室で、開始は午後一時半です。	C	開場, まる
+CDNのCacheを無効化した。	千岡チェを無効化した。	C	garbled
+今日のweatherは晴れだ。	Kyounoweatherhahareda.	C	romaji
+M&Aの交渉が進んでいる。	間の交渉が進んでいる。	C	間 wrong
+Zoomの画面共有ができない。	ぞm の画面共有ができない。	C	garbled
+後でmailを確認します。	あと濃を確認します。	C	garbled
+SwiftUIのViewを分割した。	Swift の view を分割した。	C	missing UI
+近所の祭りで金魚をすくった。	近所の祭りで金魚を作った。	C	作った wrong
+でもlessonで習った所が出て助かった。	でもぇ損で習ったところが出て助かった。	C	garbled
+これはbonusの話ではない。	これは bonus の話ではない異。	C	extra 異
+今日はhomeで過ごしてmovieを二本見た。	今日は褒めで過ごしてmovie を日本見た。	C	wrong words
+このsizeで大丈夫ですか？	河野しぜで大丈夫ですか？	C	garbled
+パナソニックの炊飯器に買い替えた。	panなソニックの炊飯器に買い替えた。	C	romaji
+GraphQLのSchemaを更新した。	graphqlのschemaをこうzひんした。	C	garbled
+iPhoneの機種変更を考えている。	ip本rの機種変更を考えている。	C	garbled
+今日はremoteで仕事をした。	今日harem手で仕事をした。	C	garbled
+Nginxの設定ファイルを確認する。	NG 員んお設定ファイルを確認する。	C	garbled
+ETCカードを車に挿した。	etcカードを車に差した。	A	variant kanji, case
+木村さんは宇都宮で餃子を食べたと言っていた。	木村さんは宇都宮でgyようざを食べたと言っていた。	C	romaji left
+道路が混雑して車が進まない。	道路が混雑して車ガスsumsない。	C	garbled
+SpotifyのPlaylistを作った。	Spotifynoplaylistwotsukuta.	C	romaji
+佐藤さんの娘さんは仙台の大学に通っている。	佐藤さmの娘さんは仙台の大学に通っている。	C	typo
+横浜の山下公園から、氷川丸が停泊している様子が見える。	横浜の山下公園から、氷川丸外泊している様子が見える。	C	外泊 wrong
+LINEのGroupに入れてね。	Linenogriupniiretene.	C	romaji
+午前九時から午後五時まで営業しています。	午前くじから午後誤字まで営業しています。	C	wrong numbers
+RubyのGemを更新したらTestが落ちた。	rubynogemwokoushinshitaratestgaochita.	C	romaji
+三年前に買った時計は一万八千円だった。	3年前に買った時計は18000円だった。	A	numeral notation
+GoのGoroutineが増えすぎた。	五のゴロうち値が増えすgit。	C	garbled
+加えた場合において、自己の行為の責任を弁識するに足る知能を備えていない時は、その行為について賠償責任を負わないが、その責任無能力者を監督する法定の義務を負う者は賠償責任を	加えた場合において、自己の行為の責任を弁識するに足る知能を備えていないときは、その行為について賠償責任を負わないが、その責任無能力者を監督する法定の義務を負うものは賠償責任を	A	kana notation only
+な少なさ」であって、「糖分の過剰摂取」はあくまで	な少なさ」であって、「糖分の過剰摂取」はあくまで」	C	extra bracket
+一年は三百六十五日で、うるう年は三百六十六日になる。	一年は365日で、閏年は366日になる。	A	numeral notation
+このmailは迷惑かもしれない。	このマイオは迷惑かもしれない。	C	マイオ wrong
+会議はonlineで行います。	会議はonline del粉います。	C	garbled
+稼働率が八十パーセントを下回ったため、原因を調査する。	稼働率が八十%を下回ったため、原因を調査する。	A	notation only
+いい休日だった。	良い休日dztta。	C	romaji left
+PhotoshopのLayerを統合する。	pjoとshopのlayerを統合する。	C	garbled
+PDFをExcelに変換したい。	Psfwoexcelnihenkanshitai.	C	romaji
+ROIを計算するのに時間がかかる。	リオを計算するのに時間がかかる。	C	リオ wrong
+LLaMAのモデルを量子化する。	っぁっまのモデルを量子化する。	C	garbled
+二十四時間営業の店が駅前に三軒ある。	二重四時間営業の店が駅前に三軒アル。	C	wrong number
+StripeのWebhookを検証する。	stripeのwebhookをkn称する。	C	garbled
+でもlessonで習った所が出て助かった。	デ mole 村で習ったところが出て助かった。	C	garbled
+DockerのImageをRegistryに送る。	docker のいまえg をregistry に送る。	C	garbled
+MongoDBのShardを追加する。	mojgodbnoshardwotsuikasuru.	C	romaji
+権力行為を正当づける権威は国民に存するという	権力行為を正当づける権威は国民に損するという	C	損する wrong
+定価一万二千八百円の商品を、二割引きの特価で販売する。	定価1万2,800円の商品を、2割引の特価で販売する。	A	numeral notation
+構成を頼んだ。	攻勢を頼んだ。	C	攻勢 does not fit context
+往復の運賃は合わせて二千四百八十円です。	往復の運賃は合わせてに戦よんひゃくはちじゅう円です。	C	garbled number
+iPadのPenで絵を描く。	ipadnopendeeokaku.	C	romaji
+新しいappを入れたらバッテリーがすぐ減る。	新しいカップを入れたらバッテリーがすぐ減る。	C	カップ wrong
+RedisのCacheが溢れている。	redis no cache が溢れている。	C	romaji no
+AIにメールの下書きを手伝ってもらった。	aiにめ-rの下書きを手伝ってもらった。	C	garbled
+在宅勤務になってから、通勤の時間を勉強に使えるようになった。	在宅勤務になってから、通勤の時間を勉強に仕えるようになった。	C	仕える wrong
+ここでtaxiを拾おう。	小小尾でtaxiを拾おう。	C	garbled
+今日のconcertは行けない。	今日のフォン背rtはいけない。	C	garbled
+Excelの関数が分からず先輩に教わった。	エッセlの関数がわからず先輩に教わった。	C	garbled
+買い物のついでに、郵便局で荷物を出してきました。	買い物のついでに、郵便局 denim トスを出してきました。	C	garbled
+ANAの便を予約した。	穴の瓶を予約した。	C	wrong words
+新しい企画について、来週の会議でみんなの意見を聞きたいと思っています。	新しい期間ついて、来週の会議でみんなの意見を聞きたいと思っています。	C	期間 wrong
+修理に出すべきか迷う。	周売りに出すべきか迷う。	C	garbled
+開店は十時ちょうどで、閉店は二十一時です。	開店は10時丁度で、閉店は21時です。	A	numeral notation
+lunchは何を食べる？	ぅんっは何を食べる？	C	garbled
+買った野菜を冷蔵庫にしまう。	買った野菜を冷蔵庫にします。	C	します wrong
+Notionの表を印刷した。	後pnの票を印刷した。	C	garbled
+友達の子供が生まれた。	友達の子どもが生まれた。	A	notation only
+IKEAで棚を買ってきた。	以下絵で店を買ってきた。	C	wrong words
+TOYOTAの新型車が発表された。	トヨタの新型車が発表された。	A	katakana proper noun
+際に「不忠者」と非難し	際に「不注射」と非難し	C	不注射 wrong
+IPOの価格が決まった。	ポの価格が決まった。	C	ポ wrong
+大きなbugが見つかった。	大きなビッが見つかった。	C	ビッ wrong
+AzureのCostを毎月確認する。	azure no cost を毎月確認する。	C	romaji no
+きれいな花を花瓶に挿した。	綺麗な波乱を過敏にさした。	C	wrong words
+SoftBankの決算を読んだ。	softbankの決算をよbda。	C	garbled
+八百屋さんでみかんをおまけしてもらった。	八百屋さん Demi 感をおまけして Moor あった。	C	garbled
+JenkinsのPipelineを修正する。	jenkins no pipeline を修正する。	C	romaji no
+iPhoneの機種変更を考えている。	異本の機種変更を考えている。	C	異本 wrong
+WebSocketの接続が切れる。	Websocketnoestsuzokugakireru.	C	romaji
+薔薇の棘に気をつけながら、剪定ばさみで枝を整えた。	薔薇の棘に気をつめながら、剪定ばさみで枝を調えた。	C	気をつめ wrong
+雨上がりの空に虹が出ていた。	雨あがりの空に虹が出ていた。	A	notation only
+道に迷って知らない町に着いた。	未ch日に迷って知らない町に着いた。	C	garbled
+この職場でやっていけそうだ。	この職場で焼いていけそうだ。	C	焼いて wrong
+OutlookのSignatureを直す。	outlook no signature を直す。	C	romaji no
+エレベーターが故障して階段で八階まで登った。	エレベーターが故障して階段で8階まで登った。	A	numeral notation
+NDAを結んでから資料を渡す。	んだあを結んでから資料を渡す。	C	garbled
+そのcheckは終わっています。	Sonocheckhaowatteimsau.	C	romaji
+端末の紛失に備えて、遠隔で初期化できるようにしてある。	端末の紛失に備えて、遠隔で初期化できるようにしている。	B	している natural
+山田さんは東京ガスに就職が決まった。	山田さんは東京ガスにsっ風色が決まった。	C	garbled
+RabbitMQのQueueが詰まった。	RabbitMQ no queue が詰まった。	C	romaji no
+四十五分の電車の遅れで、会議が三十分遅れて始まった。	四十語墳の電車の遅れで、会議が三十分遅れえ始まった。	C	garbled
+いるのかを追究し、また、有性世代の明らかになっていない不完全菌の系統関係を探求し、これをライフワーク	いるのかを追求し、また、優生世代の明らかになっていない不完全菌の系統関係を探求し、これをライフワーク	C	優生 wrong
+養成を謳っていた	妖精を歌っていた	C	wrong words
+Netflixでドラマを一気見してしまった。	Netflix でドラ海女を一気見してしまった。	C	ドラ海女 wrong
+MercariでSwitchを売った。	目r仮でswitchを売った。	C	garbled
+DXの推進を任された。	の推進を任された。	C	missing DX
+この服、似合うかな？	小野服、似合うかな？	C	小野 wrong
+飼っている猫が最近太ってきた。	買っている猫が亜最近太ってきた。	C	買って, 亜 wrong
+SvelteでSPAを作り直した。	Sveltedespawotsukurinaosbita.	C	romaji
+花瓶に新しい花を飾ったら、部屋が明るくなった。	過敏に新しい花をkq雑多ら、部屋が明るくなった。	C	garbled
+隣の庭の柿の木が、塀を越えて枝を伸ばしている。	隣の庭の牡蠣猪木が、塀を越えて枝を伸ばしている。	C	garbled
+CloudflareのWorkersを試す。	cloudflare のをれkrs を試す。	C	garbled
+PostgreSQLのIndexを張り直す。	PostgreSQL の印 EdX を貼り直す。	C	garbled
+AmazonでBookを注文した。	amazonデボオクォ注文した。	C	garbled
+HRの担当者に連絡した。	hrのタントスはに連絡した。	C	garbled
+Pythonのvenvを作り直した。	Pythonnovenvwotsukurinaoshita.	C	romaji
+会議のagendaを共有します。	会議医の上げんだを共有します。	C	garbled
+EメールでなくLINEで送って。	へメールでなく LINE で覆って。	C	へメール, 覆って
+冷蔵庫に卵が二つ残っている。	冷蔵庫に卵が二つン凍っている。	C	garbled
+コーヒーを三杯飲んだのに眠い。	こーh-を三杯飲んだのに眠い。	C	garbled
+よく健闘した。	翌健闘した。	C	翌 does not fit
+コーヒーを三杯飲んだのに眠い。	コーh-を三倍飲んだのに眠い。	C	garbled, 三倍
+MBAを取るために留学する。	場を取るために留学する。	C	場 wrong
+三年前に買った時計は一万八千円だった。	三年前に買ったとkdiは一万ハッ千円だった。	C	garbled
+このcolorのほうが好きです。	この子 porn お方が好きです。	C	garbled
+散らかっていた机の上を片付けたら、気持ちまで軽くなった。	散らかっていた机の上を片付けたら、気持まで軽くなった。	A	okurigana
+TeamsのMeetingに遅れそう。	teams飲めええtingに遅れそう。	C	garbled
+今日はmondayで気が重い。	今日はmonday で句が重い。	C	句 wrong
+KafkaのTopicを三つ作る。	かカノとピシを3つ作る。	C	garbled
+ないらしい（大切なものにユリを挙げ	ないらしい(大切なものに百合をあげ)	C	extra bracket
+夕方からrainになるそうだ。	優雅atからラインになるそうだ。	C	garbled
+明日のpartyは楽しみだ。	明日のぱり具は楽しみだ。	C	garbled
+この商品は税込みで四千九百八十円です。	この商品は税込みで四線旧百八十円です。	C	garbled number
+次回のeventも楽しみだ。	次回のエヴェンも楽しみ。	C	garbled
+このcoffeeはおいしいね。	Koo coffee はおいしいね。	C	garbled
+買った野菜を冷蔵庫にしまう。	買ったyサアイを冷蔵庫にしまう。	C	garbled
+「酒類販売業免許」における組織変更の	「酒類販売業免許」における組織変更の」	C	extra bracket
+WHOの発表を読んだ。	ウォの発表を読んだ。	C	ウォ wrong
+マラソンの距離は四十二点一九五キロメートルだ。	マラソンの距離は四重に点一級五キロメートルだ。	C	garbled number
+仕事のcallが三件入った。	仕事の子が3件入った。	C	子 wrong
+DeNAの株価が上がった。	でなの株価が上がった。	C	kana proper noun
+北陸新幹線が敦賀まで延伸されて、福井が近くなった。	北陸新幹線が敦賀まで延伸されて、福井ガチ噛むなった。	C	garbled
+今日は一日中パソコンの前に座っていた。	今日は一日中パソコンの前に坐っていた。	A	variant kanji
+GCPのProjectを整理した。	Gconoprojectwoseirishita.	C	romaji
+夕方にtalkイベントを聞きに行った。	夕方に Alki ベントを聞きに行った。	C	garbled
+先生に質問しに行こうと思う。	先生に質問紙に行こうと思う。	C	質問紙 wrong
+次のmeetingは来週の月曜です。	次のmeetingは来週の月曜えdす。	C	garbled
+FirebaseのAuthが動かない。	firebase no auth が動かない。	C	romaji no
+Gemini ProのAPIを試した。	gemini pro no api を試した。	C	romaji no
+Pythonのvenvを作り直した。	python no venv を作り直した。	C	romaji no
+SlackのChannelにURLを貼っておく。	slack no channel にurl を貼っておく。	C	romaji no
+定価の三割引きで買えました。	定価の3割引きで変えました。	C	変えました wrong
+ビルドに失敗した原因は型の不一致だった。	ビルドに失敗した原因は形の不一致だった。	C	形 wrong
+FlutterのWidgetが重い。	flutter のうぃdget が重い。	C	garbled
+先生の声が子守唄に聞こえる。	先生のkぺが子守唄に聞える。	C	garbled
+FlutterのWidgetが重い。	flutter のうぃdgt が重い。	C	garbled
+目標の百万円まであと半分だ。	目標の百万円まで後半分だ。	A	notation only
+相手の立場に立って考えることが大切です。	相手の立場に経って考えることがたいせtduです。	C	経って, garbled
+NotionのPageをPDFで書き出す。	のチノのパゲを出で書き出す。	C	garbled
+毎朝六時半に起きて、七時十分の電車に乗る。	毎朝六時版に起きて、七時十分の電車に乗る。	C	版 wrong
+今日は残業なしで帰れた。	y光は残業無しで帰れた。	C	garbled
+GCPのProjectを整理した。	g子no project を整理した。	C	garbled
+今年の夏は特に暑かったね。	ことSHにおなつは特に暑かったね。	C	garbled
+戻り値の型	戻り地の方	C	wrong words
+回転軸が振れ回るように動く歳差運動のこと	回転軸がふれ回るように動く歳差運動のこと	A	notation only
+AzureのCostを毎月確認する。	azure no cost を三月確認する。	C	三月 wrong
+商店街の福引で温泉旅行が当たった。	小tん街のふくびきで温泉旅行が当たった。	C	garbled
+石川さんの案内で、鎌倉の古い寺を巡った。	石川山の案内で、鎌倉の古い寺をめぐった。	C	石川山 wrong
+IKEAで棚を買ってきた。	いかえで棚を買ってきた。	C	kana proper noun wrong
+雨の日はcoffeeとbookが一番だ。	雨の日はcoffee to book が一番だ。	C	romaji to
+PowerPointのSlideを作成する。	powerポインtno slide を作成する。	C	garbled
+宿所として造った城	宿所として作った城	A	variant kanji
+彼は六月二日生まれの双子座だ。	彼は6月２日生まれのふたご座だ。	A	numeral notation
+明日は何する	明日はなにする	A	notation only
+RabbitMQのQueueが詰まった。	RabbitMQ no queue がtsj待った。	C	garbled
+Googleカレンダーにeventを入れ忘れた。	google カレンダーにゔぇえんt を入れ忘れた。	C	garbled
+定期券は三か月で四万七千円、六か月で八万九千円になる。	定期券は3ヶ月で47,000円、6ヶ月で89,000円になる。	A	numeral notation
+定価一万二千八百円の商品を、二割引きの特価で販売する。	低下一万に戦八百園の商品を、に割引の特化で販売する。	C	garbled
+TwitterのTrendを見ていた。	twitter no trend を見ていた。	C	romaji no
+歯医者の予約を入れておいた。	廃車の予約を入れておいた。	C	廃車 wrong
+構文解析器	高分解石器	C	wrong words
+常駐ソフトが多いと起動が遅くなる。	除虫ソフトが多いと起動が遅くなる。	C	除虫 wrong
+五畿八道	5期は地動	C	wrong words
+新しいPCが届いた。	あたらhsiipcが届いた。	C	romaji
+そのmailは宛先が違う。	その舞は宛先が違う。	C	舞 wrong
+MySQLのLogを確認した。	MySQL no log を確認した。	C	romaji no
+応募の総数は二万三千件で、倍率は約五倍になった。	応募の総数は23,000件で、倍率は約5倍になった。	A	numeral notation
+作業中のfileが消えた。	作業中のfileが良いdた。	C	garbled
+ちょっと恥ずかしい。	ちょっとh増加しい。	C	garbled
+具が多くて満足だ。	ッが多くて満足だ。	C	missing 具
+新しいmouseは手に馴染む。	新しいmousse は手に馴染む。	C	mousse wrong
+このfaxは使われていない。	このファッxは使われていない。	C	garbled
+SNSを見すぎて目が疲れた。	運を見すぎて目がつかれた。	C	運 wrong
+Notionのデータを移行した。	のチノのデータを移行した。	C	garbled
+これから行くさぁ	これから戦ぁ	C	戦ぁ wrong
+GraphQLのSchemaを更新した。	Graphqlnoschemawokouzhinshita.	C	romaji
+このlinkをクリックしてね。	この link をクリック視点へ。	C	視点へ wrong
+MongoDBのShardを追加する。	もjgodbの車rdを追加する。	C	garbled
+BlenderのRenderが終わった。	blendでr no render が終わった。	C	garbled
+IKEAで棚を買ってきた。	イケアで棚を買ってきた。	A	katakana proper noun
+今のtimingがちょうどいい。	imznotiminggachoudoii.	C	romaji
+二人で割り勘にすると一人あたり二千三百円になる。	二人で割り勘にすると一人あたり2,300円になる。	A	numeral notation
+TailwindのClassが長すぎる。	tailwindのclassが流すg率。	C	garbled
+FacebookでFriendを探した。	facebook でfriend をsagashits。	C	romaji
+Panasonicの炊飯器が壊れた。	pan遊びcの炊飯器が壊れた。	C	garbled
+今日は一日中寝ていたい。	kypuは一日中寝ていたい。	C	garbled
+CDNのCacheを無効化した。	CB の cache を無効化した。	C	CB wrong
+Appleのイベントを見て欲しくなった。	あっぇのイベントを見てほしくなった。	C	garbled
+前年と比べて売り上げが一割ほど伸びた。	千年と比べて売上が一割ほど伸びた。	C	千年 wrong
+（地球讃歌）は	（地球酸化）は	C	酸化 wrong
+来年の一月二十七日に結婚式を挙げる予定だ。	来年んお一月に十七日に結婚式を上げる予定だ。	C	garbled
+公開鍵を登録すると、パスワードなしで接続できる。	後悔鍵を登録すると、パスワードなしで接続でこる。	C	後悔, typo
+公園の池に、大きな鯉がたくさん泳いでいるのが見えた。	公園の池見、大きな鯉がたくさん泳いでいるのが見えた。	C	池見 wrong
+NetflixのTitleを検索する。	netflix no title をケンサゥする。	C	garbled
+PhotoshopのLayerを統合する。	photoshop no layer を統合する。	C	romaji no
+これ以降の続編を書くことを何度か依頼されるも、「ゴジラを殺すのがかわいそうだから	これ以降の続編を書くことを何度か依頼されるも、「ゴジラを殺すのがかわいそうだから」	C	extra bracket
+最近は天気がいい日が続いているので、洗濯がはかどります。	再kknは天気がいい日が続いているので、選択が捗ります。	C	garbled, 選択
+ZoomのRecordingを共有してください。	zoom乗れcodringを共有してください。	C	garbled
+週末は家でゆっくりするつもり。	週amつは家でゆっくりするつもり。	C	garbled
+フリマアプリでMercariを使った。	フリマアプリで目r狩りを使った。	C	garbled
+化学が好きだ。	加額が好きだ。	C	加額 does not fit
+この書類は二部ずつコピーしてください。	この書類はに部ずつコピーしてください。	C	kana number
+昨日の最高気温は三十五度で、今朝の最低気温は二十三度だった。	機能の最高気温は三十五度で、今朝の最低気温は二重サンドだった。	C	wrong words, number
+新聞を取るのをやめて、ニュースはスマホで見るようにした。	新聞をとるのをやめて、ニュースは須磨hで見るようにした。	C	garbled
+新幹線の窓から富士山が見えた。	新幹線の窓から富士山がmeta。	C	romaji
+先週のmeetingは長かった。	senhsuunomeetinghanagakatta.	C	romaji
+窓を開けると秋の匂いがした。	窓を開けると空き所に追いがした。	C	garbled
+会議のagendaを共有します。	会議の源田を共有します。	C	源田 wrong
+EメールでなくLINEで送って。	絵メールでなく LINE で覆って。	C	絵メール, 覆って
+このビルは地上四十階、地下三階建てです。	このbiur八条よん述懐、地下三階建てです。	C	garbled
+今月のbudgetは足りない。	今月のbugでt は足りない。	C	garbled
+AndroidのAppを入れてみた。	android no app を入れてみた。	C	romaji no
+二千二十五年の十二月にここへ引っ越した。	二線に重五年の十二月にここへ引っ越した。	C	garbled number
+体重が二キロ減って六十五キロになった。	体重が二キロへって六十五キロになた。	C	なた wrong
+お客様にinvoiceを送った。	お客様にインヴィオ背を送った。	C	garbled
+今日はそれで済ませよう。	今日はそれでsmaseyou。	C	romaji
+終わった後にlunchを食べて少し休んだ。	Owattaatonilunchwotabetesukoshiaysunda.	C	romaji
+思い切って尋ねた。	思い切ってたずねた。	A	notation only
+寒くなってきたので、押し入れから毛布を出した。	寒くなって来たので、押入から毛布を出した。	A	notation only
+airportまで電車で行く。	Iarportmadedenshadeiku.	C	romaji
+話が面白くてメモが止まらない。	花火が面白くてメモが止まらない。	C	花火 wrong
+朝のrushを避けて早めに出勤した。	浅野ruhを避けて早めに出勤した。	C	garbled
+寒い朝は布団から出るのが辛い。	寒い朝は布団krああ出るのが辛い。	C	garbled
+FlutterのWidgetが重い。	Flutternowidgtgaomoi.	C	romaji
+九州新幹線で博多から鹿児島中央まで約一時間半で着く。	九州新幹線で博多から鹿児島中央まで約1時間半でつく。	A	numeral notation
+そのcallは後でかけ直します。	そのcallは後で書け直します。	C	書け wrong
+新しいprojectのkick offがあった。	新しいproject no kick off があった。	C	romaji no
+経理部に領収書を提出して、立て替えた交通費を精算した。	経理部に領主所を提出して、建て替えた交通費を清算した。	C	wrong words
+もう着くさぁ	Moutukusala	C	romaji
+FlutterのWidgetが重い。	flutternowidgetが重い。	C	romaji
+八月二十日に引き渡しが完了した。	8月二十日に引き渡しが完了した。	A	numeral notation
+Claude CodeでBugを直した。	claude code でbug を直しat。	C	garbled
+酒を買ってきた。	酒を買って来た。	A	notation only
+今日は一日中寝ていたい。	kyプは一日中で停滞。	C	garbled
+AWSのLambdaでバッチを動かす。	aws no lambda でバッチを動かす。	C	romaji no
+（音声が鳴るので注意）のサイトから	(音声が鳴るので注意)のサイトから)	C	extra bracket
+昼までお腹が鳴りっぱなしだった。	昼までおなかが鳴りっぱなしだった。	A	notation only
+このtableは少し重い。	この度は少し重い。	C	この度 wrong
+朝のrushを避けて早めに出勤した。	浅野rushを避けて早めに出勤した。	C	浅野 wrong
+Googleの検索結果が違う。	大声の検索結果が違う。	C	大声 wrong
+一年は三百六十五日で、うるう年は三百六十六日になる。	一年は三百六十語日で、うるう年は三百六十億日になる。	C	wrong numbers
+WhatsAppのGroupに追加された。	WhatsApp no group に追加された。	C	romaji no
+そのcommentには同意します。	そのこまめ単位は同意します。	C	garbled
+TwitterのTrendを見ていた。	twitter no treend を見ていた。	C	romaji, typo
+PostgreSQLのIndexを張り直す。	PostgreSQLの稲dxを貼り直す。	C	garbled
+新しいcardを作りました。	新しいcardをと作りました。	C	extra と
+WiFiの設定が合わない。	ウィフィの設定が合わない。	C	ウィフィ odd
+LinuxのKernelを更新した。	Linuxnokkernelwokoushinshita.	C	romaji
+突厥	トッケツ	C	katakana for kanji
+儛草神社	木佐神社	C	wrong proper noun
+このbookは面白かった。	Konobookhaomosjirokatta.	C	romaji
+ChromeのTabが多すぎる。	chromenoabgaoosugiru.	C	romaji
+SwiftUIのViewを分割した。	SwiftUI no view を分割した。	C	romaji no
+変換の途中で確定キーを押すと、未確定の文字が入力される。	変換の途中で確定キーを押すと、未確定の文字がニュuryp腐れる。	C	garbled
+ご飯を炊く前に米を研ぐ。	ご飯を炊く前に米をとぐ。	A	kana notation
+注音字母	中温ジボ	C	wrong words
+Notionの表を印刷した。	のチノの票を印刷した。	C	garbled
+朝からemailの返信に追われている。	朝からえまl の返信に追われている。	C	garbled
+MacのStorageが足りない。	mac no storage 方いない。	C	garbled
+M&Aの交渉が進んでいる。	魔の交渉が進んでいる。	C	魔 wrong
+CSSのGridで配置を直した。	css no grid では位置をなお押した。	C	garbled
+窓を開けると秋の匂いがした。	窓を開けると飽きじょ匂いがした。	C	garbled
+今日のconcertは行けない。	今日のフォン cert はいけない。	C	garbled
+今日は一日中寝ていたい。	今日は一日10寝ていたい。	C	10 wrong
+来週のpresentationが不安だ。	ライ←ううのpresentationが不安だ。	C	garbled
+PRを出したらCIが落ちた。	PR を出したら歯が落ちた。	C	歯 wrong
+SlackのStatusを変えた。	slack no sttus を変えた。	C	romaji, typo
+このsoupは少し辛い。	このそうは少し辛い。	C	そう wrong
+でもlessonで習った所が出て助かった。	demo lesson で習ったところが出て助かった。	C	demo wrong
+最近は天気がいい日が続いているので、洗濯がはかどります。	最近は天気が良い日が続いているので、選択がはかどります。	C	選択 wrong
+serverの調子が悪いようです。	server の銚子川ある異様です。	C	garbled
+全国高等学校野球選手権神奈川大会（リポーター	ぜんこくこうとうがっこうやきゅうせんしゅけんかながわたいかい(りぽーたー)	C	kana left, extra bracket
+いつものcafeで会おう。	いつものカフェで会おう。	A	katakana for English
+ZoomのRecordingを共有してください。	zoom no recording を共有してください。	C	romaji no
+九十分の授業を一日に三コマ受けると、かなり疲れる。	旧十分の授業を一日に三駒受けると、かなり疲れる。	C	旧 wrong number
+今朝の空気は澄んでいて気持ちがいい。	今朝の空気は澄んでいて気持がいい。	A	okurigana
+ShopifyでStoreを開いた。	初日付でエットレを開いた。	C	garbled
+すっかり冷めた。	すっかり醒めた。	C	醒めた does not fit context
+TwitterのTrendに地元の名前が出ていた。	twitterのtrendにij元の名前が出ていた。	C	garbled
+QAのチームが不具合を見つけた。	あのチームが不具合を見つけた。	C	あの for QA
+古いphotoを整理しよう。	古いポットを整理しよう。	C	ポット wrong
+仮骨	か骨	C	kana left
+IKEAで棚を買ってきた。	以下絵出た名を買ってきた。	C	garbled
+朝のtrainは混んでいる。	浅野train運んでいる。	C	garbled
+NetflixのTitleを検索する。	netflix no title を検索する。	C	romaji no
+mainブランチにMergeしてください。	みんブランチに merge してください。	C	みん wrong
+コーヒーを三杯飲んだのに眠い。	コーヒーを3杯飲んだのに眠い。	A	numeral notation
+UXの調査を来月行う。	うんお調査を来月行う。	C	garbled
+DeepLで英文のMailを翻訳した。	で EPL で英文の mail を翻訳した。	C	garbled
+夕方のtalkは中止です。	夕方のtalk 博士です。	C	博士 wrong
+InstagramのStoryを毎日見る。	instagram のそry を毎日見る。	C	garbled
+ご飯の後に果物を食べた。	御飯の後に果物を食べた。	A	kanji form
+その話は聞いたことがあるよ。	その話は聞いたことがarゆお。	C	romaji left
+今日はスマホをdetoxしよう。	今日はスマホを出とxしよう。	C	garbled
+Twitterに投稿したら反応があった。	取っ手に投稿したら反応があった。	C	取っ手 wrong
+大丈夫、心配しないで。	大丈夫、心配しないでね。	B	extra ね natural
+ゲームのbossが強すぎて倒せない。	ゲームの boosts が強すぎて倒せない。	C	boosts wrong
+新しい規則を周知します。	新しい規則を週vひします。	C	garbled
+そのimageは大きすぎる。	そのimage はおいきすぎる。	C	garbled
+同僚が会社を辞めると聞いて驚いた。	同僚がk使者をやめると聞いて驚いた。	C	garbled
+AndroidのAppを入れてみた。	Androidnoappwoiretemita.	C	romaji
+noteに今日の出来事を書いた。	の影響の出来事を書いた。	C	wrong words
+CDNのCacheを無効化した。	cdn no cache を無効化した。	C	romaji no
+駅前のhotelに泊まりました。	駅前のhotelにとまrkました。	C	garbled
+Amazonのsaleで本を十冊買ってしまった。	amazon no sale で本を十冊買ってしまった。	C	romaji no
+このfaxは使われていない。	このファxは使われていない。	C	garbled
+LINEで返事をするね。	杵で返事をするね。	C	杵 wrong
+今日はとてもbusyだった。	今日はとてもブッシュだった。	C	ブッシュ wrong
+DeNAの株価が上がった。	デナの株価が上がった。	C	kana proper noun wrong
+その店は駅の反対側にあるよ。	その店は駅反対側にあるよ。	C	missing の
+ZoomのRecordingを共有してください。	zoom のれcodring を共有してください。	C	garbled
+下位互換性	介護完成	C	wrong words
+WindowsのPCを更新した。	いんどws no pc を更新した。	C	garbled
+馬運車	バウン社	C	katakana wrong
+Slackの絵文字が楽しい。	Slcaknoemojigatanoshii.	C	romaji
+ここにfolderを作ってね。	ここにfloでr を作ってね。	C	garbled
+松本さんは長野県の安曇野に引っ越した。	松本さんは長野県の安積のに引っ越した。	C	wrong proper noun
+昨日の地震には驚いた。	機能の自死hnnには驚いた。	C	garbled
+この部屋は十二畳で、家賃は八万五千円です。	この部屋は十因場で、家賃は85000円です。	C	garbled
+TikTokで踊りを見るのが好き。	血きょkで踊りを見るのが好き。	C	garbled
+スマホのstorageがいっぱいだ。	スマホの虎毛がいっぱいだ。	C	虎毛 wrong
+DiscordのBotを作ってみる。	discord no bot を通って見る。	C	romaji no, 通って
+往復の運賃は合わせて二千四百八十円です。	往復の運賃は合わせて2,480円です。	A	numeral notation
+今日は朝から忙しい。	後は朝から忙しい。	C	後 wrong
+新しいjobが決まったよ。	新しいジョブが決まったよ。	A	katakana for English
+DockerのcontainerがMemoryを食いすぎている。	docker no container がめomry を食いすぎている。	C	garbled
+そのmailは宛先が違う。	その枚は宛先が違う。	C	枚 wrong
+新しいcameraを買いたい。	新しいcqmeraを書いたい。	C	typo, 書いたい
+友達にLINEで謝った。	友達にぃnd で誤った。	C	garbled
+ホテルは一泊九千六百円でした。	ホテルは一泊9,600円でした。	A	numeral notation
+internetがつながらない。	いてrnet が繋がらない。	C	garbled
+応募の総数は二万三千件で、倍率は約五倍になった。	応募の総数はにマンサン全件で、倍率は約五倍になった。	C	garbled number
+ここのwifiは速いね。	ここのウィリは早いね。	C	ウィリ wrong
+今朝はcoffeeを二杯飲んだ。	今朝はcoffeeをにはいのんだ。	C	kana left
+渡辺先生の研究室は五号館にあります。	渡辺先生の研究室はご強姦にあります。	C	強姦 wrong
+朝のtaskを整理した。	朝のつぁk を整理した。	C	garbled
+さんファン歴が高校時代から…）と政治関係の記事（若い時分にちょっぴり新党さきがけに関った時代有り）にも投稿すると思います	さんファン歴が高校時代から...)と政治関係の記事(若い自分にちょっぴり新党さきがけに関わった時代あり)にも投稿すると思います	C	自分 wrong
+この橋は全長八百メートル、完成までに七年かかった。	この橋は前h高800メートル、完成までに7年かかった。	C	garbled
+ペテルブルグ軍の拠点跡から北斗らが発掘	pet得るブルグ軍の拠点あとから北斗らが発掘	C	romaji left
+デザインを直すのに時間がかかった。	デザインを直すのに自kzんがかかった。	C	garbled
+CanvaのTemplateが可愛い。	canva のえtmplate が可愛い。	C	garbled
+Safariが急に落ちた。	サファ地が急に落ちた。	C	garbled
+一儲け	人も受け	C	wrong words
+Googleカレンダーにeventを入れ忘れた。	googleカレンダーにヴェ園とぉ入れ忘れた。	C	garbled
+ちょっとだけwaitしてね。	ちょっとだけwaitsしてね。	C	waits wrong
+今日はとてもbusyだった。	今日はtoteもbussyだった。	C	romaji, typo
+最近は天気がいい日が続いているので、洗濯がはかどります。	最㏍ンは天気がいい日が続いているので、選択がはかどります。	C	garbled, 選択
+貴社のご要望に沿えるよう、全力で取り組んでまいります。	貴社のご要望に添えるよう、全力で取り組んでまいります。	B	添える plausible
+Twitterに投稿したら反応があった。	twoってr に投稿したら反応があった。	C	garbled
+明日はbusで通勤する。	明日は武士で通勤する。	C	武士 wrong
+明日は何する	芦田花にする	C	wrong words
+このsizeで大丈夫ですか？	この子是で大丈夫ですか？	C	garbled
+明日のtripは中止になった。	明日のtりip は中止になった。	C	garbled
+夜は涼しくなってきたので、薄手の毛布を一枚出した。	夜は涼しくなって来たので、薄手の毛布を一枚出した。	A	notation only
+本当にありがとう、感謝してるよ。	本当にありがとう、感謝しetるよ。	C	garbled
+人口に膾炙する	人口に回射する	C	回射 wrong
+明日はbusで行きます。	明日はバスで行きます。	A	katakana for English
+iPhoneのCaseを変えたい。	iPhone の柏を変えたい。	C	柏 wrong
+試験の結果が良くなかったけど、次は頑張るよ。	試験の結果がよくなかったけど、次は頑張るよ。	A	notation only
+特殊な能力を有しており、スペキュラーはその能力を戦闘中でも増幅して活用できるように本機を強化しており、これによって本機特有の『幻影	とくしゅなのうりょくをゆうしており、すぺきゅらーはそののうりょくをせんとうちゅうでもぞうふくしてかつようできるようにほんきをきょうかしており、これによってほんきとくゆうの「げんえい」	C	kana left, bracket changed
+この部屋は十二畳で、家賃は八万五千円です。	この部屋は10以上で、家賃は85,000円です。	C	wrong number
+GoのGoroutineが増えすぎた。	後のゴロ内音が増えすぎた。	C	wrong words
+来るわぁ	Kuruwala	C	romaji
+Chromeのキャッシュを消した。	chrome のキャッシュwok施肥た。	C	garbled
+三匹も取れて自慢したい。	あsん美肌もとれて自慢したい。	C	garbled
+夕立の後、道路に大きな水たまりができていた。	夕立の後、道路に大きな水溜りができていた。	A	notation only
+KDDIの回線に乗り換えた。	けどの回線に乗り換えた。	C	けど wrong
+reviewが来るまで少し待とう。	れシエが来るまで少し待とう。	C	garbled
+片務的	変無敵	C	wrong words
+配置し、それを拡散板にてパネル上に拡散して直接照射	配置し、それを各三番にてパネル上に拡散して直接照射	C	各三番 wrong
+HDMIケーブルが短い。	hdike-ブルが短い。	C	garbled
+TwitterのTrendに地元の名前が出ていた。	twitterのtrendにいj元の名前が出ていた。	C	garbled
+午後四時五十分発の特急は、十分遅れで到着した。	午後よ事後十分発の特急は、十分遅れで到着した。	C	garbled
+DeepLで英文のMailを翻訳した。	deeplで英文のmailを本用kした。	C	garbled
+少し空けておいて。	少し開けて置いて。	B	開ける fits, natural
+貴社のご要望に沿えるよう、全力で取り組んでまいります。	記者のご要望に沿えるよう、全全力で取り組んでまいります。	C	wrong word and doubled 全
+座れた日は一日が違う。	座れた被配置日亜g違う。	C	garbled
+デザインを直すのに時間がかかった。	デザインを直すのに次kznがかかった。	C	romaji leftover
+DockerのImageをRegistryに送る。	dockerの今えぐぉregistryに送る。	C	garbled
+気持ちを切り替えて次を探そう。	きっも地を切り替えて次を探そう。	C	garbled
+CPUの温度が高い。	cpuの温度が多岐。	C	多岐 wrong
+同期の競合が発生したので、手動で統合を行った。	同期の競合が発生したので、主王で統合を行った。	C	主王 wrong
+RabbitMQのQueueが詰まった。	ラッビtmqのくぅ江上が詰まった。	C	garbled
+最近、夜はぐっすり眠れるようになってきたよ。	最近、夜はgysすり眠れるようになってきたよ。	C	romaji leftover
+iPhoneの時間設定が違う。	異phの絵の時間設定が違う。	C	garbled
+家族で食卓を囲む時間を大切にしている。	家族でshp九択を囲む時間を大切にしている。	C	garbled
+庭の木を切って薪にした。	庭置きを切って薪にした。	C	庭置き wrong
+ドラマのendingが予想外だった。	ドラマの縁dinvが予想外だった。	C	garbled
+最近、肩の凝りがひどくて整体に通い始めたよ。	最近、肩のコリがひどくて整体に通い始めたよ。	A	katakana コリ
+たまにはoffにしたほうがいい。	たまに羽織っfに知ったほうがいい。	C	garbled
+出席番号は十七番です。	出席場b号は17番です。	C	場b号 broken
+JenkinsのPipelineを修正する。	Jenkinsの日ペLINEを修正する。	C	garbled
+MBAを取るために留学する。	魔を取るために留学する。	C	魔 wrong
+このsizeで大丈夫ですか？	この子ゼで大丈夫ですか？	C	garbled
+作業中のfileが消えた。	作業中のfileが来た。	C	来た wrong verb
+この橋は全長八百メートル、完成までに七年かかった。	この橋は全長800m、完成までに7年かかった。	A	digits and m
+SlackでThreadを立てて。	slackdethreadを立てて。	C	romaji leftover
+ここでtaxiを拾おう。	ここおでたぃを拾おう。	C	garbled
+来週から新しい学校に通うんだ。緊張するなあ。	来週から新しい学校に通うんだ。きんhcおうするなあ。	C	kana leftover
+夏目漱石の小説を久しぶりに読み返した。	ナツメソウskiの小説を久しぶりに読み返した。	C	garbled name
+西村さんと北川さんは、神奈川の工場へ視察に出かけた。	西村さんと喜多川さんは、神奈川の工場へ視察に出かけた。	C	wrong proper noun
+ハーゾグ監督が「予言」した通り、本拠地ブッシュ・スタジアムで本塁打を打てないなど期待を裏切り、同年限りで解雇され	ハーゾグ監督が「予言」した通り、本拠地ブッシュ/スタジアムで本塁打を打てないなど期待を裏切り、同年限りで解雇され	A	punctuation style
+午後の授業はいつも眠くなる。	午後の授業はいつも寝うくなる。	C	寝うく wrong
+思ったより甘くなくておいしい。	思ったより甘くあくて美味しい。	C	あくて wrong
+田中さんは今、お客様と打ち合わせ中です。	田中佐は今、お客様と打ち合わせ中です。	C	田中佐 wrong
+買い物のついでに、郵便局で荷物を出してきました。	買い物のついでに、郵便局デニムトスを出してきました。	C	garbled
+ANAの便を予約した。	sなのびんを予約した。	C	garbled
+たくさん取ってきた。	たくさんとってきた。	A	kana
+AmazonでBookを注文した。	アマゾンでbookをチュモンした。	C	チュモン wrong
+ZoomのRecordingを共有してください。	ぞおmnorecodringを共有してください。	C	garbled
+事故の原因を調べている。	自己の原因を調べている。	C	自己 wrong
+UberEatsで昼食を頼んだ。	宇部レアtsで昼食を頼んだ。	C	garbled
+朝のtaskを整理した。	朝のツァイを整理した。	C	wrong word
+現場の状況を確認してから、改めて対応を検討します。	絵gNBAの状況を確認してから、改めて対応を検討します。	C	garbled
+TailwindのClassが長すぎる。	tailwind no class が流すgr言う。	C	garbled
+このtableは少し重い。	このたbッェは少し重い。	C	garbled
+このdeskは高さが変えられる。	このデスクは高さが変えられる。	A	katakana
+WHOの発表を読んだ。	ウォの発表をよねあ。	C	garbled
+契約は二年更新で、解約には三か月前の通知が必要です。	契約は2年koush2で、解約には3ヶ月前の通知が必要です。	C	romaji leftover
+もう一度見に行きたいほど良かった。	もう一度観に行きたいほど良かった。	A	variant kanji
+セットアップに半日かかった。	セットアップに半日かかっった。	C	extra っ
+三月の末までに百五十人を採用する計画です。	3月の末まで250のんを採用する計画です。	C	wrong number
+仮骨	カコツ	A	katakana reading
+ShopifyでStoreを開いた。	所日fyでstoreを開いた。	C	garbled
+UXの調査を来月行う。	運落調査を来月行う。	C	wrong word
+NotionのPageを複製した。	notion のpが得を複製した。	C	garbled
+名古屋城の金の鯱は、街のシンボルになっている。	名古屋城の金の車cっ日は、街のシンボルになっている。	C	garbled
+WHOの発表を読んだ。	うぉの発表をよねあ。	C	garbled
+昼間は暖かいが、朝晩はまだ冷えるので上着が欠かせない。	非rumsは暖かいが、朝晩はまだ冷えるので上着が欠かせない。	C	garbled
+四十二番の番号札をお持ちの方は、三番窓口へお越しください。	42番の番号札をお持ちのかたは、3番窓口へお越しください。	A	kana かた
+座れた日は一日が違う。	吸われた日は1日が違う。	C	吸われた wrong
+朝のtaskを整理した。	朝のタスクを整理した。	A	katakana
+IPOの価格が決まった。	ぽの価格が決まった。	C	wrong word
+hotelを探さなくては。	ホテルを探さなくては。	A	katakana
+KubernetesのPodがCrashLoopBackOffになった。	kubernetes no pod がcrashloopbackoff になった。	C	romaji leftover
+最近、夜は鍋ばかり食べている。	最近、夜は鍋ばかり立っている。	C	立っている wrong
+体型の俳優が演じる	大系の俳優が演じる	C	大系 wrong
+DiscordのBotを作ってみる。	ぢscordnobotを通って見る。	C	garbled
+この道は車が速く走るので危ない。	この道は車が早く走るのでqぶない。	C	romaji leftover
+明日の約束、忘れないでね。	明日のヤクソム、忘れないでね。	C	garbled
+母の誕生日に花を贈った。	母んお誕生日に花を贈った。	C	garbled
+座れた日は一日が違う。	座れた日は一日ag違う。	C	romaji leftover
+彼は何でも知っている物知りだ。	彼はなんでも知っている物知りだ。	A	kana
+Wi-Fiが急に切れて作業が止まった。	Wi-Fiが急に切れえつぁ業が止まった。	C	garbled
+YahooのNewsを毎朝読む。	や頬のnewsを毎朝読む。	C	garbled
+ケーキを焼いたら焦がしてしまった。	ケーキをや異tsラコがしてしまった。	C	garbled
+YahooのNewsを毎朝読む。	や頬の熱しを毎朝読む。	C	garbled
+MercariでSwitchを売った。	目rcアリでwwitchを売った。	C	garbled
+iPhoneのbatteryが一日もたない。	日本絵のbatteryが1日持たない。	C	日本絵 wrong
+寝る前にストレッチをして体をほぐす。	寝る前にうstored地をして体をほぐす。	C	garbled
+を誓って錠前をかける場所が用意されており、大井川鉄道ではこの錠前・鍵を販売して	ヲ誓って錠前をかける場所が用意されており、大井川鉄道ではこの錠前・鍵を販売して	A	katakana ヲ notation
+今日も余りを食べる。	今日も余りをがべる。	C	がべる wrong
+今夜はNetflixのDramaを見る。	今夜はねっtfぃんおドラマを見る。	C	garbled
+CanvaのTemplateが可愛い。	canva no template がかわいい。	C	romaji leftover
+GoのGoroutineが増えすぎた。	ごの頃うちねが増えすぎt。	C	garbled
+夕方にtalkイベントを聞きに行った。	夕方に青木ベントを聞きに行った。	C	wrong word
+たまにはoffにしたほうがいい。	たまに羽織っfにしたほうがいい。	C	garbled
+GmailのInboxが満杯だ。	Gmailの韻母xが満杯だ。	C	garbled
+洗濯物がよく乾いた。	洗濯物が良く乾いた。	A	kanji variant
+））の高官（総称して議政官という）を指す用語	))のこうかん(総称して議政官という)ヲ指す用語	A	kana and punctuation
+同期の競合が発生したので、手動で統合を行った。	同期の競合が発生したので、主導で統合を行った。	B	主導 plausible
+地震の規模はマグニチュード五点二で、震度は四でした。	地震の規模はマグニチュード5てん2で、震度は四でした。	C	5てん2 broken
+大分の別府温泉で地獄めぐりをした。	ポイタの別府温泉で地獄巡りをした。	C	wrong place name
+MercariでSwitchを売った。	目rcアリでSwitchを売った。	C	garbled
+JRの電車が遅れている。	jrnodesん葉が遅れている。	C	garbled
+倉庫の在庫を数え直す。	倉庫の在庫を風邪お直す。	C	garbled
+iPhoneのbatteryが一日もたない。	ip本画のbatteryが一日持たない。	C	garbled
+CanvaのTemplateが可愛い。	Canvaの絵tmpぁ手が可愛い。	C	garbled
+そのnameは覚えやすい。	そのなめは覚えやすい。	C	なめ wrong
+風邪をひいて喉が痛い。	風邪うぃいて喉が痛い。	C	garbled
+あとでゆっくり話そうね。	亜tでゆっくり話そうね。	C	garbled
+今日はmondayで気が重い。	今日はmondayでクが重い。	C	クが wrong
+カレー作ったから食べに来て。	カレー作ったからtaebに来て。	C	romaji leftover
+渡辺先生の研究室は五号館にあります。	渡辺先生のkwn宮室は5号館にあります。	C	garbled
+IKEAで棚を買ってきた。	イカエデタナを買ってきた。	C	garbled
+IPアドレスを固定にした。	イパドレスを固定にした。	C	garbled
+パソコンの動きが遅いので、不要なファイルを削除した。	パソコンの動きが遅いnodd、不要なファイルを削除した。	C	romaji leftover
+LinkedInのMessageに返事した。	ぃんけど金のメッ下げに返事した。	C	garbled
+この商品は税込みで四千九百八十円です。	この商っひんは税込みで四千九百八十円です。	C	extra っ
+TwitterのTrendを見ていた。	Twitterのtreeんdを見ていた。	C	garbled
+相手の立場に立って考えることが大切です。	相手の立場に立って考えることがたいせtduです。	C	garbled
+今日はmondayで気が重い。	今日は問題で気が重い。	B	問題 reads naturally
+それ、いいアイデアだね。	sre、いいアイデアだね。	C	romaji leftover
+ないらしい（大切なものにユリを挙げ	ないらしい(耐説なものにゆりを上げ	C	耐説 wrong
+電車の運賃が十円値上がりして、二百三十円になった。	電車の運賃が獣苑値上がりして、230円になった。	C	獣苑 wrong
+clean upのために部屋を片づけた。	cぇアヌpのために部屋を片付けた。	C	garbled
+京都の嵐山で竹林の小径を歩いた。	京都の嵐山でchくりんの小径を歩いた。	C	romaji leftover
+今夜はNetflixのDramaを見る。	今夜はnettflixのドラマを見る。	C	misspelled
+SpotifyのPlaylistを作った。	spotifyのplaylistを作た。	C	作た broken
+明日は雪が積もるかもしれないよ。	明日は雪がつmるかもしれないよ。	C	romaji leftover
+週末は山に登る予定だ。	週末は山に登るよてエイだ。	C	garbled
+Windowsの起動が速くなった。	ウィン不lowsの起動が早くなった。	C	garbled
+お昼はsaladで済ませた。	お昼はさぁっで産ませた。	C	garbled
+食後のcoffeeも欠かせない。	食後のcoffeeも可kせない。	C	garbled
+白に近い色で脆く、牛の乳	白に近い色でも6、牛の乳	C	garbled
+座れた日は一日が違う。	座れた日は1日あg違う。	C	garbled
+ホテルは一泊九千六百円でした。	ホテルは一泊休戦六百園でした。	C	wrong number
+ドラマのendingが予想外だった。	ドラマのエンヂンが予想外だった。	C	wrong katakana
+今日はmondayなのに元気が出ない。	今日は問題なのに元気が出ない。	C	問題 odd
+そのwindowを閉じてください。	そのウィンドッを閉じてください。	C	wrong katakana
+そのwebサイトにloginできない。	そのウェブサイトにぉ銀できない。	C	garbled
+GoのGoroutineが増えすぎた。	後のゴロうち値が増えすぎた。	C	garbled
+IKEAで棚を買ってきた。	以下得で店を買ってきた。	C	garbled
+八月二十日に引き渡しが完了した。	はあちがつ20日に引き渡しが完了した。	C	kana leftover
+母の誕生日に花を贈った。	母ンお誕生日に花を贈った。	C	garbled
+このappは使いやすいね。	このapp発か安いね。	C	garbled
+ETCカードを車に挿した。	ETLcカードを車に指した。	C	garbled
+友達にLINEで謝った。	友達にぃnd で謝った。	C	garbled
+MongoDBのShardを追加する。	MongoDBの社rdを追加する。	C	garbled
+WiFiの設定が合わない。	wifiのseeっていがあわない。	C	garbled
+今日のtestは満点だった。	今日のテストは満点だった。	A	katakana
+））の高官（総称して議政官という）を指す用語	))の交換(総称して犠牲艦という)を指す用語	C	wrong words
+WebSocketの接続が切れる。	websocketnoesつ続が切れる。	C	garbled
+会議の結果を報告します。	会議のけかkを報告します。	C	garbled
+今日は頭が痛くて休んだよ。	今日は頭が痛くてやうんだよ。	C	wrong verb
+YahooのNewsを毎朝読む。	や頬のnessを毎朝読む。	C	garbled
+projectの締め切りは来週です。	プロジェクトの締切は来週です。	A	katakana, okurigana
+今日はスマホをdetoxしよう。	今日はスマホをでとxしよう。	C	garbled
+WiFiの設定が合わない。	Wi-Fi乗せえっ体が合わない。	C	garbled
+JRの電車が遅れている。	jrのでsn派が遅れている。	C	garbled
+GraphQLのSchemaを更新した。	GraphQLのシェマを更新した。	C	wrong katakana
+スマホのstorageがいっぱいだ。	スマホのstorageがいっp児だ。	C	garbled
+奈良の東大寺で大仏を見学した。	無あら之東大寺で大仏を見学した。	C	garbled
+GrafanaのDashboardを作った。	grafana no dashboard をタウクッタ。	C	garbled
+RubyのGemを更新したらTestが落ちた。	るbynogemを更新したらtest勝ちた。	C	garbled
+息子の運動会で応援しすぎて声が枯れた。	息子の運動会で応援しすぎてこ描かれた。	C	wrong words
+会議のagendaを共有します。	会議の上げンダを共有します。	C	garbled
+結果は三位だったけど楽しかった。	結果は3位だったけど他星かった。	C	wrong word
+このdrinkは冷たくておいしい。	こnodribkは冷たくて美味しい。	C	garbled
+OutlookのSignatureを直す。	Outlookの知っgなつれを直す。	C	garbled
+でもlessonで習った所が出て助かった。	でmole村で習ったところが出て助かった。	C	garbled
+九百円のランチに、百円のコーヒーを付けた。	900円のランチに、100円のコーヒーをっつけた。	C	extra っ
+お弁当を持って遠足に出かけた。	お弁当をmorte遠足に出かけた。	C	garbled
+このcoffeeはおいしいね。	凍coffeeは美味しいね。	C	凍 wrong
+新しいcardを作りました。	新しいcardをトゥクリました。	C	garbled
+稼働率が八十パーセントを下回ったため、原因を調査する。	稼働率が八十％を下回ったため、原因を調査すrj．	C	romaji leftover
+今日はhomeで過ごしてmovieを二本見た。	今日はhp目で過ごしてmovieを2本見た。	C	garbled
+このビルは地上四十階、地下三階建てです。	この美宇rは地上40階、地下3階建てです。	C	garbled
+米津玄師	ヨネズ県シ	C	wrong name
+このビルは地上四十階、地下三階建てです。	このbiurは地上40回、地下三階建てです。	C	garbled
+会議の結果を報告します。	会議のけかくぉ報告します。	C	garbled
+お砂糖とお酢	オサトウトオス	A	katakana only
+朝から賑やかな一日だ。	朝から賑やかな異ch日だ。	C	garbled
+Netflixでドラマを一気見してしまった。	netflixでドラマをイッキ見してしまった。	A	katakana
+GoのGoroutineが増えすぎた。	後のゴロうち値が増えすぎt。	C	garbled
+おいしいケーキを見つけたんだ。	美味しいケーキをミツジェたんだ。	C	wrong word
+尾道の坂道を歩きながら、猫の写真をたくさん撮った。	尾道の坂道を歩きながら、エコの写真をたくさん撮った。	C	エコ wrong
+OutlookのSignatureを直す。	Outlookの知っが連れを直す。	C	garbled
+StripeのWebhookを検証する。	Stripeのウェbhookwokん称する。	C	garbled
+RedisのCacheが溢れている。	てぢのcacheが溢れている。	C	garbled
+定価一万二千八百円の商品を、二割引きの特価で販売する。	低下一万に戦八百園の商品を、二割引の特化で販売する。	C	wrong words
+この商品は税込みで四千九百八十円です。	この小っひんは税込みで4980円です。	C	wrong word
+薔薇の棘に気をつけながら、剪定ばさみで枝を整えた。	バラのトゲに気をつけながら、剪定バサミで枝を整えた。	A	kana vs kanji
+SwiftUIのViewを分割した。	サフィついのviewを分割した。	C	garbled
+安いplanを見つけた。	安いプランを見つけた。	A	katakana
+祝いに何を贈ろうか悩んでいる。	祝いに何を贈ろうかなうあんでいる。	C	garbled
+LINEで返事をするね。	キネで返事をするね。	C	wrong word
+FirebaseのAuthが動かない。	Firebaseのアウツが動かない。	C	wrong katakana
+DeNAの株価が上がった。	でなのか部下があがた。	C	garbled
+UIのデザインを見直す。	憂いのデザインを見直す。	C	憂い wrong
+QRコードを読み取ってください。	qrコードを読みとttkeuださい。	C	garbled
+週末に草むしりをしなければ。	州mathすに草むしりをしなければ。	C	garbled
+この間借りた本、まだ読み終わってないんだ。もう少し待ってくれる？	このあいだ借りた本、まだ読み終わってないんだ。もう少し待ってくれる？	A	kana
+姉の子どもが遊びに来た。	姉の子おどもが遊びに来た。	C	extra お
+昨日のサッカーは接戦だった。	昨日のサッカーはsessedなった。	C	garbled
+WebpackからViteに移行した。	うぇbpacっかラヴィ手に移行した。	C	garbled
+寒さで指先が冷たくなった。	寒さで指だきが冷たくなった。	C	指だき wrong
+MacのStorageが足りない。	mac no storage が体内。	C	garbled
+そのcallは後でかけ直します。	そのcallはあとでかけなおします。	A	kana
+会議のagendaを共有します。	会議のあげんだを共有します。	C	kana leftover
+薔薇の棘に気をつけながら、剪定ばさみで枝を整えた。	バラの棘に気をつめながら、剪定ばさみで枝を調えた。	C	wrong verbs
+お腹がすいたから何か食べに行こう。	お腹がすいたからなにか食べに行こう。	A	kana
+近所の子どもに勉強を教えている。	金小野子どもに勉強を教えている。	C	garbled
+この橋は全長八百メートル、完成までに七年かかった。	この橋は全ｈ校800メートル、完成までに七年かかった。	C	garbled
+かわいかった。	かわいかた。	C	broken past tense
+大きなsaleが始まった。	大きな差ぇが始まった。	C	garbled
+経理部に領収書を提出して、立て替えた交通費を精算した。	経理部に領主書を提出して、建て替えた交通費を精算した。	C	wrong kanji 領主書
+道に迷って知らない町に着いた。	みcっ火に迷って知らない街についた。	C	garbled
+今のtimingがちょうどいい。	今のchimingが丁度いい。	C	wrong English
+RubyのGemを更新したらTestが落ちた。	rubyのgemを更新したらテスト勝ちた。	C	wrong verb
+新幹線は一日に百本以上走っている。	新幹線は1日200本以上走って言えう。	C	wrong number
+定価一万二千八百円の商品を、二割引きの特価で販売する。	低下1万2800円の商品を、2割引の特化で販売する。	C	wrong words
+朝からemailの返信に追われている。	朝から絵馬の返信に追われている。	C	wrong word
+もう一度見に行きたいほど良かった。	もう1絵お見に行きたいほど良かった。	C	garbled
+今日のlessonは楽しかった。	きょのlessonは楽しかった。	C	broken
+雨が降りそうなので傘を持って行きます。	雨が降りそうなので傘を持っていきかす。	C	broken
+３年９月１５日、友人のデニース・マクネーアが白人優越論者による１６番街聖ヨハネ教会での爆弾テロ	3年9月15日、友人のデニース・マクネーアが白人優越論者による16番街製ヨハネ協会での爆弾テロ	C	wrong kanji
+今日はhomeで過ごしてmovieを二本見た。	今日は褒めで過ごしてもヴィ絵を日本見た。	C	garbled
+キーボードの配列を変えてみた。	キーボードのハイエrツを変えてみた。	C	garbled
+AzureのCostを毎月確認する。	Azureのコストを三月確認する。	C	wrong month
+修正稿	修正考	C	wrong word
+新幹線は一日に百本以上走っている。	新幹線は一日に100本以上走って言えう。	C	broken
+を誓って錠前をかける場所が用意されており、大井川鉄道ではこの錠前・鍵を販売して	を誓って錠前をかける場所が用意されており、大井川鐵道ではこの錠前/鍵を販売して	A	old kanji, punctuation
+そのcheckは終わっています。	そのチェックは終わっています。	A	katakana
+一年は三百六十五日で、うるう年は三百六十六日になる。	1年は365日で、閏年は365億日になる。	C	wrong number
+食後のcoffeeも欠かせない。	食後のcoffeeも過kせない。	C	garbled
+DXの推進を任された。	円お推進を任された。	C	garbled
+さっきのmessageは読んだよ。	さあっきのめっさげは読んだよ。	C	garbled
+GoのGoroutineが増えすぎた。	後の五郎治根が増えすぎた。	C	garbled
+これ以降の続編を書くことを何度か依頼されるも、「ゴジラを殺すのがかわいそうだから	これ以降の続編を描くことを何度か依頼されるも、「ゴジラを殺すのが可哀想だから	B	different verb plausible
+通信の暗号方式が古いので、最新の規格に移行する。	tッ数進の暗号方式が古いので、最新の規格に移行する。	C	garbled
+本日はありがとうございました。	ホ実はありがとうございました。	C	garbled
+OCRの認識結果を修正する。	おcrの認識結果を修正する。	C	romaji leftover
+きれいな花を花瓶に挿した。	綺麗な葉案を花瓶に挿した。	C	garbled
+夜中にDiscordで友達とgameをした。	夜中にdiscordで友達とが目をshちあ。	C	garbled
+GmailのFilterを設定した。	Gmailのフィルターを設定した。	A	katakana
+マラソンの距離は四十二点一九五キロメートルだ。	マラソンの距離は読ん十二天市旧五キロ目ーtろうだ。	C	garbled
+定期券は三か月で四万七千円、六か月で八万九千円になる。	定期券は3ヶ月で47000円、6ヶ月で89000円になる。	A	digits
+WebpackからViteに移行した。	うぇbpacっかラヴィ絵tに移行した。	C	garbled
+の慣行に従うべきこと、において、株式会社は、法務省令（会社計算規則）で定めるところにより、	の観光に従うべきこと、において、株式会社は、法務省令(回社計算機即)で定めるところにより、	C	wrong words
+週末にcampingへ行く予定です。	週末にcampingへいuk予定です。	C	kana leftover
+夜中にDiscordで友達とgameをした。	夜中にdiscord で友達とgame をshちあ。	C	garbled
+千里の道も一歩から、と祖母はいつも言っていた。	千里の道も一歩から、とそぼh室も入っていた。	C	garbled
+日立製作所の研究所で講演を聞いた。	被イタチ製作所の研究所で講演を聞いた。	C	wrong proper noun
+石川さんの案内で、鎌倉の古い寺を巡った。	石川さんの案内で、鎌倉の古き寺をめぐった。	B	different form, natural
+LinkedInのMessageに返事した。	ぃん決金おめっ下げに返事した。	C	garbled
+CEOのスピーチが良かった。	セオのスピーチが良かった。	C	wrong word
+夏休みはtripに行きたい。	夏やsムイはtripに行きたい。	C	garbled
+Googleカレンダーにeventを入れ忘れた。	googleカレンダーにヴェエントォ入れ忘れた。	C	garbled
+ぬくぬくして朝が起きられない。	ぬくぬくして朝が起られない位。	C	broken
+その会社のWebsiteを見た。	その会社のウェブしてを見た。	C	garbled
+AWSのLambdaでバッチを動かす。	awsのlambdaでバッチを追うごかす。	C	garbled
+KDDIの回線に乗り換えた。	キッドの回線に乗り換えた。	C	wrong proper noun
+明日のtripは中止になった。	明日のトリップは中止になった。	A	katakana
+ご不明な点がありましたら、いつでもお声がけください。	ごふみな展がありましたら、いつでもお声がけください。	C	garbled
+八月二十日に引き渡しが完了した。	は阿知賀津20日に引き渡しが完了した。	C	garbled
+Amazonのsaleで本を十冊買ってしまった。	アマゾン長ぇで本を十冊買ってしまった。	C	garbled
+お弁当を持ってお花見をした。	お弁当を持ってお花mうぃおした。	C	garbled
+原因はmemoryの不足だった。	元伊hなmemoryの不足だった。	C	garbled
+すぐ公開した。	すぐ後悔した。	B	homophone natural
+「朝駆け」、逆に深夜に集金を行う事を「夜駆け」という	「朝駆け」、逆に深夜に集金を行うことを「夜明け」という	C	wrong word
+冬になる前にコートを出しておこう。	冬になる前にこーtをお出しておこう。	C	garbled
+カレー作ったから食べに来て。	カレー作ったから他絵bに来て。	C	garbled
+週末にhikingへ行ってきた。	週末に異kingへ行ってきた。	C	garbled
+Facebookの昔の投稿が出てきた。	facebookNowm歌詞の投稿が出てきた。	C	garbled
+でもlessonで習った所が出て助かった。	でもぇっ損で習ったところが出て助かった。	C	garbled
+毎朝六時に起きて、散歩をしてから朝ごはんを作ります。	毎朝6時に起きて、sapnoをしてから朝ごはんを作ります。	C	romaji leftover
+mainブランチにMergeしてください。	みんぶらんちにmerge してください。	C	kana leftover
+ETCカードを車に挿した。	etccカードを車にさした。	C	extra letter
+今日はremoteで仕事をした。	今日haremてで仕事をした。	C	garbled
+来週のpresentationが不安だ。	ライ←ウウのpresentationが不安だ。	C	garbled
+千九百九十九年に生まれた彼は今年で二十六歳になる。	1990区年に生まれた彼は今年で26歳になる。	C	wrong number
+KotlinでAndroidアプリを作る。	Kotlinで案dロイだぷりをtsjくる。	C	garbled
+もう一度見に行きたいほど良かった。	もう一重お見に行きたいほど良かった。	C	garbled
+いつ見ても大きくて立派だ。	異罪tも大きくて立派だ。	C	garbled
+会議の場所が変わりました。	会議場所が変わりました。	B	particle dropped, natural
+二千円札	弐千円札	A	variant numeral kanji
+近所の子どもに勉強を教えている。	kinのの子供に勉強を教えている。	C	garbled
+DeNAの株価が上がった。	出なの株価が上がった。	C	garbled
+SlackのChannelにURLを貼っておく。	Slackのちゃん絵lniutlを貼っておく。	C	garbled
+アルバイトの面接に落ちた。	アルバイトの面接におc自他。	C	garbled
+の復讐	の復習	B	homophone natural
+SpotifyのPlaylistを作った。	spotify no playlist を作た。	C	romaji leftover
+DiscordのBotを作ってみる。	discord no bot を通ってみる。	C	wrong verb
+GraphQLのSchemaを更新した。	graphqlのschemaをこう←インした。	C	garbled
+FlutterのWidgetが重い。	flutterのウィdgtが重い。	C	garbled
+急がないと電車に間に合わないよ。	急がない電車に間に合わないよ。	C	missing particle
+ご飯の後に果物を食べた。	ご飯の後にうだものを食べた。	C	garbled
+次のstepに進みましょう。	次のステップに進みましょう。	A	katakana
+この間の誕生日に、友達が手作りのケーキを焼いてくれたの。	このあいだの誕生日に、友達が手作りのケーキを開いてくれたの。	C	wrong verb
+iPhoneのCaseを変えたい。	iPhone のカセを変えt字。	C	garbled
+DockerのcontainerがMemoryを食いすぎている。	Dockerのcontainerがメオmryを食いすぎている。	C	garbled
+今月から勤務時間が変わるので、通勤の経路を見直す必要があります。	今月から勤務時間が変わるので、通勤の経路を見直す必要がありmス。	C	garbled
+NotionにNoteを書いておいたよ。	落ち音にの手を書いておいたよ。	C	garbled
+ベッドの上で一日中ゴロゴロしていた。	ベッド黄衣で一日中ごろごろしていた。	C	garbled
+浮津一番	ウキツイチバン	A	katakana reading
+資料を確認しました。	資料をかkjにんしました。	C	garbled
+ご連絡が遅くなり申し訳ありません。	ご連絡が遅くなり申し訳あいません。	C	typo
+DockerのImageをRegistryに送る。	Dockerの今江gをregistryに送る。	C	garbled
+決算の数字を精査した結果、一部の計上に誤りが見つかった。	決算の数字を精査したkekじゃ、一部の形状に誤りが見つかった。	C	garbled
+Chromeのキャッシュを消した。	chromeのキャッシュwokせひた。	C	garbled
+後でteamに共有しよう。	あとで手アに共有しよう。	C	garbled
+emailを送っておきました。	EMMAlを送っておきました。	C	garbled
+窓を開けると秋の匂いがした。	窓を開けると空きじょにおいがした。	C	garbled
+明日はbusで行きます。	明日は打っでいきます。	C	wrong word
+隣の席の人がずっと咳をしている。	隣井の席の人がずっと咳をしている。	C	extra kanji
+最後のslideを直します。	最小のslideを直します。	C	wrong word
+コーヒーを三杯飲んだのに眠い。	こーh-を3杯飲んだのに眠い。	C	garbled
+特殊な能力を有しており、スペキュラーはその能力を戦闘中でも増幅して活用できるように本機を強化しており、これによって本機特有の『幻影	特殊な能力を有しており、スペキュラーはその能力を戦闘中でも増幅して活用できるように本気を強化しており、これによって本気特有の「現英	C	wrong words
+その作戦で行ってみよう。	その作戦でいってみよう。	A	kana
+雨の日は電車が混んでいて、座れないことが多い。	雨の日あh電車が混んでいて、座れないことが多い。	C	garbled
+重い荷物ばかりで腕が痛い。	重い荷物ばかりでuddが痛い。	C	garbled
+Notionの表を印刷した。	のチップんお票を印刷した。	C	garbled
+CanvaのTemplateが可愛い。	canva のえtmplate がかわいい。	C	garbled
+TypeScriptの型定義を修正した。	TypeScriptの型定義を修正s字た。	C	garbled
+ちょっと得した気分。	ちょっととくしたぃ分。	C	garbled
+続けるのが大事だと思う。	続けるのが大事だと思。	C	truncated
+NotionにNoteを書いておいたよ。	落ちオンにのてをかいておいたよ。	C	garbled
+IntelのCPUからAMDに替えた。	intel のcpu有からamd に変えた。	C	extra kanji
+今日は一日中、家でごろごろしていたよ。	今日はいcっひ日10、家でゴロゴロしていたよ。	C	garbled
+SoftBankの決算を読んだ。	ソフトバンクの決算を読んだ。	A	katakana
+その会社のWebsiteを見た。	その会社のウェブシテをっ見た。	C	garbled
+次のmeetingは来週の月曜です。	次のmeetingは来週の月曜エdス。	C	garbled
+通信の暗号方式が古いので、最新の規格に移行する。	tっすう新の暗号方式が古いので、最新の企画に移行する。	C	garbled
+いま駅に着いたところ。	今液に着いたところ。	C	wrong word
+「朝駆け」、逆に深夜に集金を行う事を「夜駆け」という	「朝がけ」、逆に深夜に集金を行うことを「夜がけ」という	A	kana
+締め切りまであと三日しかない。	締切まであと3日しかない。	A	digits, okurigana
+新工場の稼働に向けて、設備の試運転を開始した。	新工場の稼働に向けて、設備の試打を開始した。	C	wrong word
+「酒類販売業免許」における組織変更の	「種類販売業面きょ」における組織変更の	C	garbled
+与謝野晶子の短歌集を、図書館で借りて読んでいる。	与謝野晶子の短歌集を、図書館で借りて詠んでいる。	C	wrong verb
+エレベーターが故障して階段で八階まで登った。	エレベーat-が故障して階段で8階まで上った。	C	garbled
+大震災被災地支援試合としてオープン戦・巨人対阪神が施行され、会場に募金箱が設置されたほか、半旗掲揚、黙祷が	大震災被災地支援地合いとしてオープン戦・巨人対阪神が施行され、会場に募金箱が設置されたほか、半期掲揚、黙祷が	C	wrong words
+このsettingは変えないで。	この接っちんが変えないで。	C	garbled
+GitHubの権限を変更した。	GitHubの件gewの変更した。	C	garbled
+暑さのせいで食欲がないんだ。	暑さのせいで食置くがないんだ。	C	garbled
+Instagramに写真を載せたら友達がcommentをくれた。	instagram に写真を載せたら友達がこめんt をくれた。	C	garbled
+相手の立場に立って考えることが大切です。	相手の立場に立って考えることがtaisetduです。	C	romaji leftover
+Zoomの招待を送りました。	zoomの招待を送りましt。	C	truncated
+この部屋は十二畳で、家賃は八万五千円です。	この部屋は十因上で、家賃は8万5000円です。	C	garbled
+読みかけの小説をやっと読み終えた。	読み掛けの小説をやっと読み終えた。	A	kanji variant
+空のboxを捨てておいた。	からのボアを捨てておいた。	C	garbled
+まだ起きてる？	マダオkてる？	C	garbled
+マラソンの距離は四十二点一九五キロメートルだ。	マラソンの距離は42.195キロ目-trouだ。	C	garbled
+台風が近づいているらしい。	たい威風が近づいているらしい。	C	garbled
+AmazonのReviewを参考にする。	アマゾンのreviewを参考にする。	A	katakana
+今朝はcoffeeを二杯飲んだ。	今朝はcodフェえを2杯のんだ。	C	garbled
+Claude CodeでBugを直した。	Claudecodedebugを直しあt。	C	garbled
+TensorFlowからPyTorchに乗り換えた。	天祚rflowからPyTorchに乗り換えた。	C	garbled
+このmodeは電池を使う。	このも出は電池を使う。	C	garbled
+尾道の坂道を歩きながら、猫の写真をたくさん撮った。	尾道の坂道を歩きながら、んえこの写真をたくさん撮った。	C	garbled
+何人かからmessageが届いた。	んんインカからメッ下げが届いた。	C	garbled
+NotionにNoteを書いておいたよ。	Notion医の手を書いておいたよ。	C	garbled
+Safariが急に落ちた。	サファチが急に落ちた。	C	wrong katakana
+駅のbenchで待っている。	駅のベンチで待っっている。	C	extra small tsu
+HDMIケーブルが短い。	日ケーブルが短い。	C	wrong word
+データベースのbackupを取った。	データベースの爆kpを取った。	C	garbled
+さんファン歴が高校時代から…）と政治関係の記事（若い時分にちょっぴり新党さきがけに関った時代有り）にも投稿すると思います	さんファン歴が高校時代から...)と政治関係のきじ(若い自分にちょっぴり新党さきがけに関わった時代あり)にも投稿すると思います	C	wrong word
+明日のpartyは楽しみだ。	明日のパrgyは楽しみだ。	C	garbled
+今日はなんだかhappyだ。	今日はなんだか波appyだ。	C	garbled
+SupabaseでDBを立てた。	佐橋でDBを立てた。	C	wrong name
+今夜はnetflixを見よう。	今夜はnetflixを観よう。	A	variant kanji
+OKの返事が来てほっとした。	この返事が来てホッとした。	B	different word natural
+空港のgateはどこですか？	空港のガテはどこですか？	C	wrong katakana
+隣の庭の柿の木が、塀を越えて枝を伸ばしている。	隣の庭の書き猪木が、塀を越えて枝を伸ばしている。	C	garbled
+犬の散歩中に雨が降り出した。	犬の散歩中雨が降り出した。	A	particle dropped, same words
+設定を変更すると動作が安定した。	設定を経延功すると動作が安定した。	C	garbled
+庭の草が伸びてきたので刈った。	庭の茎が伸びて来たのであった。	C	wrong words
+寒くなってきたので、押し入れから毛布を出した。	寒くなってきたので、押入れから毛布を出した。	A	okurigana
+今日は残業なしで帰れた。	以降は残業なしで帰れた。	C	wrong word
+PayPayのポイントが貯まった。	パypayのポイントg溜まった。	C	garbled
+それは仕方ないよね。	そっrはしかたないよね。	C	garbled
+朝は晴れていたのに夕方は大雨だった。	朝は晴れていたのに夕方太は大雨だった。	C	extra kanji
+ペテルブルグ軍の拠点跡から北斗らが発掘	petエルブルグ郡の拠点跡から北斗羅が発掘	C	garbled
+EメールでなくLINEで送って。	絵メールでなくLINEで追うって。	C	garbled
+夜はgameをして過ごした。	ヨルハが目をして過ごした。	C	garbled
+夜は涼しくなってきたので、薄手の毛布を一枚出した。	夜は涼しくなってきたので、薄手の毛布を異cっ被マイダした。	C	garbled
+SvelteでSPAを作り直した。	sveltedesパを作りなおs日た。	C	garbled
+ESLintのRuleを追加する。	eslintのるぇを追加する。	C	garbled
+出張の予定をカレンダーに入れておきます。	しゅっちゅの予定をカレンダーに入れておきます。	C	garbled
+三年前に買った時計は一万八千円だった。	3年前に勝った時は18,000円だった。	C	wrong words
+CanvaのTemplateが可愛い。	canvaの絵tmplateがかわいい。	C	garbled
+友達にLINEで謝った。	友達nilインッで謝った。	C	garbled
+OKです、それでいきましょう。	桶です、それで行きましょう。	C	wrong word
+RabbitMQのQueueが詰まった。	ラッビtmqのくぅ江上がtsj待った。	C	garbled
+AdobeのIllustratorで描いた。	adobe no illustrator でかits。	C	garbled
+夏休みに家族で山へ行きました。	なtシュアスミに家族で山へ行きました。	C	garbled
+このsnackは甘すぎる。	このスナックは甘すぎる。	A	katakana
+見たことない鳥いる	見たことない鳥居る	C	broken word
+夕方からrainになるそうだ。	優雅atかLINEいなるそうだ。	C	garbled
+夜はgameをして過ごした。	夜はがめをして過ごした。	C	kana leftover
+この部屋は十二畳で、家賃は八万五千円です。	この部屋は充員上で、家賃は85,000円です。	C	garbled
+ANAの便を予約した。	者の瓶を予約した。	C	garbled
+WiFiの電波が弱い。	しいの電波が弱い。	C	garbled
+２００５年９月２６日の放送をもって卒業	2005年9月26日の放送を持って卒業	C	wrong verb kanji
+UIのデザインを見直す。	宇井のデザインを見直す。	C	wrong name
+今日はremoteで仕事をした。	共harem手で仕事をした。	C	garbled
+八千メートル級の山に登るには数年の訓練が必要だ。	8000m級の山に登るには数年の訓練が必要だ。	A	digits and m
+渦状腕	霞城湾	C	wrong words
+貴社のご要望に沿えるよう、全力で取り組んでまいります。	貴社の御用御振に添えるよう、全力で取り組んでまいります。	C	garbled
+KotlinでAndroidアプリを作る。	Kotlinで案dロイだぷりを作る。	C	garbled
+お客様にinvoiceを送った。	お客様にインヴィオセを送った。	C	wrong katakana
+このsweetsは贈り物にいい。	このsweetは贈り物にいい。	C	singular differs
+この商品は税込みで四千九百八十円です。	この商品は税込で4980円です。	A	digits, okurigana
+そのtopicは別の日に話そう。	そのトピックは別の日に話そう。	A	katakana
+TwitterのTrendに地元の名前が出ていた。	twigてrnotrendniij元の名前が出ていた。	C	garbled
+雨上がりの空に虹が出ていた。	あめあがりのslらににじがでていた。	C	romaji leftover
+な少なさ」であって、「糖分の過剰摂取」はあくまで	な少なさ」出会って、「当分の過剰接種」はあくまで	C	wrong words
+InstagramのStoryを毎日見る。	員stagramnosoryを毎日見る。	C	garbled
+三月の末までに百五十人を採用する計画です。	三月の末までに百五十のんを採用する計画です。	C	garbled
+夕方のtalkは中止です。	夕方のtalkハチュ師です。	C	garbled
+このsettingは変えないで。	このセッッチンgは買えないで。	C	garbled
+今日のmeetingは長かった。	今日のメエちんは長かった。	C	wrong katakana
+同僚とteamの目標について話した。	同僚とゲマの目標について話した。	C	wrong word
+PayPayのポイントが貯まった。	パypayのポイントが溜まった。	C	garbled
+serverの調子が悪いようです。	serverの調子がわあるいようです。	C	garbled
+午後から外出する予定です。	午後からガイア降つする予定です。	C	garbled
+最近は天気がいい日が続いているので、洗濯がはかどります。	咲いっkンは天気がいい日が続いているので、選択が捗ります。	C	garbled
+商店街の福引で温泉旅行が当たった。	shoutんがいのふくびきで温泉旅行が当たった。	C	romaji leftover
+AWSのLambdaでバッチを動かす。	aws no lambda でバッチを押後かす。	C	garbled
+FlutterのWidgetが重い。	flutterのウィdgetが重い。	C	garbled
+収入と支出を帳簿に記入する。	収入と支出を帳簿いき入する。	C	garbled
+Netflixでドラマを一気見してしまった。	netflixでドラアマを一気見してしまった。	C	extra kana
+このmodeは電池を使う。	このモデは電池を使う。	C	wrong katakana
+注音字母	中音字母	C	wrong kanji
+、一人前になることで、自他共に成人意識を深め、このときから彼等は初めて結婚資格を公認され、	、1人前になることで、自他どもに成人意識を深め、このときから彼らは初めて結婚資格を公認され、	A	numerals and kana
+契約は二年更新で、解約には三か月前の通知が必要です。	契約は2年後shにで、解約には3ヶ月前の通知が必要です。	C	garbled
+最近は天気がいい日が続いているので、洗濯がはかどります。	最kknは天気が良い日が続いているので、洗濯が捗ります。	C	romaji leftover
+reviewが来るまで少し待とう。	れciewが来るまで少し纏う。	C	garbled
+新しいjobが決まったよ。	新しいjobが決まっtしょ。	C	garbled
+今日の会議で決まったことをまとめて、みんなにメールで送ってください。	今日の会議で決まったことをまとめて、みんなにメールで送ってくdsさい。	C	romaji leftover
+権力行為を正当づける権威は国民に存するという	権力行為を政党づける権威は国民に存するという	C	wrong kanji
+友達にLINEで謝った。	友達にぃンッで誤った。	C	garbled
+PayPayで支払いを済ませた。	パypayで支払いを済ませた。	C	garbled
+商店街の福引で温泉旅行が当たった。	商店街のふくびきで温泉旅行が当たった。	A	kana
+Amazonの荷物が今日届く。	アマゾンの荷物が京都ぉく。	C	garbled
+M&Aの交渉が進んでいる。	間の交渉明日済んでいる。	C	garbled
+WiFiの設定が合わない。	Wi-Fiの背えっ体が合わない。	C	garbled
+DeepLで英文のMailを翻訳した。	で絵plで英文のmailを翻訳した。	C	garbled
+YAMLのIndentがずれている。	yaml no indent がずれている。	C	romaji leftover
+ESLintのRuleを追加する。	絵slintノるぇを追加する。	C	garbled
+Twitterに投稿したら反応があった。	twosてrに投稿したら反応があった。	C	garbled
+会議のagendaを共有します。	会議委のあげんだを共有します。	C	garbled
+朝はbreadと牛乳で済ませた。	朝はbれエアdと牛乳で済ませた。	C	garbled
+統合漢字	統合幹事	C	not a real term
+今日のlessonは楽しかった。	今日のぇっ損は楽しかった。	C	garbled
+設立関連事業として「電話網の中の見えないミュージアム」が電話網の中に開設さ	設立関連事業として「出んわ猛野中の見えないミュージ編む」が電話網の中に解説さ	C	garbled
+iPhoneの電源が入らない。	異phonwの電源が入らない。	C	garbled
+夕立の後、道路に大きな水たまりができていた。	っ夕立ちのあと、道路に大きな水たまりができていた。	C	extra small tsu
+KPIの数字を確認してください。	kpiの有有時を確認してください。	C	garbled
+川がきれいだ。	側がきれいだ。	B	側 reads natural
+このlevelは難しいね。	このレベルは難しいね。	A	katakana
+この部屋は十二畳で、家賃は八万五千円です。	この部屋は十二条で、家賃は8万5000円です。	C	wrong word
+ShopifyでStoreを開いた。	所日fydesっとレを開いた。	C	garbled
+そのtopicは別の日に話そう。	そのトピックはベスの日に話そう。	C	wrong word
+を強打、死亡し	ヲ強打、死亡し	A	katakana particle
+AmazonでBookを注文した。	アマゾンでbookを注文した。	A	katakana
+一年は三百六十五日で、うるう年は三百六十六日になる。	1年は365日で、うるう年は360億日になる。	C	wrong number
+席が埋まる前に早めに行こう。	石が埋まる前に早めに行こう。	C	wrong word
+そのsongをよく聴いている。	そのソングをよく浮きいている。	C	garbled
+空がだんだん暗くなってきた。	空があんだん暗くなってきた。	C	typo
+四十二番の番号札をお持ちの方は、三番窓口へお越しください。	42番の番号札をお持ちの方は、3番窓口へ起こしください。	C	wrong word
+会議の出席者を確認しておいてください。	会議の出席sファオ確認しておいてください。	C	garbled
+次のplanを考えよう。	次ンップランを考えよう。	C	garbled
+RAIDの構成を見直したい。	らいでの構成を見直したい。	C	garbled
+さっきの話、本当なの？	さっきのはなし、hlんとうなの？	C	garbled
+今日のtestは満点だった。	今日のテスト浜.NETンだった。	C	garbled
+際に「不忠者」と非難し	際に「不中者」と避難し	C	wrong words
+CIが通らないので原因を調べる。	紙が通らないので原因を調べる。	C	wrong word
+会議の議事を記録する係を決める。	会議の議事を記録するかかりを決める。	A	kana
+東京スカイツリーの展望台からの眺めは格別だ。	東去王スカイツリーの展望台からの長めは格別だ。	C	wrong words
+話題は主に近所の噂話だった。	話題いは主に近所の噂話だった。	C	extra kana
+DiscordのBotを作ってみる。	ぢscordnobotを作ってみる。	C	garbled
+そのideaはいいと思う。	その異イデアはいいと思う。	C	garbled
+声が高くて歌がうまいんだよね。	声が高くて歌が上手いんだよね。	A	kanji vs kana
+戦後裸一貫から	戦後は高一貫から	C	wrong words
+UXの調査を来月行う。	うんお調子ォライ月行う。	C	garbled
+MercariでSwitchを売った。	目rカリdewwitchを打った。	C	garbled
+柳田さんは、奈良県の吉野山で桜の写真を撮り続けている。	柳田さんは、奈良県の吉野山でサクラの写真を取り続けている。	B	取り homophone plausible
+この商品は税込みで四千九百八十円です。	この商っ品は税込みで4980円です。	C	extra small tsu
+杉山さんは、新潟の魚沼産のお米を毎年取り寄せている。	杉山さんは、新潟の魚沼産のお米を毎年採り入せている。	C	wrong verb
+その服、かわいいね。	その服、河合にえ。	C	garbled
+桜島を望む鹿児島の温泉に泊まった。	桜島を望む鹿児島の温泉にotmatta。	C	romaji leftover
+ANAの便を予約した。	sナノビンを予約した。	C	garbled
+週末は家でゆっくりするつもり。	週亜mつは家でゆっくりするつもり。	C	garbled
+ており、「芸歴も浅く、専門学校での勉強やレッスンを受けていないので自分の力で頑張るしかない。今、	ており、「芸歴も浅く、専門学校での勉強やレッスンを受けていないので自分の力でがんばるしかない。今、	A	kana
+犬の散歩で毎朝早起きしている。	犬の散歩で毎朝はアヨキしている。	C	garbled
+読みかけの小説をやっと読み終えた。	良い賭けの小説をやっと読み終えた。	C	wrong word
+公園のベンチで本を読んだ。	こうええんのベンチで本を読んだ。	C	garbled
+応募の総数は二万三千件で、倍率は約五倍になった。	王bの尾総数は23000件で、倍率は約5倍になった。	C	garbled
+３年９月１５日、友人のデニース・マクネーアが白人優越論者による１６番街聖ヨハネ教会での爆弾テロ	3年9月15日、友人のデニース・膜ねーアガ白人優越論者による十六番外製ヨハネ協会での爆弾テロ	C	garbled
+このmodeは電池を使う。	kのモデは電池を使う。	C	garbled
+海で貝殻を拾って帰った。	yミで貝殻を拾って帰った。	C	garbled
+フリマアプリでMercariを使った。	フリマアプリで目rcアリを使った。	C	garbled
+ESGの報告書を作成する。	絵sgの報告書を作成する。	C	garbled
+昨日のサッカーは接戦だった。	機能のサッカー葉セッセdなった。	C	garbled
+今夜のdinnerはお任せします。	今夜nodインネrはお任せします。	C	garbled
+EメールでなくLINEで送って。	得メールでなくLINEで追うって。	C	garbled
+今日はお休みをいただいております。	今日はおやすうみをいただいております。	C	typo
+ていることを確認したＭＩ６はロシア側の合意により海上から巡航ミサイル	ていることを確認したエムアイシックスはロシア側の合意により海上から巡航ミサイル	A	katakana reading of MI6
+試験が終わって解放された。	試験が終わって解放亜SREた。	C	garbled
+病院の待ち時間が長かった。	病院の街位j感が長かった。	C	garbled
+Notionの表を印刷した。	のチップんの票を印刷した。	C	garbled
+与謝野晶子の短歌集を、図書館で借りて読んでいる。	与謝野晶子の単価集を、図書館で借りて読んでいる。	C	wrong word
+CUDAのバージョンが合わない。	管のバージョンがああわない。	C	garbled
+このpenは書きやすい。	この辺は書きやすい。	C	wrong word
+SvelteでSPAを作り直した。	svelteでspaを作り直sbiた。	C	garbled
+山本さんは大阪支社に異動した。	山本さんはおosakash氏はに移動した。	C	garbled
+定期券は三か月で四万七千円、六か月で八万九千円になる。	定期券は3ヶ月で4万7000円、六箇月で8万9000円になる。	A	numerals, 箇
+お昼はsaladで済ませた。	お昼はさぁっで済ませた。	C	garbled
+は「サラダパン」と呼ばれる、マヨネーズで和えたたくあんの細切りを挟んだ惣菜パンが製造	は「さらだ版」と呼ばれる、マヨネーズ出会えたたくあんの細切りを挟んだ惣菜パンが製造	C	wrong words
+柳田さんは、奈良県の吉野山で桜の写真を撮り続けている。	柳田さんは、奈良県のyそ火の山で桜の写真を取り続けている。	C	garbled
+BIOSの設定を初期化した。	びその設定を初期化した。	C	garbled
+MongoDBのShardを追加する。	もjgodbのshardを追加する。	C	garbled
+WordPressでBlogを始めた。	wordpressでブログを始めた。	A	katakana
+オンラインのlessonで英語を習っている。	オンラインのェソンで英語を習っている。	C	garbled
+GraphQLのSchemaを更新した。	graphqlnosチェ魔を高←員した。	C	garbled
+夜中にDiscordで友達とgameをした。	夜中にdiscordで友達とが目をした。	C	kana leftover
+ExcelでbudgetをまとめたらZoomで報告する予定だ。	絵xceldebudgetをまとめたらZoomで報告する予定だ。	C	garbled
+このビルは地上四十階、地下三階建てです。	このビル8条40回、地下三階建てです。	C	garbled
+お弁当を持ってお花見をした。	お弁当を持ってお花mウィ尾した。	C	garbled
+今日はmondayで気が重い。	今日は問題で句が重い。	C	garbled
+出張でhotelに泊まった。	出張でホテに泊まった。	C	truncated katakana
+ShopifyでStoreを開いた。	shopify でsっとれを開いた。	C	garbled
+このdrinkは冷たくておいしい。	このドリンクは冷たくて美味しい。	A	katakana
+PDFをExcelに変換したい。	pdfwoexcelに変換したい。	C	romaji leftover
+お疲れ様です。本日の作業は以上で終了です。	お疲れ様です。本日の作業は一錠で終了です。	C	wrong word
+PrometheusでMetricsを収集する。	prometheusdemetricsを収集する。	C	romaji leftover
+（音声が鳴るので注意）のサイトから	(音声がなるので中位)のサイトから	C	wrong word
+体重が二キロ減って六十五キロになった。	体重が2キロ減って65キロになた。	C	broken
+野菜を細かく刻んでスープに入れた。	野菜を細かく刻んでエスープに入れた。	C	extra kana
+Wordで文書を校正した。	Wordで部sん穂を構成した。	C	garbled
+何人かからmessageが届いた。	何人かからメッ下げが届いた。	C	garbled
+石川さんの案内で、鎌倉の古い寺を巡った。	石川さんの案内で、鎌倉の古い伊寺を巡った。	C	extra kanji
+今日は何だか調子がいいみたい。	今日はなんだかちゅ推しがいいみたい。	C	garbled
+しばらく絆創膏が手放せない。	しばらあくばんそうこうがてばなせない。	C	garbled
+PayPayで千円払った。	パypayで千円払った。	C	garbled
+九月の第二月曜日は祝日で、会社は休みになる。	9月の第2月曜日は祝日で、会社は休みになう。	C	typo
+Spotifyで音楽を聴きながら歩く。	spotifyで音楽を聴きながらアリク。	C	wrong word
+GoのGoroutineが増えすぎた。	ごの頃うちねが増えすぎた。	C	garbled
+このlistに名前を足して。	このリストに名前を足して。	A	katakana
+出張でhotelに泊まった。	出張でホテルに止まった。	C	wrong verb
+ここでtaxiを拾おう。	ここでタィを拾おう。	C	garbled
+GCPのProjectを整理した。	GCPのプロジェクトを整理した。	A	katakana
+CSSのGridで配置を直した。	CSSのグリッドで配置を直した。	A	katakana
+二十代から六十代までの幅広い年齢の人が集まった。	二十代から六十台までの幅広い年齢の人が集まった。	C	wrong kanji 台
+それ、おいしそうだね。	それ、美味しそうだんえ。	C	typo
+お手数ですが、折り返しお電話をいただけますか。	御手数ですが、折り返しお電話をいただけますか。	A	kanji 御
+iPadのPenで絵を描く。	iPadのペンで鹵獲。	C	garbled
+そのsongをよく聴いている。	そのソングをよく聞いている。	A	variant kanji
+参加できる方は、今週の金曜日までに返事をください。	参加できるかたは、今週の金曜日までに返事をください。	A	kana
+今日は一日中パソコンの前に座っていた。	鏡背一日中パソコンの前に座っていた。	C	garbled
+このsoftwareは無料です。	凍softwareは無料です。	C	wrong word
+LinkedInのMessageに返事した。	LinkedInのメッ下げに返事した。	C	garbled
+AmazonでBookを注文した。	amazonでぼおくぉちゅもんした。	C	garbled
+会場は三階の三〇二号室で、開始は午後一時半です。	会場は三階のサンマルニ号室で、開始は午後1時半です。	C	wrong reading
+今週のScheduleを確認した。	今週のサッチェづぇを確認した。	C	garbled
+地震の規模はマグニチュード五点二で、震度は四でした。	地震の規模はマグにチューフォ5点2で、震度は4でした。	C	garbled
+名古屋城の金の鯱は、街のシンボルになっている。	名古屋城のkinnnoshachhiは、町のシンボルになっている。	C	romaji leftover
+洗濯物を外に干しておいたよ。	戦乱ものを外に干しておいたよ。	C	wrong word
+iCloudの容量を増やした。	異cloudのようリュオを増やした。	C	garbled
+京都駅から嵯峨野線に乗って、嵯峨嵐山駅で降りた。	京都駅から嵯峨野線に乗って、嵯峨嵐山駅でprita。	C	romaji leftover
+三年前に買った時計は一万八千円だった。	3年前に買ったとkdiは18000円だった。	C	garbled
+顧客の意見を聞き取る。	コキャキの意見を聞き取る。	C	wrong word
+iPhoneのCaseを変えたい。	iPhone のカセを変えたい。	C	wrong katakana
+SpotifyのPlaylistを作った。	Spotifyのplayロストを作った。	C	garbled
+WiFiの電波が弱い。	ウィイの電波が弱い。	C	garbled
+M&Aの交渉が進んでいる。	mあの交渉が進んでいる。	C	garbled
+DropboxにfileをUpしたけど共有できない。	Dropboxにfileをうpしたけど共有できない。	C	kana leftover
+時間を忘れて話し込んだ。	時間を忘れてはばしこんだ。	C	garbled
+こぼれ落ちた種子は秋に芽生え、ロゼットで冬を越す	こぼれ落ちた趣旨は秋に芽生え、ロゼットで冬を越す	C	wrong word
+今日はmondayなのに元気が出ない。	今日は問題何位元気が出ない。	C	garbled
+Googleカレンダーにeventを入れ忘れた。	Googleカレンダーにヴェ園を入れ忘れた。	C	garbled
+Instagramに写真を載せたら友達がcommentをくれた。	instagramに写真を載せたら友達がコメントぉくれた。	C	garbled
+週末は家でゆっくりするつもり。	秋amツは家でゆっくりするつもり。	C	garbled
+NotionのPageをPDFで書き出す。	Notionのパゲをdfで書き出す。	C	garbled
+病院の待ち時間が長かった。	病院の待ちいj間が長かった。	C	garbled
+夕方からrainになるそうだ。	夕方からLINEいなるそうだ。	C	garbled
+端っこの席が空いてるよ。	はしっこの跡があいてるよ。	C	wrong word
+会議の時間は三十分の予定です。	会議の次kンは三十分の予定です。	C	garbled
+今日は一日中、家でごろごろしていたよ。	今日は異cっ日にち獣、家でゴロゴロしていたよ。	C	garbled
+MercariでSwitchを売った。	目rカリでswitchを売った。	C	garbled
+Zoomで会議を開始します。	沿いで会議を開始します。	C	wrong word
+ゆくゆくは政界進出を目論ん	ゆくゆくは政界進出を木論	C	garbled
+GCPのProjectを整理した。	gcoのプロジェクトを整理した。	C	garbled
+今のtimingがちょうどいい。	今のチミンっがちょうどいい。	C	garbled
+、１日の将棋の勉強時間が１０時間を超えると答えたことが	、1日の将棋の勉強時間が従事感を超えると答えたことが	C	wrong word
+ExcelでbudgetをまとめたらZoomで報告する予定だ。	excelでbudgetをまとmwたらzoomで報告する予定だ。	C	garbled
+このradioは古いけど音がいい。	このラヂオは古いけど大戸がいい。	C	wrong word
+SwiftUIのViewを分割した。	swフィツイのviewを分割した。	C	garbled
+FacebookのPageを管理する。	Facebookのパゲを管理する。	C	wrong katakana
+終わった後にlunchを食べて少し休んだ。	終わった後にlunchを食べて少しayすんだ。	C	romaji leftover
+夕方のtalkは中止です。	夕方のtalkはチュ氏です。	C	garbled
+担当を外れて異動になった。	担当を外れていど運あった。	C	garbled
+フリマアプリでMercariを使った。	フリマアプリで目rカリを使った。	C	garbled
+この部屋は十二畳で、家賃は八万五千円です。	この部屋は従二場で、家賃ははちまんご千円です。	C	wrong words
+CSSのGridで配置を直した。	css no grid で配置を直した。	C	romaji leftover
+机の整理をしてから帰ります。	机の整理をしてアラ還ります。	C	wrong words
+新しいwebサイトを公開した。	新しいwebサイトを工ッ改した。	C	garbled
+一強他弱	一橋多謝	C	wrong words
+SoftBankの決算を読んだ。	ソフトbankの決算を読んだ。	C	mixed script name
+落ち込んだけど次に活かすしかない。	落ち込んだけど次にいかすしかない。	A	kana
+この問題の解き方が分からないんだ。	kの重問題の解き方がわからないんだ。	C	garbled
+飼っている猫が最近太ってきた。	飼っている猫が朝いきん太ってきた。	C	garbled
+電子書籍の端末は、紙の本より軽くて持ち運びやすい。	dens遺書籍の端末は、紙の本より軽くて持ち運びやすい。	C	garbled
+に黄金色の均一なヨウ化銀の膜を形成	2個金色の均一なヨウ化銀の膜を形成	C	wrong words
+週末に草むしりをしなければ。	秀馬tっすに草むしりをしなければ。	C	garbled
+木村さんは宇都宮で餃子を食べたと言っていた。	木村さんは宇都宮でgっ洋酒を食べたと言っていた。	C	garbled
+抗議に行った。	工事に行った。	B	工事 natural
+三匹も取れて自慢したい。	三匹も捕れて自慢したい。	A	variant kanji
+RubyのGemを更新したらTestが落ちた。	rubyのgemを更新したらテストが落ちた。	A	katakana
+夜はgameをして過ごした。	ヨルハが目をして過ごしいた。	C	garbled
+LLaMAのモデルを量子化する。	ッァッマのモデルを量子化する。	C	garbled
+冷たい飲み物ばかり飲むと体が冷える。	冷たい飲み物ばかり飲むとカラアが冷える。	C	garbled
+百メートルを十三秒で走れるようになった。	百メートルを13秒ではしれ得るようになった。	C	garbled
+ERPの導入に半年かかった。	erpの導入にahnとしかかった。	C	garbled
+やっぱり家が一番落ち着くね。	やっぱり家が一番おおちつくね。	C	typo
+DeNAの株価が上がった。	で7日部下が上がった。	C	garbled
+新しい規則を周知します。	新しい規則をしuvひします。	C	garbled
+機能を追加して使いやすくした。	機能を追加してtsクアイやすくした。	C	garbled
+請求書の金額は十八万九千円でした。	請求書の金額は重八万九千円でした。	C	wrong number
+ゲームのbossが強すぎて倒せない。	ゲームの歩押せが強すぎて倒せない。	C	garbled
+HerokuからRenderへ移行した。	herokuからrenderへ移移行した。	C	doubled kanji
+貴社のご要望に沿えるよう、全力で取り組んでまいります。	記者のご要望に沿えるよう、全力で取り組んでまいります。	B	記者 reads natural
+NotionのPageを複製した。	Notionのパゲを複製した。	C	wrong katakana
+次のplanを考えよう。	次のプランを考えよう。	A	katakana
+さっそく使ってくれているらしい。	察s項使ってくれているらしい。	C	garbled
+電池が切れそうなので充電する。	dencihが切れそうなので充電する。	C	romaji leftover
+ここにfolderを作ってね。	ここにフォルダーを作ってね。	A	katakana
+若死にしたため、跡を継いだ	若死したため、跡を継いだ	A	okurigana
+GCPのProjectを整理した。	gc斧プロジェクトを整理した。	C	garbled
+きれいに書いた。	綺麗に書いた。	A	kanji
+会費は一人三千五百円です。	回避は一人3500円です。	C	wrong word
+SvelteでSPAを作り直した。	sveltedesパを作り直した。	C	garbled
+函館山の夜景は世界的に有名だ。	hかお館山の夜景は世界的に有名だ。	C	garbled
+名古屋城の金の鯱は、街のシンボルになっている。	名古屋城の金の社cっひは、街のシンボルになっている。	C	garbled
+かなり厚いね。	かなりアツいね。	B	アツい reads as hot
+電車が遅れていて、学校に着くのが少し遅くなった。	denSaga遅れていて、学校に着くのが少し遅くなった。	C	garbled
+iPhoneのCaseを変えたい。	iPhoneのcaseを変えt児。	C	garbled
+今日はスマホをdetoxしよう。	今日はスマホをデトゥ仕様。	C	garbled
+TeamsのMeetingに遅れそう。	teamsのめええtingに送れそう。	C	garbled
+AdobeのIllustratorで描いた。	アドベのIllustratorで書いた。	C	wrong katakana
+Googleの会議に参加した。	ごオッゴ絵の会議に参加した。	C	garbled
+杉山さんは、新潟の魚沼産のお米を毎年取り寄せている。	杉山さんは、新潟の魚沼さんのお米を毎年鳥居せている。	C	wrong words
+今日は一日中パソコンの前に座っていた。	今日は一日じゅうパソコンの前に座っていた。	A	kana
+基本かのように	基本家のように	C	wrong word
+会場は三階の三〇二号室で、開始は午後一時半です。	会場は三界の3まる2号室で、開始は午後1時半です。	C	wrong words
+このtoolは便利だと思う。	この通っlは便利だと思う。	C	garbled
+九百円のランチに、百円のコーヒーを付けた。	900円のランチに、百円のコーヒーをっつけた。	C	extra small tsu
+いいご縁	良い5円	C	wrong words
+朝の電車は混んでいる。	朝のdensは運んでいる。	C	garbled
+縁側で食べたスイカが最高だった。	縁側で食べたSuicaが最高だった。	C	wrong word
+今夜はNetflixのDramaを見る。	今夜はnettflixのdramaを観る。	C	misspelled
+最近、肩の凝りがひどくて整体に通い始めたよ。	最近、肩の凝りがひどくて整体に通いはじえたよ。	C	garbled
+travelの計画をGoogleで調べた。	トラベルの計画をGoogleで調べた。	A	katakana
+朝のtaskを整理した。	朝のツァクォ整理した。	C	garbled
+reviewが来るまで少し待とう。	レシエwが来るまで少し待とう。	C	garbled
+旅行の写真を見せてほしいな。いつ頃行ったの？	旅行の写真を見せて欲しいな。いつごろ行ったの？	A	kana and kanji
+OCRの認識結果を修正する。	おxrの認識結果を修正する。	C	garbled
+KDDIの回線に乗り換えた。	kッドの回線に乗り換えた。	C	garbled
+夕方のtalkは中止です。	夕方のtalkはちゅ子です。	C	garbled
+YAMLのIndentがずれている。	yaml no indent が頭売れている。	C	garbled
+PRを出したらCIが落ちた。	prを出したら紙が落ちた。	C	wrong word
+同僚とteamの目標について話した。	同僚とゲamの目標について話した。	C	garbled
+定員は五十名で、残りはあと七席です。	定員は50名で、残りはあと7隻です。	C	wrong counter
+mainブランチにMergeしてください。	mainbranchにmergeしてください。	A	English branch, spacing
+海で貝殻を拾って帰った。	ymiで貝殻を拾って帰った。	C	garbled
+を注視したいと思いますが、最初の依頼では出てこなかった	ヲ中止したいと思いますが、最初の依頼では出てこなかった	C	wrong word
+printerの紙がなくなった。	ピンテの神がなくなった。	C	garbled
+席を替わってもらえるかな？窓際に座りたいんだ。	っ席を代わってもらえるかな？窓際に座りたいんだ。	C	extra small tsu
+空のboxを捨てておいた。	からのぼんを捨てておいた。	C	garbled
+先週のmeetingは長かった。	戦h数のmeetingは長かった。	C	garbled
+旧幕府軍間の攻防の舞台は日光に移る	旧幕府軍艦の攻防の舞台は日光に移る	C	wrong word
+会議が長引いてお昼を食べそびれた。	会議棚がびいてお昼を食べそびれた。	C	garbled
+朝からemailの返信に追われている。	朝からエマlの返信に追われている。	C	garbled
+を射撃用に用いる準備をしたが、二度	ヲ射撃ように用いる準備をしたが、二度	C	wrong word
+ドラマのendingが予想外だった。	ドラマのエンヂンっが予想外だった。	C	garbled
+Wi-Fiが急に切れて作業が止まった。	うぃフィが急に切れえつぁ業が止まった。	C	garbled
+そのreviewは丁寧でした。	そのレッviewは丁寧でした。	C	garbled
+Penの書き心地がいい。	ペンの書き心地がいい。	A	katakana
+OKです、それでいきましょう。	okでえす、それでいきましょう。	C	garbled
+夕立の後、道路に大きな水たまりができていた。	夕立ちのあと、道路に大きな水たまりができていた。	A	okurigana, kana
+マラソンの距離は四十二点一九五キロメートルだ。	マラソンの距離は四重に点一級五キロ目ーtロウだ。	C	garbled
+工程の遅延を取り戻すため、人員の増強を要請した。	皇帝の地縁を取り戻すため、人員の増強を要請した。	C	wrong words
+息子の運動会で応援しすぎて声が枯れた。	息子の運動会で応援しすぎておけがかれた。	C	garbled
+中国工程院	中国皇帝允	C	wrong words
+ここにnoteを書いておく。	ここにノエトォ書いておく。	C	garbled
+来年の一月二十七日に結婚式を挙げる予定だ。	来年んお1月27日に結婚式を挙げる予定だ。	C	typo
+気になっていた本が見つかって嬉しい。	気になってエイタ本が見つかって嬉しい。	C	garbled
+契約を結ぶ前に条件を確かめる。	契約を結ぶめに条件を確かめる。	C	garbled
+週末に草むしりをしなければ。	秋matsスに草むしりをしなければ。	C	garbled
+Zoomの画面共有ができない。	染めの画面共有ができない。	C	wrong word
+AIにメールの下書きを手伝ってもらった。	AIにメーrの下書きを手伝ってもらった。	C	romaji leftover
+は「サラダパン」と呼ばれる、マヨネーズで和えたたくあんの細切りを挟んだ惣菜パンが製造	は「サラダパン」と呼ばれる、マヨネーズで和えたたくあんの細切りを挟んだ総菜パンが製造	A	variant kanji
+浄土真宗事典が、どれに抵触するんです	浄土真宗寺殿が、どれに抵触するんです	C	wrong word
+資料を机の上に置いておきました。	資料を机の上に落ち絵置きました。	C	garbled
+電車は三番線から出ます。	電車は3番線kars出ます。	C	garbled
+本日はありがとうございました。	後日はありがとうございました。	C	wrong word
+道に迷って知らない町に着いた。	みCD費に迷って知らない街についた。	C	garbled
+RabbitMQのQueueが詰まった。	ラッビtmqのくぅ絵上が詰まった。	C	garbled
+電池が切れそうなので充電する。	den氏hがキレそうなので充電する。	C	garbled
+満月がとてもきれいな夜だった。	満月ガット絵も綺麗な夜だった。	C	garbled
+SupabaseでDBを立てた。	sパバ背でDBを立てた。	C	garbled
+に混声合唱	ニコン製合唱	C	wrong words
+のブラスターキャノンを２基、トゥ・ケーブルの発射可能なハープーン・ガン（銛撃ち砲）を	のブラスターキャノンを二期、トゥ・ケーブルの発射可能なハープーン・がん(盛りうち法)ヲ	C	wrong words
+KafkaのTopicを三つ作る。	Kafkaのとぴいcを3つ作る。	C	garbled
+試験が終わって解放された。	試験が終わって解放荒れた。	C	wrong word
+Zoomで会議を開始します。	ぞおで会議を開始します。	C	garbled
+Figmaでデザインを共有した。	フィgmsでデザインを共有した。	C	garbled
+奈良の東大寺で大仏を見学した。	なarの東大寺で大仏を見学した。	C	garbled
+毎週日曜日は家族みんなで朝ごはんを食べる。	毎週日曜日は家族みんんあで朝ごはんを食べる。	C	typo
+この部屋は十二畳で、家賃は八万五千円です。	この部屋は重自場で、家賃は八万五千円です。	C	garbled
+さんファン歴が高校時代から…）と政治関係の記事（若い時分にちょっぴり新党さきがけに関った時代有り）にも投稿すると思います	サンファン歴が高校時代から。。。）と政治関係の記事（若い自分にちょっぴり新党さきがけに関わった時代あり）にも投稿すると思います	C	自分 wrong
+ている開放型の場合を除き、閉じた冷却系回路を流れており、正常に稼働している間は環境への悪影響	テイル開放型の場合を除き、閉じた冷却系回路を流れており、正常に稼働している間は環境への悪影響	C	テイル odd
+今日のconcertは行けない。	今日のフォンセrtはいけない。	C	garbled
+PDFをExcelに変換したい。	psfwoexcelに変換したい。	C	garbled
+のるかそるか	のルカソルカ	C	wrong kana
+機会があればぜひ参加したいです。	機会があれば是非参加したいです。	A	kanji
+マラソンの距離は四十二点一九五キロメートルだ。	マラソンの距離は四重に点一級五キロ目ーt楼だ。	C	garbled
+TailwindのClassが長すぎる。	tailwindのclassが流すgr言う。	C	garbled
+PayPayで千円払った。	パypayで千年払った。	C	wrong word
+今日は朝から忙しい。	港は朝から忙しい。	C	wrong word
+InstagramのReelsを見た。	員stagrsmのreelsを見た。	C	garbled
+ExcelでbudgetをまとめたらZoomで報告する予定だ。	絵xceldebudgetを的mwタラZoomで報告する予定だ。	C	garbled
+雑草を抜いた後、縁側で西瓜を切って家族と食べた。	雑草を抜いたあと、エングァでスイカを切って家族と食べた。	C	garbled
+JSONのパースでエラーが出た。	jsonのpersでエラーが出た。	C	romaji leftover
+YAMLのIndentがずれている。	yamlのindentが頭売れている。	C	garbled
+でもlessonで習った所が出て助かった。	でもぇそんで習ったところが出て助かった。	C	garbled
+読み込みに失敗した画像は代替の文字を表示する。	読み込みに失敗した画像はだいたいの文字を表示する。	C	wrong word
+引っ越しの準備が全然進まない。	引越しの準備が全然数sまない。	C	garbled
+iPhoneのbatteryが一日もたない。	iPhone no battery が1日持たない。	C	romaji leftover
+事故の原因を調べている。	自己の源意jを調べている。	C	garbled
+渋谷のカフェで高橋さんと待ち合わせた。	渋谷の家で出たかはしさんと待ち合わせた。	C	garbled
+効果的な方法を検討しています。	効果的な法補応を検討しています。	C	garbled
+お手数ですが、折り返しお電話をいただけますか。	御手数ですが、折り返しお電話をいただけますうか。	C	typo
+このmusicはよく眠れる。	この虫ちゃよっく眠れる。	C	garbled
+千里の道も一歩から、と祖母はいつも言っていた。	千里の道も一歩から、tosoboh室も行っていた。	C	garbled
+明日までに提出してください。	明日までに提出して草あい。	C	garbled
+NotionのPageをPDFで書き出す。	NotionのパゲをPDFで書き出す。	C	wrong katakana
+新しいjobが決まったよ。	新しい女bが決まっt所。	C	garbled
+本当にありがとう、感謝してるよ。	本当にありがとう、感謝しえるよ。	C	typo
+メールの添付ファイルは十メガバイトまでです。	メールの添付ファイルは10MBまでです。	A	unit notation
+足が笑っている。	足が笑っちる。	C	garbled
+道路が混雑して車が進まない。	道路が混雑して車がすsumsない。	C	garbled
+Amazonの荷物が今日届く。	アマゾンお荷物が京都ぉく。	C	garbled
+Amazonのsaleで本を十冊買ってしまった。	amazon no sale で本を10冊買ってしまった。	C	romaji leftover
+SwiftUIのViewを分割した。	swフィツイno view を分割した。	C	garbled
+隣の庭の柿の木が、塀を越えて枝を伸ばしている。	隣の庭の柿猪木が、塀を越えて枝を伸ばしている。	C	garbled
+の男性方の土蔵から、棟方志功作品と思われる版画など、骨董品３００点が盗難	の男性形の土蔵から、宗像市工作品と思われる版画など、骨董品三百点が盗難	C	wrong words
+会議はonlineで行います。	会議は音LINEで行います。	C	garbled
+押しも押されぬ	押しも押されもせぬ	B	variant idiom natural
+iPhoneのbatteryが一日もたない。	ip本画no battery が1日持たない。	C	garbled
+丁寧な字で近況が書かれていた。	丁寧な字で近況が描かれていた。	C	描かれて odd
+犬と一緒に公園を散歩した。	犬と一緒に公園を散歩しat。	C	romaji leftover
+原因はmemoryの不足だった。	言意hなmemoryの不足だった。	C	garbled
+機関設計	期間設計	C	wrong word
+Notionのデータを移行した。	ノッチオンオデータを移行した。	C	garbled
+M&Aの交渉が進んでいる。	mあの交渉あ進んでいる。	C	garbled
+九十分の授業を一日に三コマ受けると、かなり疲れる。	90分の授業を1日に3個間受けると、かなり疲れる。	C	garbled
+PayPayで支払いを済ませた。	パypay弟子払いを済ませた。	C	garbled
+CEOのスピーチが良かった。	っCEOのスピーチが良かった。	C	extra small tsu
+実家の母から野菜が届いた。	実家の母からやあさいが届いた。	C	garbled
+Bluetoothが突然切れた。	bluetoothが突然kり得た。	C	garbled
+後でmailを確認します。	atodmailを確認します。	C	romaji leftover
+このmodeは電池を使う。	knoも出は電池を使う。	C	garbled
+この道は車が速く走るので危ない。	この道は車が速く走るのでq無ない。	C	garbled
+たまにはoffにしたほうがいい。	たまにはoffにした方がいい。	A	kanji
+明日は雪が積もるかもしれないよ。	明日は雪が詰めるかもしれないよ。	C	wrong verb
+ついに建った。	ついにたった。	A	kana
+夕方にtalkイベントを聞きに行った。	夕方に滝ベントを聞きに行った。	C	garbled
+今日はremoteで仕事をした。	今日はれ持て弟子ごとをした。	C	garbled
+石の上にも三年と言うからね。	石の上にも山mねんというからね。	C	garbled
+万一のために週一で続けている。	万一のために週市で続けている。	C	wrong word
+一年は三百六十五日で、うるう年は三百六十六日になる。	一年は三百六重五日で、うるう年は３６６日になる。	C	wrong number
+そのimageは大きすぎる。	その今げはお生きすぎる。	C	garbled
+夏休みはtripに行きたい。	夏休みはトリップに行きたい。	A	katakana
+ログを見るとtypoだった。	ログを見ると緒だった。	C	wrong word
+新幹線で名古屋を経由して広島に向かう。	新幹線で名古屋wokりゆして広島に向かう。	C	garbled
+無く、ガミラスのデスラー総統から初めて入電した時には、作画スタッフに	泣く、ガミラスのデスラー総統から初めて入電した時には、作画スタッフに	C	wrong word
+データベースの索引を作り直したら検索が速くなった。	データベースの索引を作り直したらジェンサクが早くなった。	C	garbled
+Notionに議事録をまとめた。	のちのに議事録をまとめた。	C	garbled
+事故の原因を調べている。	事故の現位jを調べている。	C	garbled
+TwitterのTrendに地元の名前が出ていた。	Twitterのトレンドに地元の名前が出ていた。	A	katakana
+Notionに議事録をまとめた。	後の2議事録をまとめた。	C	garbled
+雨の音を聞きながらお茶を飲む。	亜絵mの音を聞きながらお茶を飲む。	C	garbled
+何も言わずに行ってしまった。	なにも言わずに言ってしまった。	C	言って contradicts
+夜中に目が覚めて、なかなか眠れなかった。	夜中に目が覚めて、なかんか眠れなかった。	C	typo
+EメールでなくLINEで送って。	えメールでなくline でおうって。	C	garbled
+Wi-Fiが急に切れて作業が止まった。	うぃフィが急に切れて作業が止まった。	C	garbled
+このmodeは電池を使う。	のもでは電池を使う。	C	garbled
+新しい規則を周知します。	新しい規則を集v比します。	C	garbled
+今日はtestの日だ。	今日はテストの日だ。	A	katakana
+DeNAの株価が上がった。	出なの株価が縣。	C	garbled
+明日のtripは中止になった。	明日notりいpは中止になった。	C	garbled
+そろそろ衣替えの季節だ。	そろそろ衣替えの着せえつだ。	C	garbled
+石けんで手を洗ってからご飯を食べる。	石鹸で手を洗ってからご飯をたあべる。	C	typo
+さっきのmessageは読んだよ。	さっきのメッ下げハヨンだよ。	C	garbled
+契約は二年更新で、解約には三か月前の通知が必要です。	契約はに年校shに出、解約には三ヶ月前の通知が必要です。	C	garbled
+今月のbudgetは足りない。	今月のbugでてゃ足りない。	C	garbled
+GraphQLのSchemaを更新した。	GraphQLのシェマを高←員した。	C	garbled
+KDDIの回線に乗り換えた。	家ぢの回線に乗り換えた。	C	garbled
+また行きたい。	また生き血あ。	C	garbled
+青年誌で描くことの理由として、男性青年誌における男性優位の性意識（	青年誌で書くことの理由として、男性青年誌における男性優位の正い式(	C	wrong words
+新しいwebサイトを公開した。	新しいウェブサイトをこうっかいした。	C	garbled
+OpenAIのAPIキーを再発行した。	OpenAIのアピキーを再発行した。	C	wrong katakana
+会計の処理が終わりました。	会計のっしょりが終わりました。	C	garbled
+冷たい風が強くなってきた。	痛めたい風が強くなってきた。	C	wrong word
+会費は一人三千五百円です。	会費は一人3500rnです。	C	romaji leftover
+そのsongをよく聴いている。	そのsongをよく浮いている。	C	wrong verb
+エレベーターが故障して階段で八階まで登った。	エレベーターが故障して階段で8階まで上った。	B	上った natural
+文字を入力して変換キーを押す。	文字をぬゆ力して変換キーを押す。	C	garbled
+KafkaのTopicを三つ作る。	Kafkaのトピックを3つ作る。	A	katakana
+MicrosoftのTeamsで会議を開いた。	microsoftの手masで会議を開いた。	C	garbled
+北陸新幹線が敦賀まで延伸されて、福井が近くなった。	北陸新幹線が敦賀まで延伸されて、福井がちかむなった。	C	garbled
+仮骨	過去	B	過去 natural word
+夕方にtalkイベントを聞きに行った。	夕方にalk イベントを聴きに行った。	C	missing letter
+SEOの順位が上がってきた。	セオの順位が上がってきた。	C	wrong katakana
+二十四時間営業の店が駅前に三軒ある。	二十夜時間営業の店が駅前に三軒ある。	C	wrong number
+Googleマップでrouteを調べた。	Googleマップで老手を調べた。	C	wrong word
+請求書の金額は十八万九千円でした。	請求書の金額は18900円でした。	A	digits
+川の流れが急に速くなった。	側の流れが急に早くなった。	C	側 odd
+WindowsのPCを更新した。	インドwsnopcを更新した。	C	garbled
+WordPressでBlogを始めた。	をrdpressdeblogを始めた。	C	garbled
+な頚椎がいくつか発見されており、サウロポセイドンと	名ケイツイがいくつか発見されており、サウロポセイドンと	C	garbled
+おかげで健康になった気がする。	おかげで健康になった気が鶴。	C	garbled
+友達とgameで盛り上がった。	友達とgame でもりああgった。	C	garbled
+今日はmondayで気が重い。	今日は問題デクが重い。	C	garbled
+NotionのPageを複製した。	notionのpが絵を複製した。	C	garbled
+駅前の本屋で雑誌を買った。	エミマエの本屋で雑誌を買った。	C	garbled
+友達の子供が生まれた。	ともdcあひのこどもがうまれた。	C	garbled
+クロワッサンがおいしかった。	久尾rワッサンが美味しかった。	C	garbled
+靴履いた	靴は痛	C	wrong words
+bedが固くてよく眠れなかった。	べが固くてよく眠れなかった。	C	truncated
+このsettingは変えないで。	このせっっちんg は買えないで。	C	garbled
+オンラインのlessonで英語を習っている。	オンラインのぇっ損で英語を習っている。	C	garbled
+Wi-Fiが急に切れて作業が止まった。	ウィフィが急にキレエツァ行が止まった。	C	garbled
+お腹がすいたから何か食べに行こう。	お腹がすういたから何か食べに行こう。	C	typo
+TwitterのTrendを見ていた。	Twitterのトレンドを見ていた。	A	katakana
+このビルは地上四十階、地下三階建てです。	このびうrは地上四十回、地下三階建てです。	C	garbled
+今夜はNetflixのDramaを見る。	今夜はNetflixのドラマを見る。	A	katakana
+今日は一日中寝ていたい。	今日は一日中寝て痛い。	C	wrong word
+電車は三番線から出ます。	でんしゃはさんばんせんかrsでます。	C	romaji leftover
+短くしたら首が寒い。	短くしたら言う日が寒い。	C	garbled
+会場は三階の三〇二号室で、開始は午後一時半です。	会場は3街の三丸2号室で、開始は午後1時半です。	C	garbled
+今夜のmovieは何にする？	今夜のもヴィ絵は何にする？	C	garbled
+新しいcameraを買いたい。	新しいcqメラを解体。	C	garbled
+一年は三百六十五日で、うるう年は三百六十六日になる。	一年は三百六十五日で、うるう年は三百録十六日になる。	C	wrong number
+ており、「芸歴も浅く、専門学校での勉強やレッスンを受けていないので自分の力で頑張るしかない。今、	手織り、「芸歴も浅く、専門学校での勉強やレッスンを受けていないので自分の力で頑張るしかない。今、	C	wrong word
+新しいappを入れたらバッテリーがすぐ減る。	新しいアポを入れたらバッテリーがすぐ減る。	C	wrong word
+友達とgameで盛り上がった。	友達とがめでもりああgった。	C	garbled
+今夜はNetflixのDramaを見る。	今夜はnettflix no drama を観る。	C	romaji leftover
+お弁当を持ってお花見をした。	お弁当を持ってohanamwioした。	C	romaji leftover
+YahooのNewsを毎朝読む。	yahoo のねっsを毎朝読む。	C	garbled
+その案には賛成できないな。	その案にはさあんせいできないな。	C	typo
+買い物に行かないと夕飯が作れない。	買い物に以下穴糸夕飯が作れない。	C	garbled
+これ以降の続編を書くことを何度か依頼されるも、「ゴジラを殺すのがかわいそうだから	これ以降の続編を書くことを何度か依頼されるも、「五次らを殺すのが可愛そうだから	C	wrong word
+いつもの定食屋が閉店していた。	板生物定食屋が閉店していた。	C	garbled
+往復の運賃は合わせて二千四百八十円です。	往復の運賃は合わせてにせん四百八十円です。	A	kana numeral
+隣の席の人がずっと咳をしている。	隣いの席の人がずっと咳をしている。	C	extra kana
+雨に濡れて服が重くなった。	あめにぬれtdふくがおもくなった。	C	romaji leftover
+何人かからmessageが届いた。	何人か絡めっ下げが届いた。	C	garbled
+そのideaはいいと思う。	そのイデアはいいと思う。	C	wrong word
+今日はhomeで過ごしてmovieを二本見た。	今日はhpmeで過ごしてもヴィ絵を日本見た。	C	garbled
+SlackでThreadを立てて。	slackでthreadを立てゲ。	C	garbled
+RabbitMQのQueueが詰まった。	RabbitMQのqueueがtsjまった。	C	romaji leftover
+Googleマップでrouteを調べた。	郷ゲオマップで老てを調べた。	C	garbled
+そのpageはまだ作成中です。	そのパゲはまだ作成中です。	C	wrong katakana
+AmazonでBookを注文した。	amazon でbook をちゅもんした。	C	kana leftover
+ここだけの話、実は転職を考えてるんだ。	ここだけの話、実は天h即を考えてるんだ。	C	garbled
+最終稿	最終行	B	最終行 natural word
+今日は一日中、家でごろごろしていたよ。	鏡背CD日にち中、家でゴロゴロしていたよ。	C	garbled
+Amazonのsaleで本を十冊買ってしまった。	アマゾンの差ぇで本を十冊買ってしまった。	C	garbled
+眠くてもう目が開かない。	ねむkつ笑もう目が開かない。	C	garbled
+漢字を和訓に当てている由来	漢字を和くんに当てている由来	A	kana
+IntelのCPUからAMDに替えた。	intelのcpu受からamdに変えた。	C	garbled
+ゲームのbossが強すぎて倒せない。	ゲームの墓長が強すぎて倒せない。	C	garbled
+大成果	大正か	C	wrong word
+道路が混雑して車が進まない。	道路が混雑して車がsusumsない。	C	romaji leftover
+SoftBankの決算を読んだ。	ソフトbankの決算を夜bだ。	C	garbled
+出席番号は十七番です。	出席bab号は17番です。	C	garbled
+午後四時五十分発の特急は、十分遅れで到着した。	ごおご四時五十分発の特急は、十分遅れで到着した。	C	typo
+玄関の靴を揃えて並べた。	玄関の靴を揃えて並んた。	C	wrong verb form
+NotionにNoteを書いておいたよ。	Notionにの手を書いておいたよ。	C	garbled
+GitHub ActionsでLintを自動化した。	技テュ場c地温sでlintを自動化した。	C	garbled
+そのmailは宛先が違う。	そのまいは宛先が違う。	C	garbled
+ShopifyでStoreを開いた。	shopifyでstトレを開いた。	C	garbled
+今からshopping行ってくる。	今からショッピング言ってくる。	C	wrong verb
+石の上にも三年と言うからね。	石の上にも三mねんと言うからね。	C	garbled
+最近、肩の凝りがひどくて整体に通い始めたよ。	最近、肩のコリがひどくて整体に通いはじえたよ。	C	garbled
+日立製作所の研究所で講演を聞いた。	引いた千聖作所の研究所で講演を聞いた。	C	garbled
+会費は一人三千五百円です。	回避は一人三千五百円です。	C	wrong word
+printerの紙がなくなった。	品てるの神がなくなった。	C	garbled
+ベッドの上で一日中ゴロゴロしていた。	ベッドお上で一日中ゴロゴロしていた。	C	typo
+Panasonicの炊飯器が壊れた。	パナソ日の炊飯器が壊れた。	C	garbled
+DeNAの株価が上がった。	でなのか部下が上がった。	C	garbled
+葉が落ちた。	派が落ちた。	C	wrong word
+iPhoneのbatteryが一日もたない。	異p本絵のbatteryが1日持たない。	C	garbled
+Notionの表を印刷した。	のちpnの表を印刷した。	C	garbled
+このmodeは電池を使う。	kのモでは電池を使う。	C	garbled
+さっきのmessageは読んだよ。	さあっきのmessage は読んだよ。	C	typo
+ここにnoteを書いておく。	ここにの手を書いておく。	C	garbled
+道端に小さな花が咲いていた。	道端にちいさなはなgq咲いていた。	C	romaji leftover
+そのreviewは丁寧でした。	そのれっviewは丁寧でした。	C	garbled
+今日は一日中パソコンの前に座っていた。	今日は一日１０パソコンの前に座っていた。	C	garbled
+このsizeで大丈夫ですか？	凍のしぜで大丈夫ですか？	C	garbled
+データベースのbackupを取った。	データベースの場ckupを取った。	C	garbled
+今日はremoteで仕事をした。	今日はれて弟子ごとをした。	C	garbled
+ぬくぬくして朝が起きられない。	ぬくぬくして朝が起られない。	C	missing kana
+３年９月１５日、友人のデニース・マクネーアが白人優越論者による１６番街聖ヨハネ教会での爆弾テロ	三年９月中五日、友人のデニース・膜ねーアガ白人優越論者による拾六番外製ヨハネ協会での爆弾テロ	C	garbled
+Microsoft Officeのライセンスを更新した。	みcrosof取っ付liceのライセンスを更新した。	C	garbled
+九百円のランチに、百円のコーヒーを付けた。	900円のランチに、百円のコーヒーをつけた。	A	digits, kana
+意外とうまくできた。	意外と上手くできた。	A	kanji
+三匹も取れて自慢したい。	亜sん微気も取れて自慢したい。	C	garbled
+今週のScheduleを確認した。	今週nosyチェづぇを確認した。	C	garbled
+今夜は星がきれいだ。	今夜は干しがきれいだ。	C	wrong word
+今週のScheduleを確認した。	今週のsっちぇヅェを確認した。	C	garbled
+SwitchでゲームをしているとTVの音量が気になる。	switchでゲームをしているとtvの音音量が気になる。	C	doubled kanji
+同期の競合が発生したので、手動で統合を行った。	同期の競合が発生したので、主要で統合を行った。	C	wrong word
+アルバイトの面接に落ちた。	アルバイトの面接にocじた。	C	garbled
+ご連絡が遅くなり申し訳ありません。	ご連絡が遅くなり申し訳愛r魔戦。	C	garbled
+JSONのパースでエラーが出た。	jsonのparseでエラーが出た。	A	English vs katakana
+Microsoft Officeのライセンスを更新した。	もcrosof取っ付liceのライセンスを更新した。	C	garbled
+今日はhomeで過ごしてmovieを二本見た。	今日は褒めで過ごしてmovieを2本見た。	C	wrong word
+今夜はpizzaにしよう。	今夜はいpっざにしよう。	C	garbled
+千葉の幕張メッセで開かれる展示会に行く。	千葉のまくはりめっせdr開かれる展示会に行く。	C	romaji leftover
+先にcheckしておくね。	先にチェックしておくね。	A	katakana
+来年の一月二十七日に結婚式を挙げる予定だ。	来年んお一月二十七日に結婚式を挙げる予定だ。	C	typo
+そのcommentには同意します。	そのcおっめtんいは同意します。	C	garbled
+Notionのデータを移行した。	ノッチオンのデータを移行した。	C	wrong katakana
+冷蔵庫にsaladとsoupがある。	冷蔵庫にsalad to soup がらう。	C	garbled
+山田さんは東京ガスに就職が決まった。	山田さんは東京ガスにsっ風食が決まった。	C	garbled
+そのwebサイトにloginできない。	そのwebサイトにぉ銀できない。	C	garbled
+SLAの条件を確認してください。	さの条件を確認してください。	C	wrong word
+資料の準備が間に合わない。	資料の準備が間にawsない。	C	garbled
+葦北郡	芦北郡	A	variant kanji
+木村さんは宇都宮で餃子を食べたと言っていた。	木村さんは宇都宮でgっよう座を食べたと言っていた。	C	garbled
+MercariでSwitchを売った。	目rカリでっwitch を打った。	C	garbled
+ここでtaxiを拾おう。	ここ尾でたぃを拾おう。	C	garbled
+商店街の福引で温泉旅行が当たった。	shoutん外のふくびきで温泉旅行があたった。	C	garbled
+iCloudの容量を増やした。	異cloudの容量を増やした。	C	garbled
+PayPayのポイントが貯まった。	paypayのポイントg貯まった。	C	garbled
+攻略動画をYouTubeで探した。	攻略動画をヨウツベで探した。	C	slang, different word
+思わず立ち止まって眺めた。	思わず立ち処混て眺めた。	C	garbled
+このPCは動きが遅い。	このpちゃ動きが遅い。	C	garbled
+クロワッサンがおいしかった。	クオrワッサンが美味しかった。	C	garbled
+この道を二百メートルほど進むと右側にあります。	この道を200mほど進むと右側にあります。	A	digits and m
+電車が止まって会社に遅れた。	電車が止まって会社に送れる。	C	wrong verb
+開店は十時ちょうどで、閉店は二十一時です。	回転は従事丁度で、閉店は二十一時です。	C	wrong words
+RubyのGemを更新したらTestが落ちた。	ruby no gem を更新したらtest がちた。	C	romaji leftover
+定価一万二千八百円の商品を、二割引きの特価で販売する。	定価12800円の商品を、2割引の特価で販売する。	A	digits, okurigana
+DockerのImageをRegistryに送る。	Dockerの今げをregistryに送る。	C	garbled
+そのmailは宛先が違う。	その米は宛先が違う。	C	wrong word
+その店は駅の反対側にあるよ。	その店はえ近反対側にあるよ。	C	garbled
+M&Aの交渉が進んでいる。	真の交渉が進んでいる。	B	真の reads natural
+GCPのProjectを整理した。	gコno project を整理した。	C	garbled
+PostgreSQLのIndexを張り直す。	PostgreSQLのイネdxを貼り直す。	C	garbled
+会議のagendaを共有します。	会議イノア源田を共有します。	C	garbled
+待ち合わせの場所を間違えた。	待ちあっ早稲の場所を間違えた。	C	garbled
+定期券は三か月で四万七千円、六か月で八万九千円になる。	定期券は三ヶ月で四万七千円、六箇月ではちまん旧千円になる。	C	kana leftover
+会議の時間は三十分の予定です。	会議の時knは30分の予定です。	C	garbled
+雨の日はcoffeeとbookが一番だ。	雨の日はcoffeeとbookがちばんだ。	C	garbled
+Wi-Fiが急に切れて作業が止まった。	ウィフィが急にキレて作業が止まった。	C	wrong katakana
+大分の別府温泉で地獄めぐりをした。	ぽ板の別府温泉で地獄めぐりをした。	C	garbled
+MicrosoftのTeamsで会議を開いた。	Microsoftの手間sで会議を開いた。	C	wrong word
+最近、夜はぐっすり眠れるようになってきたよ。	最近、夜はgyっ擦り眠れるようになってきたよ。	C	garbled
+経験を積んで技術を高めたい。	経験を積んで技術ヲタじゃめたい。	C	garbled
+まで、イスラエルの艦船はスエズ運河を通航	まで、イスラエルの幹線はスエズ運河を通行	C	wrong words
+彼は何でも知っている物知りだ。	彼はなんでも知っているもの知りだ。	A	kana
+そのimageは大きすぎる。	その今げは大きすぎる。	C	garbled
+秋田の角館は武家屋敷が並ぶ静かな町だ。	秋田の角館は武家屋敷が奈良bushkずかな街だ。	C	garbled
+（地球讃歌）は	(地球さんか)は	A	kana
+WiFiの電波が弱い。	うぃいの電波が弱い。	C	garbled
+二十四時間営業の店が駅前に三軒ある。	二十四jキアン営業の店が駅前に三軒ある。	C	garbled
+今日は残業なしで帰れた。	y項は残業無しで変えれた。	C	garbled
+今夜はNetflixのDramaを見る。	今夜はnetflixのdramaを観る。	A	case, variant kanji
+QAのチームが不具合を見つけた。	くぁのチームが不具合を見つけた。	C	garbled
+深呼吸をしてから出勤した。	子のっ休をしてから出勤した。	C	garbled
+YahooのMailを確認した。	や頬のmailを確認した。	C	garbled
+公園の池に、大きな鯉がたくさん泳いでいるのが見えた。	公園の池み、大きな鯉がたくさん泳いでいるのが見えた。	C	typo
+IKEAで棚を買ってきた。	以下絵で棚を買ってきた。	C	garbled
+今朝から体調が悪いので休みます。	今朝から体調が悪いおんで休みます。	C	garbled
+マフラーを巻いて家を出た。	マフラーを撒いて家を出た。	C	wrong verb
+道に迷って遅くなった。	道に迷って急なった。	C	wrong word
+OAuthのTokenが期限切れです。	oauth のとけんがk限切れです。	C	garbled
+毎朝六時に起きて、散歩をしてから朝ごはんを作ります。	毎朝六時に起きて、差pのヲシテから朝ごはんを作ります。	C	garbled
+今日は残業なしで帰れた。	y校は残業なしで帰れた。	C	garbled
+WordPressでBlogを始めた。	おrdpressdeblogを始めた。	C	garbled
+東京スカイツリーの展望台からの眺めは格別だ。	逃去王スカイツリーの展望台からの長めは格別だ。	C	garbled
+二十四時間営業の店が駅前に三軒ある。	２４時感営業の店が駅前に三元ある。	C	wrong words
+CanvaでPosterを作ってみた。	Canvaでポスターを作ってみた。	A	katakana
+Instagramに写真を載せたら友達がcommentをくれた。	Instagramに写真を乗せたら友達がcomeんtをくれた。	C	garbled
+日立製作所の研究所で講演を聞いた。	日イタチ製作所の研究所で公園を聞いた。	C	wrong words
+OpenAIのAPIキーを再発行した。	OpenAIの四季ーを再発行した。	C	garbled
+全国高等学校野球選手権神奈川大会（リポーター	全国高等学校野球選手権神奈川対回(裏ポーター	C	wrong words
+Slackで資料を送付した。	slackで資料を押そう付した。	C	garbled
+地震の規模はマグニチュード五点二で、震度は四でした。	地震の規模はマグニチューフォ5てん2で、震度は4でした。	C	garbled
+道に迷って知らない町に着いた。	道に迷って知らない町についた。	A	kana
+shopでセーターを買った。	ショップでセーターを買った。	A	katakana
+PowerPointのslideを深夜まで作った。	PowerPointのslぢ絵を深夜まで作った。	C	garbled
+桜島を望む鹿児島の温泉に泊まった。	桜島を望む鹿児島の温泉にotまった。	C	romaji leftover
+古いphotoを整理しよう。	古い先斗を整理しよう。	C	wrong word
+やることが多くてわくわくする。	やることが多っくてワクワクする。	C	typo
+犬と一緒に公園を散歩した。	犬と一緒に公園を散歩シアt。	C	garbled
+明日はbusで通勤する。	明日はブスで通勤する。	C	wrong word
+二人で割り勘にすると一人あたり二千三百円になる。	2人で割り勘にすると一人当たり2300円になる。	A	digits, okurigana
+冷蔵庫に卵が二つ残っている。	冷蔵庫に卵が二つに凍っている。	C	wrong words
+今からshopping行ってくる。	今からショッピン切ってくる。	C	garbled
+佐藤さんの娘さんは仙台の大学に通っている。	佐藤さmnの娘さんは仙台の大学に通っている。	C	romaji leftover
+加えた場合において、自己の行為の責任を弁識するに足る知能を備えていない時は、その行為について賠償責任を負わないが、その責任無能力者を監督する法定の義務を負う者は賠償責任を	加えた場合において、自己の行為の責任をべん指揮するにタル知能を備えていないときは、その行為について賠償責任を追わないが、その責任無能力者を監督する法廷の義務を負うものは賠償責任を	C	wrong words
+DeepLで英文のMailを翻訳した。	DeepLで英文のmailを本やukした。	C	garbled
+JiraのTicketを今週中に閉じる。	ジラのticketを今週中に閉じる。	A	katakana
+道に迷って知らない町に着いた。	道に迷って知らない街に着いた。	A	variant kanji
+駅前のhotelに泊まりました。	駅前のホテルにとmarkました。	C	garbled
+決算の数字を精査した結果、一部の計上に誤りが見つかった。	決算の数字を精査したけkじゃ、一部の計上に誤りが見つかった。	C	garbled
+体重が二キロ減って六十五キロになった。	体重が二キロ減って六十五キロになた。	C	broken
+午後四時五十分発の特急は、十分遅れで到着した。	goo54時50分発の特急は、10分遅れで到着した。	C	garbled
+夕方にtalkイベントを聞きに行った。	夕方にtalkイベントを聴きに行った。	A	variant kanji
+LLaMAのモデルを量子化する。	ッァッまのモデルを量子化する。	C	garbled
+MacBookの電源を切った。	真cbiokの電源を切った。	C	garbled
+夕方からrainになるそうだ。	優雅atからLINEになるそうだ。	C	garbled
+そのqueueは長すぎる。	そのくぅ絵上は長すぎる。	C	garbled
+GmailのInboxが満杯だ。	Gmailの韻母が満杯だ。	C	wrong word
+ついに立った。	ついにたった。	A	kana
+商品が三日で売れた。	商品が3日でウウレタ。	C	garbled
+私の代わりに行ってくれるの？	私の変わりに行ってくれるの？	C	変わり wrong
+私の代わりに行ってくれるの？	私の代わりに言ってくれるの？	B	言って natural
+社内の連絡を円滑にするための仕組みを作る。	シャンアイの連絡を円滑にするための仕組みを作る。	C	garbled
+このsoundは耳に優しい。	このソウンでは耳に優しい。	C	garbled
+愛新覚羅	アイシンカクラ	A	katakana reading
+もう一週間続いている。	猛一周亜kん続いている。	C	garbled
+WebSocketの接続が切れる。	うぇbsocketnoes津族が切れる。	C	garbled
+まだ起きてる？	まだおいてる？	C	wrong word
+airportまで電車で行く。	イアrportまで電車で行く。	C	garbled
+EメールでなくLINEで送って。	得メールでなくLINEで送って。	C	wrong word
+引っ越しの準備が全然進まない。	引っ越しの準備が全然数s真名井。	C	garbled
+このmenuは見にくい。	このメヌは醜い。	C	wrong words
+定価一万二千八百円の商品を、二割引きの特価で販売する。	低下一万二千八百円の商品を、に割引の特化で販売する。	C	wrong words
+新しいprojectのkick offがあった。	新しいプロジェクトのキックoffがあった。	A	katakana and English
+馬運車	バウンシャ	A	katakana reading
+iPhoneの時間設定が違う。	いpHの絵の時間設定が違う。	C	garbled
+は、現在の本堂の裏を流れる小川にあったらしく、現在は岸辺に設置されたフェンスに「聖観音	は、現在の本堂の裏を流れる小川にあったらしく、現在は岸辺に設置されたフェンスに「少観音	C	wrong kanji
+文書を印刷して配布する。	ぶんshlをいんさつしてはいふする。	C	garbled
+映画を見て泣いてしまった。	映画を見えて泣いてしまった。	C	extra kana
+父のcarを借りた。	父のcarを買っりた。	C	garbled
+秋田の角館は武家屋敷が並ぶ静かな町だ。	秋田の角館は武家屋敷が並ぶ静かな町田。	C	wrong word
+雨の日は電車が混んでいて、座れないことが多い。	雨の日ah電車が混んでいて、座れないことが多い。	C	garbled
+このtableは少し重い。	このtabsぇは少し重い。	C	garbled
+PayPayで支払ったらポイントが戻ってきた。	パypayで支払ったらポイントが戻ってきた。	C	garbled
+ShopifyでStoreを開いた。	所日fyでエットレを開いた。	C	garbled
+友達と電話で話した。	友達と電話であなした。	C	garbled
+重い荷物ばかりで腕が痛い。	重い荷物ばかりで売っd買いたい。	C	garbled
+買った野菜を冷蔵庫にしまう。	買ったyさあいを冷蔵庫にしまう。	C	garbled
+のブラスターキャノンを２基、トゥ・ケーブルの発射可能なハープーン・ガン（銛撃ち砲）を	のブラスターキヤノンをに期、トゥ・ケーブルの発射可能なハープーン・がん（森内方）を	C	wrong words
+データベースのbackupを取った。	データベースの場cukpを取った。	C	garbled
+資料を確認しました。	しりょうをかkjにんしました。	C	garbled
+ChromeのTabが多すぎる。	Chromeノアbが多すぎる。	C	garbled
+ケーキを焼いたら焦がしてしまった。	ケーキをやitsら焦がしてしまった。	C	garbled
+３年９月１５日、友人のデニース・マクネーアが白人優越論者による１６番街聖ヨハネ教会での爆弾テロ	3年9月15日、友人のデニース/マクネーアが白人優越論者による16番街聖ヨハネ教会での爆弾テロ	A	punctuation style
+ETCカードを車に挿した。	etcカードを車にさした。	A	case, kana
+な少なさ」であって、「糖分の過剰摂取」はあくまで	なすくなさ」であって、「糖分の過剰摂取」はあくまで	A	kana
+積立金は毎月二万円で、満期は十五年後の予定だ。	積立金は毎月2万円で、満期は十五年後の予定さ。	B	さ ending natural
+開店は十時ちょうどで、閉店は二十一時です。	回転は10時ちょうどで、閉店は21時です。	C	wrong word
+を通る道路沿いに住宅地が	ヲ通る道路沿いに住宅地が	A	katakana particle
+海の近くに住むのが夢だった。	海の近く寺住むのが夢だった。	C	wrong word
+さっきの話、本当なの？	さっきの話、hln党なの？	C	garbled
+EメールでなくLINEで送って。	エメールでなくlineで送って。	C	wrong katakana
+百メートルを十三秒で走れるようになった。	100mを13秒で走れ得るようになった。	C	wrong verb
+おすすめの本があったら教えてほしいな。	おすすめの本があったら教えて欲しいな。	A	kanji
+さっそくbookmarkを挟んで読み始めた。	さっそくっbookmarkを挟んで読み始めた。	C	extra small tsu
+本当にありがとう、感謝してるよ。	本当にありがとう、感謝し得tるよ。	C	garbled
+会議はonlineで行います。	会議はオンLINEで行います。	C	garbled
+ここでtaxiを拾おう。	ここで田ぃを拾おう。	C	garbled
+Pythonのvenvを作り直した。	Pythonのヴェンっvを作り直した。	C	garbled
+駅のbenchで待っている。	駅のベンチで待っている。	A	katakana
+寝る前にストレッチをして体をほぐす。	寝る前にストレッチをしてからだをほぐす。	A	kana
+mainブランチにMergeしてください。	民ブランチにmergeしてください。	C	wrong word
+のるかそるか	乗るか反るか	A	kanji
+昨日の地震には驚いた。	機能のじしhンには驚いた。	C	garbled
+駅前のhotelに泊まりました。	駅前のホテルに止まりました。	C	wrong verb
+MicrosoftのTeamsで会議を開いた。	Microsoftのてますで会議を開いた。	C	garbled
+今日のlessonは楽しかった。	虚のぇっ損は楽しかった。	C	garbled
+新しい趣味に陶芸を始めた。	新しい趣味にトグエイを始めた。	C	garbled
+バックアップを外部のストレージに退避させておく。	バックアップをライブのストレージに対比させておく。	C	wrong words
+このPCは動きが遅い。	このpちゃ動きが遅お。	C	garbled
+揚げたては何よりもおいしい。	和えたては何よりも美味しい。	C	wrong word
+NotionのPageを複製した。	Notionぽ替えを複製した。	C	garbled
+変換の途中で確定キーを押すと、未確定の文字が入力される。	変換の途中で確定キーを押すと、未確定の文字がにゅうryp腐れる。	C	garbled
+CIが通らないので原因を調べる。	しが通らないので原因を調べる。	C	wrong word
+iCloudに写真を保存した。	異cloudに写真を保存した。	C	garbled
+GoのGoroutineが増えすぎた。	ごのごろうちねが増えすぎた。	C	garbled
+の道路・軌道併用橋に架け直された	の道路/軌道併用橋に架け直された	A	punctuation style
+に転校し、「自分の居場所はここなんだ」と感じ	2点講師、「自分の居場所はここなんだ」と感じ	C	wrong words
+Googleの検索結果が違う。	ごおogleの検索結果が違う。	C	garbled
+明日の会議はTeamsで行います。	あsっ日田の会議はTeamsで行います。	C	garbled
+うつらないか心配だ。	映らないか←員パイだ。	C	garbled
+同僚が会社を辞めると聞いて驚いた。	同僚がk死者を辞めると聞いて驚いた。	C	garbled
+CSSのGridで配置を直した。	CSSのグリッドで配置をなお押した。	C	garbled
+Slack以外の連絡は受けない。	slac危害の連絡は受けない。	C	garbled
+TikTokで踊りを見るのが好き。	置局で踊りを見るのが好き。	C	wrong word
+尾道の坂道を歩きながら、猫の写真をたくさん撮った。	尾道の坂道を歩きながら、んエコの写真をたくさん撮った。	C	garbled
+このdataは古いかもしれない。	コノッダタは古いかもしれない。	C	garbled
+PhotoshopのLayerを統合する。	p所とショップのlayerを統合する。	C	garbled
+TensorFlowからPyTorchに乗り換えた。	天祚rflowkaarpytorchに乗り換えた。	C	garbled
+OAuthのTokenが期限切れです。	OAuthの都県がk源切れです。	C	garbled
+新しい企画について、来週の会議でみんなの意見を聞きたいと思っています。	新しい規格について、来週の会議でみんなの意見を聞きたいと思っています。	B	規格 natural
+を履いて単気筒エンジン	ヲ履いて単気筒エンジン	A	katakana particle
+travelの計画をGoogleで調べた。	トラベルの計画をgoofぇで調べた。	C	garbled
+黒澤明の映画を特集した上映会に行ってきた。	黒沢明の映画を特集した上映化にいいってきた。	C	garbled
+二の句が継げない	ニノクが告げない	C	wrong words
+RedisのCacheが溢れている。	てぢsのcacheが溢れている。	C	garbled
+同僚が会社を辞めると聞いて驚いた。	同僚がk死者を止めると聞いて驚いた。	C	garbled
+このlinkをクリックしてね。	このリンクをクリックしてね。	A	katakana
+今のtimingがちょうどいい。	imzのtimingがちょうどいい。	C	garbled
+商店街のコロッケを買って帰った。	商店街のコロケを買って帰った。	C	wrong katakana
+今日は一日中パソコンの前に座っていた。	今日はいいちに家じゅうパソコンの前に座っていた。	C	garbled
+OAuthのTokenが期限切れです。	oauthのtokenがk限切れです。	C	garbled
+Excelの関数が分からず先輩に教わった。	えっc絵lの関数がわからず先輩に教わった。	C	garbled
+今日は何もする気が起きない。	今日は何もすえうきが起きない。	C	garbled
+信書開封罪	新書開封剤	C	wrong words
+何人かからmessageが届いた。	ンンインカからmessageが届いた。	C	garbled
+ちょっと恥ずかしい。	ちょっとhざうかしい。	C	garbled
+小さなことだけど一日いい気分だった。	小さな琴亜dけど一日いい気分だった。	C	garbled
+ETCカードを車に挿した。	絵tcカードを車に指した。	C	garbled
+MBAを取るために留学する。	m馬を取るために留学する。	C	garbled
+GitHubの権限を変更した。	GitHubの県下wの変更した。	C	garbled
+空のboxを捨てておいた。	からのボズォスてておいた。	C	garbled
+iPadのPenで絵を描く。	iPadのペンで絵お描く。	C	typo
+セットアップに半日かかった。	セットアップに反日かかっった。	C	wrong words
+会議が長引いてお昼を食べそびれた。	会議に長引いてお昼を食べそびれた。	C	wrong particle
+夏目漱石の小説を久しぶりに読み返した。	夏目装s期の小説を久しぶりに読み返した。	C	garbled
+Panasonicの炊飯器が壊れた。	パナソニックの炊飯器が壊れた。	A	katakana
+Googleマップでrouteを調べた。	Googleマップで老てを調べた。	C	garbled
+ここのwifiは速いね。	ここ簿Wi-Fiは早いね。	C	garbled
+波の音を聞いたら気持ちが軽くなった。	namの音を聞いたら気持ちが軽くなった。	C	garbled
+GrafanaのDashboardを作った。	grafanaのdashboardをタウクッタ。	C	garbled
+shopでセーターを買った。	ショップでセーターを合った。	C	wrong verb
+朝のrushを避けて早めに出勤した。	朝のルフォ避けて早めに出勤した。	C	garbled
+「朝駆け」、逆に深夜に集金を行う事を「夜駆け」という	「あさがけ」、逆に深夜に集金を行うことを「よがけ」という	A	kana
+友達のblogを読んで笑った。	友達のブログを読んで笑った。	A	katakana
+火事に備えて消火器を買っておく。	火事に備えて小火器を買っておく。	C	wrong word
+寒い朝は布団から出るのが辛い。	寒い朝は布団krああ出るのがつらい。	C	garbled
+待ち合わせは七時四十五分に改札前です。	待ち合わせは7時45分に改札前でus。	C	garbled
+実際に測ってみた。	実際には買ってみた。	B	natural sentence
+二十四時間営業の店が駅前に三軒ある。	に重要起案営業の店が駅前に3元ある。	C	garbled
+CEOのスピーチが良かった。	ッセオのスピーチが良かった。	C	garbled
+意外とうまくできた。	意外とうm買うできた。	C	garbled
+Wordで文書を校正した。	wordでbusんホを構成した。	C	garbled
+さんファン歴が高校時代から…）と政治関係の記事（若い時分にちょっぴり新党さきがけに関った時代有り）にも投稿すると思います	サンファン歴が高校時代から...)と政治関係の記事(若い時分にちょっぴり浸透先がけに関わった時代あり)にも投稿すると思います	C	wrong words
+雨が上がったので洗濯物を取り込んだ。	雨が上がったnodeswnたくものを取り込んだ。	C	garbled
+TeamsのMeetingに遅れそう。	Teamsの目ええ珍gに遅れそう。	C	garbled
+新しいmouseは手に馴染む。	新しいもうっせ果に馴染む。	C	garbled
+GraphQLのSchemaを更新した。	graphqlnosチェ魔を更新した。	C	garbled
+薬を飲んで少し休もう。	薬を飲んでs越谷相撲。	C	garbled
+FirebaseのAuthが動かない。	firebase no auth がうふぉかない。	C	garbled
+島根の出雲大社で縁結びを祈願した。	島根の出雲大社で縁結びを聞い願した。	C	garbled
+WordPressでBlogを始めた。	ordpressでブログを始めた。	C	missing letter
+火事に備えて消火器を買っておく。	家事に備えて消火器を買っておく。	C	家事 odd
+競合他社の動向を分析して、今後の戦略を練り直す。	きょy号他社の動向を分析して、今後の戦略を練り直す。	C	garbled
+夕方にtalkイベントを聞きに行った。	夕方にalキベントを聴きに行った。	C	garbled
+のブラスターキャノンを２基、トゥ・ケーブルの発射可能なハープーン・ガン（銛撃ち砲）を	のブラスターキャノンを2基、トゥ/ケーブルの発射可能なハープーン/ガン(モリウチ砲)を	A	punctuation, katakana
+革がきれいだ。	側がきれいだ。	B	側 natural
+今日のmenuはカレーです。	今日のメヌはカレーです。	C	wrong katakana
+メールの添付ファイルは十メガバイトまでです。	メールの添付フィルは10MBまでです。	C	wrong katakana
+もう一週間続いている。	もう一周akン続いている。	C	garbled
+百メートルを十三秒で走れるようになった。	百メートルを十三秒ではしれ得るようになった。	C	wrong verb
+EメールでなくLINEで送って。	エメールでなくlineでおうって。	C	garbled
+近所の祭りで金魚をすくった。	近所のmayスリで金魚をすくった。	C	garbled
+TensorFlowからPyTorchに乗り換えた。	天祚rflowkarapytorchに乗り換えた。	C	garbled
+UIのデザインを見直す。	浮いのデザインを見直す。	C	wrong word
+ホテルは一泊九千六百円でした。	ホテルは一拍九千六百円でした。	C	wrong kanji
+、茶樹を遮光下	、チャジュを社交家	C	wrong words
+会社の近くで昼ご飯を食べました。	会社の近くで昼ごはんを食べました。	A	kana
+夏休みはtripに行きたい。	夏やs無位はtripに行きたい。	C	garbled
+FirebaseのAuthが動かない。	Firebaseのアウツがうふぉかない。	C	garbled
+夏は暑さで寝苦しいので、扇風機をつけたまま眠ることが多い。	夏は暑さで寝苦しいので、扇風機をつけたまま眠るkootが多い。	C	garbled
+スマホのstorageがいっぱいだ。	スマホのstorageが一p字だ。	C	garbled
+reviewが来るまで少し待とう。	レシewが来るまで少し待とう。	C	garbled
+CSSのGridで配置を直した。	css no grid で配置をなお押した。	C	garbled
+健康診断の結果が返ってきた。	健康診査んの結果が帰ってきた。	C	garbled
+この橋は全長八百メートル、完成までに七年かかった。	この橋はぜんhc王八百メートル、完成までに七年かかった。	C	garbled
+人が多すぎて疲れたけど、きれいだった。	人が多すぎて疲れたけど、綺麗だったら。	C	wrong ending
+夕方からrainになるそうだ。	夕方からLINEになるそうだ。	C	wrong word
+この荷物の重さは約七キロで、送料は千五十円です。	この荷物の重さは約七キロで、送料は先五十円です。	C	wrong word
+fixまでもう少しかかりそうだ。	フィンまでもう少しかありそうだ。	C	garbled
+AdobeのIllustratorで描いた。	アドベのIllustratorデカいts。	C	garbled
+丁寧な字で近況が書かれていた。	テインウィナジで近況が書かれていた。	C	garbled
+寒くなってきたので毛布を出した。	寒くなってきたので猛fyを出した。	C	garbled
+明日は雪が積もるかもしれないよ。	明日は雪が積めるかもしれないよ。	C	wrong verb
+このビルは地上四十階、地下三階建てです。	このビルは地上四十回、地下三階建てです。	C	wrong counter
+今日はスマホをdetoxしよう。	今日はスマホをで飛んしよう。	C	garbled
+大震災被災地支援試合としてオープン戦・巨人対阪神が施行され、会場に募金箱が設置されたほか、半旗掲揚、黙祷が	大震災被災地支援試合としてオープン戦/巨人対阪神が施行され、会場に募金箱が設置されたほか、半旗掲揚、黙祷が	A	punctuation style
+GraphQLのSchemaを更新した。	graphql no schema をこう←インした。	C	garbled
+役立たず	約たたず	C	wrong word
+夜は涼しくなってきたので、薄手の毛布を一枚出した。	夜は涼しくなってきたので、薄手の毛布を異CD費マイダした。	C	garbled
+私の意見も聞いてほしいな。	私の意見も聞いて欲しいな。	A	kanji
+SafariのHistoryを消した。	Safarino history wokeした。	C	garbled
+その会社のWebsiteを見た。	その会社のウェブシテを見た。	C	garbled
+さっきのmessageは読んだよ。	さっきのメッ下げは読んだよ。	C	garbled
+URLの末尾にスラッシュを付ける。	urlの末尾にすらsz付をつける。	C	garbled
+KubernetesのPodがCrashLoopBackOffになった。	くべrnetesnopodgacrashloopbackoffになった。	C	garbled
+雪で電車が止まっている。	ゆきででんshqがとまっている。	C	romaji leftover
+回転軸が振れ回るように動く歳差運動のこと	回転軸が触れ回るように動く再左腕のこと	C	wrong words
+洗濯物がよく乾いた。	洗濯物がよく書いた。	C	wrong verb
+大きなbugが見つかった。	大きなブッが見つかった。	C	garbled
+mainブランチにMergeしてください。	マインブランチにmergeしてください。	C	wrong katakana
+買い物のついでに、郵便局で荷物を出してきました。	買い物のついでに、郵便局でにmトスを出してきました。	C	garbled
+久しぶりに髪を切った。	久しぶり2回を切った。	C	garbled
+BERTの精度を比較した。	べrtの制度を比較した。	C	wrong word
+Googleマップでrouteを調べた。	郷ゲオマップで老手を調べた。	C	garbled
+ChromeのTabが五十個も開いている。	chrome no tab が50個も開いている。	C	romaji leftover
+家族で食卓を囲む時間を大切にしている。	家族でshpくたくを囲む時間を大切にしている。	C	romaji leftover
+NotionにNoteを書いておいたよ。	お地温医の手を書いておいたよ。	C	garbled
+Wi-Fiが急に切れて作業が止まった。	wifiが急に切れエツァ行が止まった。	C	garbled
+贈呈した舟盛りの	贈呈した船守の	C	wrong word
+新しいmouseは手に馴染む。	新しいもうせは手に馴染む。	C	garbled
+SQLiteのファイルが破損した。	SQLiteのファイル破損した。	A	particle dropped, same words
+商店街の福引で温泉旅行が当たった。	少tん外のふくびきで温泉旅行があたった。	C	garbled
+新しいteamに入りました。	新しいために入りました。	C	wrong word
+Unreal Engineでゲームを作る。	unreal演技値でゲームを作る。	C	garbled
+このlistに名前を足して。	この異stに名前を足して。	C	garbled
+明日までに提出してください。	明日までに提出してくdさ愛。	C	garbled
+週末にcampingへ行く予定です。	週末にcampingへ云うきょ体です。	C	garbled
+IKEAで棚を買ってきた。	イケアで店を買ってきた。	C	wrong word
+古いphotoを整理しよう。	古いぽんとを整理しよう。	C	garbled
+この荷物の重さは約七キロで、送料は千五十円です。	この荷物の重さは約7kgで、送料は1050円です。	A	digits and kg
+StripeのWebhookを検証する。	Stripeのウェbhookを検証する。	C	garbled
+休みの日は、近くの図書館で本を読んだり、散歩をしたりして過ごします。	休みの日は、近くの図書館で本を読んだり、散歩をしたりしてus語します。	C	garbled
+雨の日はcoffeeとbookが一番だ。	雨の日はcoffee to book がちばんだ。	C	romaji leftover
+GoのGoroutineが増えすぎた。	後の五郎治根が不笑すgit。	C	garbled
+今度のeventは日曜です。	今度のエヴェンは日曜です。	C	wrong katakana
+ログを見るとtypoだった。	ログを見るとchopだった。	C	wrong word
+今日はお客さんに怒られた。	経っはお客さんに怒られた。	C	garbled
+新幹線は一日に百本以上走っている。	新幹線は1日200本以上走っている。	C	wrong number
+電池が切れそうなので充電する。	電c異hが切れそうなので充電する。	C	garbled
+Amazonのsaleで本を十冊買ってしまった。	amqゾンno sale で本を10冊買ってしまった。	C	garbled
+昨夜は嵐で停電して、蝋燭の灯りで夕飯を食べたんだ。	昨夜は嵐で停電して、ろうそくの灯りで夕飯を食べたんだ。	A	kana
+出席番号は十七番です。	出席場b合は十七番です。	C	garbled
+今月の売り上げは先月より良かったです。	今月のウイrageは先月より良かったです。	C	garbled
+DeepLで英文のMailを翻訳した。	で絵plで英文のmailを本夜雨kした。	C	garbled
+取引先との関係を大切にしたい。	取引先とのかんけいqお大切にしたい。	C	garbled
+百メートルを十三秒で走れるようになった。	100mを13秒で走れるようになった。	A	digits and m
+無事に寄稿した。	無事に帰校した。	B	帰校 natural
+TeamsのMeetingに遅れそう。	teams no meeting に送れそう。	C	garbled
+夏は暑さで寝苦しいので、扇風機をつけたまま眠ることが多い。	夏は暑さで寝苦しいので、扇風機をつけたまま眠る凍tが多い。	C	garbled
+今日はremoteで仕事をした。	今日はれも手で仕事をした。	C	garbled
+AnsibleのPlaybookを書き直す。	暗視blenoplaybookを書き直す。	C	garbled
+DockerのImageをRegistryに送る。	Dockerの位前をregistryに送る。	C	wrong word
+会費は一人三千五百円です。	回避は一人産前五百rンです。	C	garbled
+友達の子供が生まれた。	とmodか火の子供が生まれた。	C	garbled
+このsettingは変えないで。	このせっっちんは変えないで。	C	garbled
+その映画、私も見たいな。	その映画、私も観たいな。	A	variant kanji
+OutlookのSignatureを直す。	outlookの知っgなツレを直す。	C	garbled
+MacBookの電源を切った。	mac日okの電源を切った。	C	garbled
+際に「不忠者」と非難し	西に「府中車」と避難し	C	wrong words
+GoのGoroutineが増えすぎた。	ごのごろうちねがふえすgit。	C	garbled
+AmazonのReviewを参考にする。	アマゾンおreviewを参考にする。	C	typo
+夕方からrainになるそうだ。	夕方からライン医なるそうだ。	C	garbled
+iPhoneの機種変更を考えている。	異phonrの機種変更を考えている。	C	garbled
+昼ご飯は麺類にしよう。	昼ごはんは麺類にしぃよう。	C	typo
+YAMLのIndentがずれている。	YAMLのindentが図売れている。	C	garbled
+その話は聞いたことがあるよ。	その話は聞いたことがあるお。	C	typo
+システムの調子が悪かったので、少し作業が遅れています。	システムの調子が悪かったので、スコア飛作業が遅れています。	C	garbled
+契約は二年更新で、解約には三か月前の通知が必要です。	契約は二年校shにで、解約には三ヶ月前の通知が必要です。	C	garbled
+定期券は三か月で四万七千円、六か月で八万九千円になる。	定期券は三ヶ月で四万七千円、六箇月で八万九千円になる。	A	ヶ and 箇
+道に迷って遅くなった。	道に迷っていそくなった。	C	garbled
+この服、似合うかな？	オノフク、似合うかな？	C	garbled
+LLaMAのモデルを量子化する。	っぁまのモデルを量子化する。	C	garbled
+あり（後述）、相撲部屋の数は減少傾向	あり(項術)、相撲部屋の数は減少傾向	C	wrong word
+雨上がりの空に虹が出ていた。	雨上がりのslラに虹が出ていた。	C	garbled
+伊藤さんからの紹介で横浜の会社を訪ねた。	伊藤さんからの小っかいで横浜の会社を訪ねた。	C	garbled
+KafkaのTopicを三つ作る。	Kafkaのとぴいを3つ作る。	C	garbled
+ハーゾグ監督が「予言」した通り、本拠地ブッシュ・スタジアムで本塁打を打てないなど期待を裏切り、同年限りで解雇され	ハーゾグ監督が「四元」したとおり、本拠地ブッシュ・スタジアムで本塁打を打てないなど期待を裏切り、同年限りで解雇され	C	wrong word
+次のholidayが待ち遠しい。	次のholidayが待ち遠しひ。	C	typo
+このappは使いやすいね。	このappはつか安いね。	C	garbled
+銀行で長い時間待たされた。	銀行でナヴァイ時間待たされた。	C	garbled
+新しいmouseは手に馴染む。	新しいもう背は手に馴染む。	C	garbled
+M&Aの交渉が進んでいる。	m a の交渉明日済んでいる。	C	garbled
+TeamsのMeetingに遅れそう。	teamsのmeetingに送れそう。	C	wrong verb
+この間の誕生日に、友達が手作りのケーキを焼いてくれたの。	このあいだの誕生日に、友達が手作りのケーキを焼いてくれたの。	A	kana
+SlackでThreadを立てて。	slackdethreadを立てげ。	C	garbled
+それ、いいアイデアだね。	され、いいアイデアだね。	C	wrong word
+散歩の途中で猫に会った。	散歩の途中でねぉに会った。	C	garbled
+今朝はcoffeeを二杯飲んだ。	今朝はcodフェ絵を2杯のんだ。	C	garbled
+ていることを確認したＭＩ６はロシア側の合意により海上から巡航ミサイル	ていることを確認したMIシックスはロシア側の合意により会場から巡航ミサイル	C	wrong word 会場
+今からshopping行ってくる。	今からっしょっぴんぎってくる。	C	garbled
+OAuthのTokenが期限切れです。	oauth のとけんが期限切れです。	C	garbled
+お客様にinvoiceを送った。	お客様に員ヴィオでを送った。	C	garbled
+新しい靴を買ったら靴擦れした。	新しい靴を買ったら靴ずれひた。	C	garbled
+杉山さんは、新潟の魚沼産のお米を毎年取り寄せている。	杉山さんは、新潟の魚沼さんのお米を毎年鳥yいせている。	C	garbled
+大本の辞書では	大元の地所では	C	wrong words
+かなり厚いね。	かなり熱いね。	B	熱い natural
+NHKの番組を録画する。	んhkの番組を録画する。	C	garbled
+Excelの式が合わない。	excelの式が合わな。	C	truncated
+WebpackからViteに移行した。	webpackからヴィ絵tに移行した。	C	garbled
+OKです、それでいきましょう。	子です、それで行きましょう。	C	wrong word
+四十二番の番号札をお持ちの方は、三番窓口へお越しください。	四重に番の番号札をお持ちの方は、三番窓口へ起こしください。	C	wrong words
+健康診断の結果が返ってきた。	研庚申さんの結果が返ってきた。	C	garbled
+printerの紙がなくなった。	プリンターの神がなくなった。	C	wrong word
+今日のtestは難しかった。	今日のテストは難しかった。	A	katakana
+名古屋城の金の鯱は、街のシンボルになっている。	名古屋城の金のshack費は、街のシンボルになっている。	C	garbled
+お客様にinvoiceを送った。	お客様にインヴィオでを送った。	C	wrong katakana
+久しぶりに髪を切った。	久しぶりに海を切った。	C	wrong word
+SwiftのAsyncを学んでいる。	swift no async を学んでいうr。	C	garbled
+Amazonの荷物が今日届く。	アマゾンの荷物が今日届く。	A	katakana
+UXの調査を来月行う。	ux の超スォライ月行う。	C	garbled
+小さなことだけど一日いい気分だった。	小さな古toadけど1日いい気分だった。	C	garbled
+四十二番の番号札をお持ちの方は、三番窓口へお越しください。	42番の番号札woo持ちのかたは、3番窓口へお越しください。	C	garbled
+は「サラダパン」と呼ばれる、マヨネーズで和えたたくあんの細切りを挟んだ惣菜パンが製造	は「サラダパン」と呼ばれる、マヨネーズで和えた沢庵の細切りを挟んだ総菜パンが製造	A	kanji, variant kanji
+雨に濡れて服が重くなった。	雨にnuretd服が重くなった。	C	romaji leftover
+このlinkをクリックしてね。	このlinkをクリックしてんえ。	C	typo
+この部屋は十二畳で、家賃は八万五千円です。	この部屋は住居場で、家賃は85000円です。	C	wrong word
+今日のmeetingは長かった。	今日の目エチンは長かった。	C	garbled
+無線ルーターのファームウェアを最新版に更新した。	無線ルーターのファームウェアを最新版に高shinsじた。	C	garbled
+AzureのCostを毎月確認する。	Azureのコストを毎月確認する。	A	katakana
+TeamsのMeetingに遅れそう。	Teamsの目ええ珍に遅れそう。	C	garbled
+それ、おいしそうだね。	それ、おいしそうだんえ。	C	typo
+AdobeのIllustratorで描いた。	adobeのillustratorでかits。	C	garbled
+今夜はNetflixのDramaを見る。	今夜はnetflix no drama を観る。	C	romaji leftover
+VPNに接続できなくなった。	VPNに接続液なくなった。	C	garbled
+映画のチケットを二枚取ったよ。	映画ン落ちケットを2枚取ったよ。	C	garbled
+URLの末尾にスラッシュを付ける。	URLの末尾にすらs←雨をつける。	C	garbled
+三月の末までに百五十人を採用する計画です。	３月の末までに百五重ンを採用する計画です。	C	garbled
+午前九時から午後五時まで営業しています。	午前くじから午後5時まで営業しています。	A	kana numeral
+fixまでもう少しかかりそうだ。	フィンまでもう少し掛かりそうだ。	A	kanji
+夜はgameをして過ごした。	夜はがめをして過ごしいた。	C	typo
+昨日の地震には驚いた。	昨日の自死hnnには驚いた。	C	garbled
+Hugging Faceでモデルを探す。	フッ銀っgfaceでモデルを探す。	C	garbled
+白に近い色で脆く、牛の乳	白に近い色でも緑、牛の乳	C	wrong words
+夜中にDiscordで友達とgameをした。	夜中にDiscordで友達とがめをした。	C	kana leftover
+いつ見ても大きくて立派だ。	いつmitも大きくて立派だ。	C	garbled
+いいご縁があれば	良いご縁があれば	A	kanji
+このlightは明るすぎる。	今おlightは明るすぎる。	C	garbled
+席が埋まる前に早めに行こう。	セキッが埋まる前に早めに行こう。	C	garbled
+アルバイトの面接に落ちた。	アルバイトの面接に怖じた。	C	wrong verb
+ソニーの新しいカメラが発売された。	ソニーの新しいカメラが発破いされた。	C	garbled
+GitHub ActionsでLintを自動化した。	技テュ場c地温sでlintを自動カシア。	C	garbled
+Gemini ProのAPIを試した。	Geminiプロのアピを試した。	C	garbled
+NotionにNoteを書いておいたよ。	落ちオンイの手を描いておいたよ。	C	garbled
+この橋は全長八百メートル、完成までに七年かかった。	この橋は全h高800m、完成までに7年かかった。	C	garbled
+薔薇の棘に気をつけながら、剪定ばさみで枝を整えた。	バラのトゲに気をつめながら、剪定バサミで枝を整えた。	C	wrong verb
+公園の池に、大きな鯉がたくさん泳いでいるのが見えた。	公園の池身、大きな恋がたくさん泳いでいるのが見えた。	C	wrong words
+雨の音を聞きながらお茶を飲む。	aemの音を聞きながらお茶を飲む。	C	garbled
+SwiftUIのViewを分割した。	swif対のviewを分割した。	C	garbled
+WHOの発表を読んだ。	うぉの発表を読んだ。	C	garbled
+お弁当を持って遠足に出かけた。	お弁当をもrteen即に出かけた。	C	garbled
+冷蔵庫に卵が二つ残っている。	冷蔵庫に卵がふたつん凍っている。	C	garbled
+Androidの設定を開いた。	あmdroidの設定を開いた。	C	garbled
+今からshopping行ってくる。	今からっshopping 行ってくる。	C	extra small tsu
+この部屋は十二畳で、家賃は八万五千円です。	この部屋は重二条で、家賃は八万五千円です。	C	wrong words
+RubyのGemを更新したらTestが落ちた。	るbynogemを更新したらテストが落ちた。	C	garbled
+Googleで調べたけど答えが出てこない。	ごおogleで調べたけど答えが出てこない。	C	garbled
+次のplanを考えよう。	ツギンッplanを考えよう。	C	garbled
+夜は涼しくなってきたので、薄手の毛布を一枚出した。	夜は涼しくなってきたので、薄手の毛布をいcっひまいだした。	C	kana leftover
+NDAを結んでから資料を渡す。	ンダを結んでから資料を渡す。	C	garbled
+PRを出したらCIが落ちた。	pr を出したらしが落ちた。	C	wrong word
+契約書に印鑑を押してください。	契約書に委員間を押してください。	C	wrong word
+道に迷って知らない町に着いた。	みcっひに迷って知らない街に着いた。	C	garbled
+て欲しいと名づけたと聞いた」と本人が以前語っている	て欲しいと名付けたと聞いた」と本人が以前語っている	A	kanji
+パスワードをresetしてください。	パスワードをれせつぃてください。	C	garbled
+三年前に買った時計は一万八千円だった。	3年前に買ったときは1万8000円だった。	A	digits, kana
+Googleカレンダーにeventを入れ忘れた。	Googleカレンダーにヴェ園tを入れ忘れた。	C	garbled
+空港のgateはどこですか？	空港の替えてはどこですか？	C	garbled
+きれいに描いた。	綺麗に書いた。	B	書いた natural
+打席を迎えた横浜ベイスターズの代打鈴木尚典をファーストゴロに打ち取っ	打席を迎えた横浜ベイスターズの代打鈴木貴則をファーストゴロに打ち取っ	C	wrong proper noun
+PrometheusでMetricsを収集する。	prometheisdemetricsを収集する。	C	misspelled
+九十分の授業を一日に三コマ受けると、かなり疲れる。	九十分の授業を一日に三駒受けると、かなり疲れる。	A	kanji 駒
+書類を受け取りました。	書類総検取りました。	C	garbled
+エレベーターが故障して階段で八階まで登った。	エレベーターが故障して階段で白海まで上った。	C	wrong word
+今月のbudgetは足りない。	今月の部gdetは足りない。	C	garbled
+報告の内容を見直したところ、数字に間違いが見つかりました。	報告書内容を見直したところ、数字に間違いが見つかりました。	B	報告書 natural
+CEOのスピーチが良かった。	っせおのスピーチが良かった。	C	garbled
+AzureのCostを毎月確認する。	azure no cost を見つき確認する。	C	garbled
+NetflixのAccountを共有した。	Netflixの亜vcオウンtを共有した。	C	garbled
+稟議書の決裁が下りるまで、発注は保留にしておきます。	稟議書の決裁が下りるまで、発注は保留にしぃておきます。	C	typo
+母から荷物が届きました。	母から荷物が届きm氏た。	C	garbled
+東京スカイツリーの展望台からの眺めは格別だ。	東京王スカイツリーの展望台からの眺めは格別だ。	C	extra kanji
+薔薇の棘に気をつけながら、剪定ばさみで枝を整えた。	バラの棘に気をつけながら、剪定バサミで枝を調えた。	C	調えた odd
+席が埋まる前に早めに行こう。	咳がうまる前に早めに行こう。	C	wrong words
+今夜のdinnerはお任せします。	今夜の金ネロはおまかせします。	C	garbled
+この辺で休憩しない？	凍のへんで休憩しない？	C	wrong word
+ペテルブルグ軍の拠点跡から北斗らが発掘	ペテルブルグ軍の拠点あとから北トラが発掘	C	北トラ wrong name, あと kana odd
+朝は晴れていたのに夕方は大雨だった。	朝は晴れていたのに夕方ったは大雨だった。	C	extra ったは garbage
+おいしいケーキを見つけたんだ。	美味しいケーキをみつじぇたんだ。	C	leftover みつじぇ typo
+最近は天気がいい日が続いているので、洗濯がはかどります。	最kknは天気がいい日が続いているので、洗濯が捗ります。	C	leftover romaji kkn
+週末に草むしりをしなければ。	秋matsすにくさむしりをしなければ。	C	秋matsす garbage
+雪で電車が止まっている。	行きで電車が止まっている。	C	行き instead of 雪, odd
+朝は紅茶を飲むことが多い。	朝紅茶を飲むことが多い。	B	dropped は, still natural
+三月の末までに百五十人を採用する計画です。	3月の末までに履く50のんを採用する計画です。	C	履く50のん wrong number/words
+八千メートル級の山に登るには数年の訓練が必要だ。	ハッセンメートルキュウノヤマニノボルニハスウネンノクンレンガヒツヨウだ。	C	left as katakana
+を収めたルーカスはその資金を映像・音響関係のデジタル化を中心とした技術開発に投資し、映画界に多大	ヲ収めたルーカスはその資金を映像・音響関係のデジタル化を中心とした技術開発に投資し、映画界に多大	C	katakana ヲ particle
+電池が切れそうなので充電する。	denしhが切れそうなので充電する。	C	leftover romaji
+））の高官（総称して議政官という）を指す用語	))の交換(総称して議政官という)ヲ指す用語	C	交換 wrong word, ヲ
+メールの添付ファイルは十メガバイトまでです。	メールノテンプファイルハジュウメガバイトまでです。	C	left as katakana
+朝の目覚めがとても良かった。	ああさの目覚めがとても良かった。	C	extra あ
+参加者三百二十人のうち、約七割が初めての参加だった。	参加者3約20人のうち、約7割が初めての参加だった。	C	wrong number 3約20
+リネーム	りねーむ	A	kana form of same word
+この荷物の重さは約七キロで、送料は千五十円です。	コノニモツノオモサハヤクナナキロで、送料は1050円です。	C	katakana leftover
+待ち合わせの場所を間違えた。	待ちあっ早瀬の場所を間違えた。	C	待ちあっ早瀬 garbage
+のブラスターキャノンを２基、トゥ・ケーブルの発射可能なハープーン・ガン（銛撃ち砲）を	のブラスターキャノンを二期、トゥ・ケーブルの発射可能なハープーン・がん(森内方)ヲ	C	二期, 森内方, がん wrong
+眠い。	ねむい。	A	kana vs kanji
+電車が遅れていて、学校に着くのが少し遅くなった。	denサガオクれていて、学校に着くのが少し遅くなった。	C	leftover romaji/katakana
+薔薇の棘に気をつけながら、剪定ばさみで枝を整えた。	バラのとげに気をつけながら、剪定ばさみで枝を整えた。	A	kana vs kanji
+最後の場面がずるい。	最後の麺がずるい。	C	麺 does not fit
+会議の結果を報告します。	かいぎのけかkをほうこくします。	C	leftover kana typo
+この道を二百メートルほど進むと右側にあります。	コノミチヲニヒャクメートルホドススムトミギガワにあります。	C	left as katakana
+百メートルを十三秒で走れるようになった。	ヒャクメートルヲジュウサンビョウデハシレエるようになった。	C	katakana with typo
+文字を入力して変換キーを押す。	文字を縫い力して変換キーを押す。	C	縫い力 wrong
+事で、縦５０ｃｍ横５０ｃｍのバースデーケーキと長さ５０ｃｍの	ことで、タテゴジュウセンチメートルヨコゴジュウセンチメートルノバースデーケーキトナガサゴジュウセンチメートルの	C	left as katakana
+））の高官（総称して議政官という）を指す用語	))の交換(総称して擬制冠という)を指す用語	C	交換, 擬制冠 wrong
+眠くてもう目が開かない。	ねむkつえもう目が開かない。	C	leftover romaji
+百メートルを十三秒で走れるようになった。	ヒャクメートルヲジュウサンビョウデハシれるようになった。	C	left as katakana
+友達の子供が生まれた。	とmod可否の子供が生まれた。	C	garbage romaji
+この橋は全長八百メートル、完成までに七年かかった。	この橋は全hコウハッピャクメートル、完成までに7年かかった。	C	romaji/katakana garbage
+担当を外れて異動になった。	担当を外れていどうんあった。	C	leftover kana typo
+気になっていた本が見つかって嬉しい。	気になって瑛太本が見つかって嬉しい。	C	瑛太 wrong
+定期的に不要な一時ファイルを削除している。	定期的に不要な一次ファイルを削除している。	C	一次 wrong word
+年）、父の死により跡を継ぐ	年)、父の子により跡を継ぐ	C	父の子 wrong
+この橋は全長八百メートル、完成までに七年かかった。	コノハシハゼンチョウハッピャクメートル、完成までに7年かかった。	C	left as katakana
+本日はありがとうございました。	ホジツはありがとうございました。	C	ホジツ katakana typo
+薔薇の棘に気をつけながら、剪定ばさみで枝を整えた。	バラのトゲに気をつめながら、剪定ばさみで枝を整えた。	C	気をつめ wrong
+体型の俳優が演じる	大慶の俳優が演じる	C	大慶 wrong
+窓を開けると秋の匂いがした。	窓を開けると秋女においがした。	C	秋女におい garbage
+発電機兼用の電気モーターを組み合わせて走行するのが特徴で、時速４５ｋｍ未満は電気モーター	発電機兼用の電気モーターを組み合わせて走行するのが特徴で、ジソクヨンジュウゴキロメートルミマンハデンキモーター	C	left as katakana
+決算の数字を精査した結果、一部の計上に誤りが見つかった。	決算の数字を精査した結果、一部の経常に誤りが見つかった。	C	経常 wrong word
+明日は雪が積もるかもしれないよ。	明日は雪が詰まるかもしれないよ。	C	詰まる wrong
+メールの添付ファイルは十メガバイトまでです。	メールノテンプフィルハジュウメガバイトまでです。	C	katakana typo
+お忙しいところ恐れ入りますが、来週までにご確認をお願いします。	お忙しいトロ恐れ入りますが、来週までにご確認をお願いします。	C	トロ garbage
+な頚椎がいくつか発見されており、サウロポセイドンと	名経椎がいくつか発見されており、サウロポセイドンと	C	名経椎 wrong
+犬と一緒に公園を散歩した。	いぬといっしょにこうえんをさんぽしあt。	C	kana with typo
+いいご縁	いい御縁	A	ご/御 notation
+三月の末までに百五十人を採用する計画です。	3月の末までに履く50人を採用する計画です。	C	履く50 wrong number
+むしろ風呂出て	むしろ風呂でて	A	kana vs kanji
+経理部に領収書を提出して、立て替えた交通費を精算した。	経理部に領主所を提出して、建て替えた交通費を精算した。	C	領主所, 建て替え wrong
+しばらく絆創膏が手放せない。	芝らあくばん草校が手放せない。	C	garbage
+を変えるべく挑戦した一作（本人談）」で、	ヲ変えるべく挑戦した一作(本人談)」で、	C	katakana ヲ particle
+の天体からのＸ線を	の天体からのエックスセンを	C	エックスセン katakana
+境に、北パラダ、南パラダのゲレンデに分かれている	堺に、北パラダ、南パラダのゲレンデに分かれている	C	堺 wrong word
+つい手が止まって見入ってしまった。	つてが止まって見入ってしまった。	C	つて wrong, missing text
+昼間は暖かいが、朝晩はまだ冷えるので上着が欠かせない。	ひrumsは暖かいが、朝晩はまだ冷えるので上着が欠かせない。	C	leftover romaji
+ていたが１９９１年に大改修を施し、複合コーナーが多数配置され現在	テイタが1991年に大改修を施し、複合コーナーが多数配置され現在	C	テイタ katakana
+この道は車が速く走るので危ない。	この道は車が速く走るのでq部ない。	C	q部ない garbage

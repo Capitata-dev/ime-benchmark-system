@@ -28,24 +28,43 @@ $public = (Split-Path $K -Leaf) -eq "runner"
 $root = if ($public) { Split-Path $K } else { $K }
 $lib = if ($public) { "$root\tools\lib" } else { "$K\lib" }
 # clsid, profile, keys that put it in the mode (hex VKs), options, set kinds it runs.
-# TEKITO: 1A (IME off) = Auto, then 1C (Henkan) = Japanese; F3 = to Mix; 1D in Auto = Direct.
+# TEKITO: 1A (IME off) = Auto, then 1C (Henkan) = Japanese; 1D then F3 = to Mix; 1D in Auto = Direct.
 $ja = @("ajimee", "ja", "jatypo", "postsja")
 $mix = @("mixB", "mixC", "postsmixB", "postsmixC")
 $en = @("en", "enclean", "postsen", "postsentypo")
 $T = @("{6F67E5C8-A873-4B69-8EC3-26DF00F642F1}", "{2876747C-FA52-4CCC-B308-F406190F8CDE}")
+# product: its name in the installed programs list, for its version.
 $profiles = [ordered]@{
-    tekito       = @{ ids = $T; keys = "1A,1C"; kinds = $ja }
-    tekitolive   = @{ ids = $T; keys = "1A,1C"; live = $true; once = $true; kinds = $ja }
-    tekitomix    = @{ ids = $T; keys = "1A,1C,F3"; once = $true; kinds = $ja + $mix }
-    tekitoauto   = @{ ids = $T; keys = "1A"; once = $true; english = $true; kinds = $en }
-    tekitodirect = @{ ids = $T; keys = "1A,1D"; once = $true; english = $true; kinds = $en }
+    tekito       = @{ ids = $T; product = "TEKITO"; keys = "1A,1C"; kinds = $ja }
+    tekitolive   = @{ ids = $T; product = "TEKITO"; keys = "1A,1C"; live = $true; once = $true; kinds = $ja }
+    tekitomix    = @{ ids = $T; product = "TEKITO"; keys = "1A,1C,1D,F3"; once = $true; kinds = $ja + $mix }
+    tekitoauto   = @{ ids = $T; product = "TEKITO"; keys = "1A"; once = $true; english = $true; kinds = $en }
+    tekitodirect = @{ ids = $T; product = "TEKITO"; keys = "1A,1D"; once = $true; english = $true; kinds = $en }
+    # English sentences typed in Mix, converted with Space like the mix sets.
+    tekitomixen  = @{ ids = $T; product = "TEKITO"; keys = "1A,1C,1D,F3"; once = $true; kinds = $en }
     # Japanese with English typed with the mode switched: to Direct and back to Japanese.
-    tekitoswitch = @{ ids = $T; keys = "1A,1C"; once = $true; switch = "1A,1D;1C"; kinds = $mix }
+    tekitoswitch = @{ ids = $T; product = "TEKITO"; keys = "1A,1C"; once = $true; switch = "1A,1D;1C"; kinds = $mix }
     msime        = @{ ids = @("{03b5835f-f03c-411b-9ce2-aa23e1171e36}", "{A76C93D9-5523-4E90-AAFA-4DB112F9AC76}"); keys = "16"; switch = "19"; kinds = $ja + $mix }
     google       = @{ ids = @("{D5A86FD5-5308-47EA-AD16-9C4EB160EC3C}", "{773EB24E-CA1D-4B1B-B420-FA985BB0B80D}"); keys = "16"; switch = "19"; kinds = $ja + $mix }
     copilot      = @{ ids = @("{D4E1A2B3-5F6C-4D7E-8A9B-0C1D2E3F4A5B}", "{A1B2C3D4-E5F6-7890-1234-56789ABCDEF0}"); keys = "16"; switch = "19"; kinds = $ja + $mix }
     mozc         = @{ ids = @("{10A67BC8-22FA-4A59-90DC-2546652C56BF}", "{186F700C-71CF-43FE-A00E-AACB1D9E6D3D}"); keys = "16"; switch = "19"; kinds = $ja + $mix }
-    meltype      = @{ ids = @("{417D801B-A9BD-4C26-BD16-356A825A6998}", "{21F643F4-72D5-4946-BF70-0A126AB52D05}"); keys = "16"; live = $true; kinds = $ja + $mix + $en }
+    beki         = @{ ids = @("{2F677219-B03B-4F12-975D-1B74EFA24FB5}", "{42CF9977-9B77-45D0-BD23-04C3A688F6B7}"); keys = "16"; switch = "19"; kinds = $ja + $mix }
+    shunti       = @{ ids = @("{3CA2ED9D-36D7-4E5E-92FB-5A702C39A46B}", "{80F9DCBC-6C43-4043-B004-C6275415630E}"); keys = "16"; switch = "19"; kinds = $ja + $mix }
+    sumire       = @{ ids = @("{E7EA138E-69F8-11D7-A6EA-00065B84435C}", "{E7EA138F-69F8-11D7-A6EA-00065B84435C}"); keys = "16"; switch = "19"; kinds = $ja + $mix }
+    meltype      = @{ product = "Meltype"; ids = @("{417D801B-A9BD-4C26-BD16-356A825A6998}", "{21F643F4-72D5-4946-BF70-0A126AB52D05}"); keys = "16"; kinds = $ja + $mix + $en }
+    # Sweet IME takes English inside Japanese without a switch; whole English
+    # sentences typed in its Japanese mode do not come out as English.
+    sweet        = @{ product = "Sweet IME"; ids = @("{7E1D3C2A-5B8F-4C1E-9A3D-2F6B8C4E1A01}", "{7E1D3C2A-5B8F-4C1E-9A3D-2F6B8C4E1A02}"); keys = "16"; kinds = $ja + $mix }
+    # English sentences in its Japanese mode (it has no English mode of its own).
+    sweeten      = @{ product = "Sweet IME"; ids = @("{7E1D3C2A-5B8F-4C1E-9A3D-2F6B8C4E1A01}", "{7E1D3C2A-5B8F-4C1E-9A3D-2F6B8C4E1A02}"); keys = "16"; kinds = $en }
+    # Mozkey installs over Mozc with Mozc's IDs: with it installed, "mozc" is Mozkey.
+    mozkey       = @{ product = "Mozkey"; ids = @("{10A67BC8-22FA-4A59-90DC-2546652C56BF}", "{186F700C-71CF-43FE-A00E-AACB1D9E6D3D}"); keys = "16"; kinds = $ja }
+    # Live conversion, set on in each input method's own settings before the run.
+    shuntilive   = @{ ids = @("{3CA2ED9D-36D7-4E5E-92FB-5A702C39A46B}", "{80F9DCBC-6C43-4043-B004-C6275415630E}"); keys = "16"; live = $true; kinds = $ja }
+    bekilive     = @{ ids = @("{2F677219-B03B-4F12-975D-1B74EFA24FB5}", "{42CF9977-9B77-45D0-BD23-04C3A688F6B7}"); keys = "16"; live = $true; kinds = $ja }
+    meltypelive  = @{ product = "Meltype"; ids = @("{417D801B-A9BD-4C26-BD16-356A825A6998}", "{21F643F4-72D5-4946-BF70-0A126AB52D05}"); keys = "16"; live = $true; kinds = $ja }
+    sweetlive    = @{ product = "Sweet IME"; ids = @("{7E1D3C2A-5B8F-4C1E-9A3D-2F6B8C4E1A01}", "{7E1D3C2A-5B8F-4C1E-9A3D-2F6B8C4E1A02}"); keys = "16"; live = $true; kinds = $ja }
+    mozkeylive   = @{ product = "Mozkey"; ids = @("{10A67BC8-22FA-4A59-90DC-2546652C56BF}", "{186F700C-71CF-43FE-A00E-AACB1D9E6D3D}"); keys = "16"; live = $true; kinds = $ja }
 }
 
 if ($Group -eq "heldout") {
@@ -66,13 +85,23 @@ New-Item -ItemType Directory -Force $work | Out-Null
 $tips = (Get-WinUserLanguageList | ForEach-Object { $_.InputMethodTips }) -join " "
 $done = @(); $skipped = @(); $imeInfo = [ordered]@{}; $setHash = [ordered]@{}
 # What each input method is: the DLL its TSF class loads, its version and date.
-function Ime-Info($clsid) {
+# The product version from the installed programs list, where the profile
+# names its product (TEKITO's DLL carries no version; Meltype's its own).
+$uninstall = @(Get-ItemProperty "HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*",
+    "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*",
+    "HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*" -ErrorAction SilentlyContinue)
+function Ime-Info($clsid, $product) {
     $dll = (Get-ItemProperty "Registry::HKEY_CLASSES_ROOT\CLSID\$clsid\InprocServer32" -ErrorAction SilentlyContinue).'(default)'
     if (-not $dll -or -not (Test-Path $dll)) { return @{ dll = "$dll"; version = "?" } }
     $item = Get-Item $dll
     # The user's folders as variables: a published result does not carry the user name.
     $shown = $dll.Replace($env:LOCALAPPDATA, "%LOCALAPPDATA%").Replace($env:USERPROFILE, "%USERPROFILE%")
-    @{ dll = $shown; version = "$($item.VersionInfo.FileVersion)"; modified = $item.LastWriteTime.ToString("s") }
+    $info = @{ dll = $shown; version = "$($item.VersionInfo.FileVersion)"; modified = $item.LastWriteTime.ToString("s") }
+    if ($product) {
+        $entry = $uninstall | Where-Object DisplayName -eq $product | Select-Object -First 1
+        if ($entry) { $info.product_version = "$($entry.DisplayVersion)" }
+    }
+    $info
 }
 $cv = Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion"
 # Windows 11 still says "Windows 10" in ProductName; its builds start at 22000.
@@ -107,8 +136,9 @@ foreach ($ime in $Imes) {
         $skipped += "$ime (not in the Windows input list)"
         continue
     }
-    # TEKITO's live conversion is a setting (user.db): on for the live
-    # profile, off for the others, and put back to the user's value at the end.
+    # TEKITO's live conversion is a setting (user.db, Japanese and Mix): on for
+    # the live profile, off for the others; the user's values are put back at
+    # the end.
     if ($ime -like "tekito*") {
         $want = if ($ime -eq "tekitolive") { 1 } else { 0 }
         $was = python "$lib\set_live.py" $want
@@ -134,13 +164,13 @@ foreach ($ime in $Imes) {
         # Left context (AJIMEE-Bench): put in the box before the keys are typed.
         $env:IMEBENCH_CONTEXT = if (($Context -or $s -like "*ctx*") -and (Test-Path "$setDir\$s.context.tsv")) { "$setDir\$s.context.tsv" } else { "" }
         $setHash[$s] = (Get-FileHash $keys -Algorithm SHA256).Hash.ToLower()
-        $imeInfo[$ime] = Ime-Info $p.ids[0]
+        $imeInfo[$ime] = Ime-Info $p.ids[0] $p.product
         $out = "$work\real.$ime`__$s.tsv"
         # Probe: three rows first. Japanese that comes out as romaji means the
         # input method is not converting at all (e.g. Meltype without its
         # Meltype.exe running); measuring it would only record the setup.
         if ($kinds[$s] -in $ja) {
-            Start-Process "$K\ImeBench.exe" -ArgumentList $p.ids[0], $p.ids[1], "`"$keys`"", "`"$work\probe.tsv`"", 3 -Wait
+            (Start-Process "$K\ImeBench.exe" -ArgumentList $p.ids[0], $p.ids[1], "`"$keys`"", "`"$work\probe.tsv`"", 3 -PassThru).WaitForExit()
             $probe = @(Get-Content "$work\probe.tsv" -Encoding utf8 -ErrorAction SilentlyContinue)
             $romaji = @($probe | Where-Object { ($_ -split "`t")[2] -cmatch "[a-z]{4}" }).Count
             if ($probe.Count -eq 0 -or $romaji -ge 2) {
@@ -153,7 +183,9 @@ foreach ($ime in $Imes) {
         $jobNo++
         $env:IMEBENCH_LABEL = "$ime $s ($jobNo/$jobs)"
         $env:IMEBENCH_BEFORE = "$rowsDone"
-        Start-Process "$K\ImeBench.exe" -ArgumentList $p.ids[0], $p.ids[1], "`"$keys`"", "`"$out`"", $Limit -Wait
+        # Waits for ImeBench only: -Wait would also wait for a process the input
+        # method starts from it and leaves running (TEKITO's AI).
+        (Start-Process "$K\ImeBench.exe" -ArgumentList $p.ids[0], $p.ids[1], "`"$keys`"", "`"$out`"", $Limit -PassThru).WaitForExit()
         $rowsDone += Set-Rows $s
         "{0} {1}: {2:N1} min" -f $ime, $s, ((Get-Date) - $start).TotalMinutes
         if ($Group -eq "heldout") {
@@ -168,7 +200,7 @@ foreach ($ime in $Imes) {
     }
 }
 if ($null -ne $script:liveWas -and $script:liveWas -ne "") {
-    python "$lib\set_live.py" $script:liveWas | Out-Null
+    python "$lib\set_live.py" --restore $script:liveWas | Out-Null
 }
 Remove-Item -Recurse -Force $work
 @{ group = $Group; kind = "real-ime"; note = $Note; date = (Get-Date -Format "yyyy-MM-dd HH:mm"); done = $done; skipped = $skipped

@@ -15,7 +15,8 @@ and give each item one label:
 
 - **A — same text, notation differs.** A reader gets exactly the meant words
   and meaning. Only the writing differs: kanji vs kana (あとで/後で,
-  ください/下さい), okurigana, old/new or variant kanji of the same word,
+  ください/下さい), okurigana, old/new or variant kanji of the same word
+  (names too: 渡辺/渡邊, 斉藤/齋藤),
   full/half width, punctuation style (、/，, ！/!), letter case of English
   (github/GitHub), a space or none between English and Japanese, an English
   word written in katakana for the same word (push/プッシュ) or the reverse.

@@ -24,9 +24,31 @@ NAMES = {
     "tekito": "TEKITO", "tekitolive": "TEKITO (live)", "tekitomix": "TEKITO Mix", "tekitoauto": "TEKITO Auto",
     "tekitodirect": "TEKITO Direct", "msime": "Microsoft IME", "google": "Google 日本語入力",
     "copilot": "Copilot Keyboard", "mozc": "Mozc", "meltype": "Meltype", "beki": "Beki IME", "shunti": "shunti IME", "sumire": "Sumire IME",
+    "sweet": "Sweet IME", "mozkey": "Mozkey",
+    "shuntilive": "shunti IME (live)", "bekilive": "Beki IME (live)", "meltypelive": "Meltype (live)",
+    "sweetlive": "Sweet IME (live)", "mozkeylive": "Mozkey (live)",
+    # The same modes measured in a later run on the English tests.
+    "tekitomixen": "TEKITO Mix", "sweeten": "Sweet IME",
 }
 GOOD = {"exact", "A"}
-OVERVIEW_AS = {"tekitomix": "tekito", "tekitoauto": "tekito"}
+HIDDEN: set[str] = set()
+OWN_PAGE_ONLY: dict[str, str] = {}
+# Each mode of an input method is its own row (TEKITO, TEKITO Mix, TEKITO Auto).
+OVERVIEW_AS: dict[str, str] = {}
+# Modes are compared only with modes of the same kind: Japanese only, or
+# Japanese and English together. Input methods without a Japanese-only mode
+# are shown in that group for reference, unranked. English-only modes
+# (TEKITO Auto) have nothing to be compared with.
+JP_ONLY = ["TEKITO", "Microsoft IME", "Google 日本語入力", "Copilot Keyboard", "Mozc", "Mozkey", "Beki IME", "shunti IME"]
+JP_REF = ["Meltype", "Sweet IME"]
+MIXED = ["TEKITO Mix", "Meltype", "Sweet IME"]
+MODE_GROUPS = [  # (view, mode, test, members, reference)
+    ("normal", "jp", "ja", JP_ONLY, JP_REF),
+    ("normal", "mm", "ja", MIXED, []), ("normal", "mm", "mix", MIXED, []),
+    ("normal", "mm", "mixrun", MIXED, []), ("normal", "mm", "en", MIXED, []),
+    ("live", "jp", "ja", [n + " (live)" for n in JP_ONLY], [n + " (live)" for n in JP_REF]),
+    ("live", "mm", "ja", [n + " (live)" for n in MIXED], []),
+]
 OVERVIEW_ORDER = ["tekito", "tekitomix", "tekitoauto"]
 
 
@@ -38,7 +60,9 @@ def windows_name(text: str) -> str:
 
 def slug(name: str) -> str:
     """A file name for an input method: its key, as in NAMES."""
-    inv = {v: k for k, v in NAMES.items()}
+    inv = {}
+    for k, v in NAMES.items():
+        inv.setdefault(v, k)
     return inv.get(name, "".join(c for c in name.lower() if c.isalnum()))
 
 
@@ -69,71 +93,85 @@ def find_browser() -> str:
 
 
 CURRENT = "c3_"
+# Product versions the bundle did not record (the DLL carries none, or its own
+# file version), from the install records at the time: (bundle, input method).
+ADDED_VERSIONS = {
+    ("20261212-081920-real", "tekito"): "1.2.0", ("20261212-081920-real", "meltype"): "1.8.0",
+    ("20261212-235405-real", "tekito"): "1.2.0",
+}
+# Install-record versions that differ from the version the project releases under.
+RELEASE_VERSIONS = {("mozkey", "101.3.0"): "1.3.0"}
 C3_ORDER = ["jaA", "jaB", "jaC", "jaslip", "jactx", "postsja", "postsjaslip", "ajimee", "mozc", "mixA", "mixB", "mixC", "mixslip", "postsmix", "postsmixslip",
             "mixArun", "mixBrun", "mixCrun", "mixsliprun", "postsmixrun", "postsmixsliprun",
             "mixA2", "mixB2", "mixC2", "mixslip2", "postsmix2", "postsmixslip2", "en", "enslip", "postsen", "postsenslip"]
-GROUPS = {"ja": ("ajimee", "ja", "jatypo", "postsja"), "mix": ("mixB", "mixC", "postsmixB", "postsmixC"),
-          "en": ("en", "enclean", "postsen", "postsentypo")}
+
+def test_sets(data: dict, test: str) -> list[str]:
+    """The sets of one kind of test, in page order."""
+    kinds = {"ja": ("ajimee", "ja", "jatypo", "postsja"), "mix": ("mixB", "mixC", "postsmixB", "postsmixC"),
+             "mixrun": ("mixB", "mixC", "postsmixB", "postsmixC"), "en": ("en", "enclean", "postsen", "postsentypo")}[test]
+    names = [n for n in data["overview"]["sets"] if data["sets"][n]["kind"] in kinds]
+    if test == "mix":
+        names = [n for n in names if not n.endswith("run")]
+    if test == "mixrun":
+        names = [n for n in names if n.endswith("run")]
+    return names
 
 
-def rank_types(data: dict, rows: dict) -> dict:
-    """Per kind of text (Japanese, with English, English): every input method
-    measured on all of its sets, ranked by the rows right over those sets
-    pooled; "tie" when McNemar finds no difference from the first."""
-    out = {}
-    for group, kinds in GROUPS.items():
-        names = [n for n in data["overview"]["sets"] if data["sets"][n]["kind"] in kinds]
-        if group == "mix":
-            # Typed in one mode and typed with the mode switched are ranked apart.
-            for g2, keep in (("mix", lambda n: not n.endswith(("2", "run"))), ("mixrun", lambda n: n.endswith("run")),
-                             ("mix2", lambda n: n.endswith("2"))):
-                part = [n for n in names if keep(n)]
-                if part:
-                    out.update(rank_names(data, rows, g2, part))
+def rank_groups(data: dict, rows: dict) -> list[dict]:
+    """Per view (normal, live), mode kind and test: the members measured on
+    every set ranked by the rows right over those sets pooled, "tie" when
+    McNemar finds no difference from the first; reference rows unranked."""
+    out = []
+    for view, mode, test, members, ref in MODE_GROUPS:
+        names = test_sets(data, test)
+        if not names:
             continue
-        if names:
-            out.update(rank_names(data, rows, group, names))
+        ranked = pooled(data, [rows[m] for m in members if m in rows], names)
+        if len(ranked) < 2:
+            continue
+        refs = pooled(data, [rows[m] for m in ref if m in rows], names)
+        top = ranked[0]
+        for e in ranked:
+            common = [x for x in e["verdicts"] if x in top["verdicts"]]
+            a = sum(1 for x in common if top["verdicts"][x] in GOOD and e["verdicts"][x] not in GOOD)
+            b = sum(1 for x in common if e["verdicts"][x] in GOOD and top["verdicts"][x] not in GOOD)
+            e["p"] = 1.0 if e is top else bench.mcnemar(a, b)
+            e["tie"] = e["p"] >= 0.05
+        for e in ranked + refs:
+            e.pop("verdicts")
+        out.append({"view": view, "mode": mode, "test": test, "sets": names, "systems": ranked, "ref": refs})
     return out
 
 
-def rank_names(data: dict, rows: dict, group: str, names: list[str]) -> dict:
-    """One group of sets ranked: see rank_types."""
-    out = {}
+def pooled(data: dict, members: list[dict], names: list[str]) -> list[dict]:
+    """Rows right over the sets pooled, for the members measured on all of them."""
     entries = []
-    for r in rows.values():
-        # Live conversion is compared on its own, not ranked with the rest.
-        if "(live)" in r["name"] or not all(n in r["values"] for n in names):
+    for r in members:
+        if not all(n in r["values"] for n in names):
             continue
         verdicts = {}
         for n in names:
-            sysd = next(x for x in data["sets"][n]["systems"] if x["bundle"] == r["bundles"][n] and abs(x["fair"] - r["values"][n]) < 1e-9)
+            sysd = next(x for x in data["sets"][n]["systems"] if x["system"] == r["systems"][n])
             verdicts.update({f"{n}|{k}": v for k, v in sysd["verdict"].items()})
         k = sum(1 for v in verdicts.values() if v in GOOD)
         lo, hi = wilson(k, len(verdicts))
-        exact = 100 * sum(1 for v in verdicts.values() if v == "exact") / len(verdicts)
-        lenient = 100 * sum(1 for v in verdicts.values() if v in GOOD or v == "B") / len(verdicts)
         entries.append({"name": r["name"], "k": k, "n": len(verdicts), "fair": 100 * k / len(verdicts), "lo": lo, "hi": hi,
-                        "exact": exact, "lenient": lenient,
+                        "exact": 100 * sum(1 for v in verdicts.values() if v == "exact") / len(verdicts),
+                        "lenient": 100 * sum(1 for v in verdicts.values() if v in GOOD or v == "B") / len(verdicts),
                         "verdicts": verdicts})
-    entries.sort(key=lambda e: -e["fair"])
-    for e in entries:
-        top = entries[0]
-        common = [x for x in e["verdicts"] if x in top["verdicts"]]
-        a = sum(1 for x in common if top["verdicts"][x] in GOOD and e["verdicts"][x] not in GOOD)
-        b = sum(1 for x in common if e["verdicts"][x] in GOOD and top["verdicts"][x] not in GOOD)
-        e["p"] = 1.0 if e is top else bench.mcnemar(a, b)
-        e["tie"] = e["p"] >= 0.05
-    for e in entries:
-        e.pop("verdicts")
-    out[group] = {"sets": names, "systems": entries}
-    return out
+    return sorted(entries, key=lambda e: -e["fair"])
+
+
+def base_ime(name: str) -> str:
+    """The input method a row belongs to: TEKITO for TEKITO Mix and TEKITO (live)."""
+    return re.sub(r" (Mix|Auto|Direct)$", "", name.removesuffix(" (live)"))
 
 
 def write_pdfs(out: Path, data: dict) -> None:
     browser = find_browser()
     # Three kinds: a one-page summary, the full report, and one page per input method.
     jobs = [("report-summary", "summary"), ("report-full", "full")]
-    jobs += [(f"report.{slug(r['name'])}", "ime&ime=" + slug(r["name"])) for r in data["overview"]["rows"] if "(live)" not in r["name"]]
+    jobs += [(f"report.{slug(n)}", "ime&ime=" + slug(n)) for n in sorted({base_ime(r["name"]) for r in data["overview"]["rows"]})]
     for lang in ("ja", "en"):
         for stem, mode in jobs:
             pdf = (out / f"{stem}.{lang}.pdf").resolve()
@@ -152,12 +190,14 @@ def main() -> int:
     sets = bench.load_sets("dev")
     labels = bench.load_labels("dev")
     data = {"sets": {}, "commitments": [], "generated": datetime.date.today().isoformat()}
-    for bundle in sorted(p for p in (ROOT / "results").iterdir() if (p / "out").is_dir()):
+    # A bundle still being measured has no meta.json yet.
+    for bundle in sorted(p for p in (ROOT / "results").iterdir() if (p / "meta.json").is_file()):
         meta = json.loads((bundle / "meta.json").read_text(encoding="utf-8"))
         verified = "maintainer" in meta.get("measured_by", "")
         for (system, set_name), texts in bench.load_outputs(bundle).items():
             s = sets.get(set_name)
-            if not s:
+            # Mixed English typed with the mode switched ("...2" sets): not shown.
+            if not s or system in HIDDEN or re.search(r"(^|_)(mix|postsmix).*2$", set_name):
                 continue
             entry = data["sets"].setdefault(set_name, {"kind": s["kind"], "rows": [], "systems": []})
             if not entry["rows"]:
@@ -177,24 +217,45 @@ def main() -> int:
             row_out = {f"{r['source']}:{r['id']}": texts.get((r["source"], r["id"]), "") for r in s["rows"]}
             sysd = {
                 "system": system, "name": display(system), "bundle": bundle.name, "verified": verified,
+                "harness": meta.get("harness", ""),
                 "date": meta.get("date", ""), "learning": meta.get("learning", ""), "windows": windows_name(meta.get("windows", "")),
-                "version": info if isinstance(info, str) else f"{info.get('product', '')} {info.get('version', '')}".strip(),
+                "version": info if isinstance(info, str) else (info.get("product_version") or f"{info.get('product', '')} {info.get('version', '')}".strip()),
                 "n": sc["n"], "exact": 100 * sc["exact"] / sc["n"], "fair": 100 * sc["fair"] / sc["n"],
                 "lenient": 100 * sc["lenient"] / sc["n"], "cer": sc["cer"], "lo": lo, "hi": hi, "pending": sc["pending"],
                 "verdict": per, "out": row_out,
             }
+            added = next((v for (b, k), v in ADDED_VERSIONS.items() if b == bundle.name and ime_key.startswith(k)), None)
+            if added:
+                sysd["version"], sysd["versionAdded"] = added, True
+            released = next((v for (k, i), v in RELEASE_VERSIONS.items() if ime_key.startswith(k) and sysd["version"] == i), None)
+            if released:
+                sysd["version"] = released
             if s["kind"] == "ajimee":
                 aj = bench.score_ajimee(s["rows"], texts)
                 sysd["acc1"] = 100 * aj["acc1"] / sc["n"]
                 sysd["mincer"] = aj["mincer"]
+            if system in OWN_PAGE_ONLY:
+                sysd["set"] = set_name
+                data.setdefault("extra", {}).setdefault(NAMES[OWN_PAGE_ONLY[system]], []).append(sysd)
+                continue
             entry["systems"].append(sysd)
-    # Cycle 3 on the main page; cycles 1 and 2 (older sets, and older bundles
-    # of the shared sets) on old.html.
+    # Cycle 3 on the main page, each input method's newest measurement of a
+    # set; cycles 1 and 2 (older sets, and older bundles of the shared sets)
+    # and earlier measurements on old.html. A measurement taken again on the
+    # same harness (a mistake in the first one) is not shown at all.
+    data["sets"] = {n: e for n, e in data["sets"].items() if e["systems"]}
     c3_bundles = [d["bundle"] for n, e in data["sets"].items() if n.startswith(CURRENT) for d in e["systems"]]
     start = min(c3_bundles) if c3_bundles else "~"
     old = {"sets": {}, "commitments": [], "generated": data["generated"], "old": True}
     for n, e in list(data["sets"].items()):
-        keep = [d for d in e["systems"] if n.startswith(CURRENT) or (n in ("ajimee", "mozc") and d["bundle"] >= start)]
+        newest = {}
+        for d in e["systems"]:
+            if d["system"] not in newest or d["bundle"] > newest[d["system"]]["bundle"]:
+                newest[d["system"]] = d
+        e["systems"] = [d for d in e["systems"]
+                        if d is newest[d["system"]] or d["harness"] != newest[d["system"]]["harness"]]
+        keep = [d for d in e["systems"] if d is newest[d["system"]]
+                and (n.startswith(CURRENT) or (n in ("ajimee", "mozc") and d["bundle"] >= start))]
         rest = [d for d in e["systems"] if d not in keep]
         if rest:
             old["sets"][n] = dict(e, systems=rest)
@@ -213,7 +274,7 @@ def main() -> int:
     write_page(out / "index.html", data)
     if old["sets"]:
         finish(old)
-        write_page(out / "old.html", old)
+        write_page(out / "old.html", old, "site_template_old.html")
     shutil.copyfile(ROOT / "assets" / "logotext.svg", out / "logotext.svg")
     shutil.copyfile(ROOT / "assets" / "icon.png", out / "icon.png")
     for name in ("capitata.svg", "capitata-dark.png"):
@@ -224,9 +285,9 @@ def main() -> int:
     return 0
 
 
-def write_page(path: Path, data: dict) -> None:
-    page = (Path(__file__).parent / "site_template.html").read_text(encoding="utf-8")
-    data["slugs"] = {r["name"]: slug(r["name"]) for r in data["overview"]["rows"]}
+def write_page(path: Path, data: dict, template: str = "site_template.html") -> None:
+    page = (Path(__file__).parent / template).read_text(encoding="utf-8")
+    data["slugs"] = {n: slug(n) for n in {base_ime(r["name"]) for r in data["overview"]["rows"]}}
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     path.write_text(page.replace("/*DATA*/null", payload), encoding="utf-8", newline="\n")
 
@@ -265,15 +326,16 @@ def finish(data: dict) -> None:
             # for a set measured in several modes the first mode listed wins.
             label = NAMES.get(OVERVIEW_AS.get(base, base), base)
             rank = OVERVIEW_ORDER.index(base) if base in OVERVIEW_ORDER else 99
-            row = rows.setdefault(label, {"name": label, "values": {}, "bundles": {}, "rank": {}})
+            row = rows.setdefault(label, {"name": label, "values": {}, "bundles": {}, "systems": {}, "rank": {}})
             if rank < row["rank"].get(set_name, 100) or (rank == row["rank"].get(set_name) and sysd["bundle"] >= row["bundles"].get(set_name, "")):
                 row["rank"][set_name] = rank
                 row["values"][set_name] = sysd["fair"]
                 row["bundles"][set_name] = sysd["bundle"]
+                row["systems"][set_name] = sysd["system"]
     for r in rows.values():
         r.pop("rank", None)
     data["overview"] = {"sets": names, "rows": sorted(rows.values(), key=lambda r: r["name"])}
-    data["types"] = rank_types(data, rows)
+    data["groups"] = rank_groups(data, rows)
 
 
 if __name__ == "__main__":

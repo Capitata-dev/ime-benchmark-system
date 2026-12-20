@@ -1,0 +1,150 @@
+mixC	C-001	kubernetes のクラスタを再構築した。
+mixC	C-002	pr のレビューをお願いします。
+mixC	C-003	子が通らないので原因を調べる。
+mixC	C-004	api のレート制限に引っかかった。
+mixC	C-005	docker のimage をregistry に送る。
+mixC	C-006	TypeScript の方定義を修正した。
+mixC	C-007	PostgreSQL no index を貼り直す。
+mixC	C-008	aws no lambda でバッチを動かす。
+mixC	C-009	main ブランチにmerge してください。
+mixC	C-010	oauth の都県が期限切れです。
+mixC	C-011	rest api to graphql を比較する。
+mixC	C-012	terraform で環境をコード化する。
+mixC	C-013	redis no cache が溢れている。
+mixC	C-014	ssl の証明書が切れそうだ。
+mixC	C-015	vs code の拡張を整理する。
+mixC	C-016	json のパースでエラーが出た。
+mixC	C-017	linux no kernel を更新した。
+mixC	C-018	sql のジョインが遅い原因を探す。
+mixC	C-019	gpu のメモリが足りなくなった。
+mixC	C-020	css no grid では位置を直した。
+mixC	C-021	react no hook を書き換えた。
+mixC	C-022	nginx の設定ファイルを確認する。
+mixC	C-023	cdn no cache を無効化した。
+mixC	C-024	sdk のバージョンを揃えておく。
+mixC	C-025	dns の電波を待っている。
+mixC	C-026	python no venv を作り直した。
+mixC	C-027	npm のパッケージを更新する。
+mixC	C-028	さas の契約を見直す。
+mixC	C-029	kpi の数字を確認してください。
+mixC	C-030	ロイを計算するのに時間がかかる。
+mixC	C-031	bとb の営業を担当している。
+mixC	C-032	瀬尾のスピーチが良かった。
+mixC	C-033	hr の担当者に連絡した。
+mixC	C-034	mvp の機能を絞り込む。
+mixC	C-035	瀬尾の順位が上がってきた。
+mixC	C-036	salesforce のデータを移行する。
+mixC	C-037	snowflake のコストを抑えたい。
+mixC	C-038	OpenAI のapi キーを再発行した。
+mixC	C-039	anthropic の料金表を確認した。
+mixC	C-040	nvidia の新しいgpu が発表された。
+mixC	C-041	tsmc の向上が熊本にできた。
+mixC	C-042	softbank の決算を読んだ。
+mixC	C-043	目r借りでswitch を売った。
+mixC	C-044	ubereats で昼食を頼んだ。
+mixC	C-045	GitLab no runner が止まっている。
+mixC	C-046	jenkins no pipeline を修正する。
+mixC	C-047	ansible no playbook を書き直す。
+mixC	C-048	grafana no dashboard を作った。
+mixC	C-049	prometheus でmetrics を収集する。
+mixC	C-050	elasticsearch no index が壊れた。
+mixC	C-051	kafka no topic を３つ作る。
+mixC	C-052	RabbitMQ no queue が詰まった。
+mixC	C-053	FastAPI でエンドポイントを書く。
+mixC	C-054	django no migration を実行する。
+mixC	C-055	rust の所有権がやっとわかった。
+mixC	C-056	五のゴロうちねが増えすぎた。
+mixC	C-057	SwiftUI no view を分割した。
+mixC	C-058	kotlin でandroid アプリを作る。
+mixC	C-059	flutter のうぃdget が重い。
+mixC	C-060	tailwind no class が長すぎる。
+mixC	C-061	webpack からvite に移行した。
+mixC	C-062	eslint no rule を追加する。
+mixC	C-063	graphql no schema を更新した。
+mixC	C-064	grpc でサービス感をつなぐ。
+mixC	C-065	websocket の接続が切れる。
+mixC	C-066	https に切り替える予定です。
+mixC	C-067	tcp のハンドシェイクを調べる。
+mixC	C-068	vpn に接続できなくなった。
+mixC	C-069	ssh の鍵を再生成した。
+mixC	C-070	raid の構成を見直したい。
+mixC	C-071	ssd の寿命が心配だ。
+mixC	C-072	びos の設定を初期化した。
+mixC	C-073	hdmi ケーブルが短い。
+mixC	C-074	rag の制度が思ったより低い。
+mixC	C-075	TensorFlow からPyTorch に乗り換えた。
+mixC	C-076	hugging face でモデルを探す。
+mixC	C-077	管のバージョンが合わない。
+mixC	C-078	ocr の認識結果を修正する。
+mixC	C-079	ux の調査を来月行う。
+mixC	C-080	ういのデザインを見直す。
+mixC	C-081	qa のチームが不具合を見つけた。
+mixC	C-082	sla の条件を確認してください。
+mixC	C-083	んだを結んでから資料を渡す。
+mixC	C-084	erp の導入に半年かかった。
+mixC	C-085	crm にデータを入力する。
+mixC	C-086	pdf をexcel に変換したい。
+mixC	C-087	csv のヘッダーが崩れている。
+mixC	C-088	url の末尾にスラッシュをつける。
+mixC	C-089	ip アドレスを固定にした。
+mixC	C-090	qr コードを読み取ってください。
+mixC	C-091	etc カードを車に指した。
+mixC	C-092	jr の電車が遅れている。
+mixC	C-093	穴の瓶を予約した。
+mixC	C-094	nhk の番組を録画する。
+mixC	C-095	kddi の回線に乗り換えた。
+mixC	C-096	でなの株価が上がった。
+mixC	C-097	ikea 出た名を買ってきた。
+mixC	C-098	nike のスニーカーが欲しい。
+mixC	C-099	トヨタの新型車が発表された。
+mixC	C-100	sony のカメラを使っている。
+mixC	C-101	panasonic の炊飯器が壊れた。
+mixC	C-102	PlayStation の新作を予約した。
+mixC	C-103	FIFAの大会を家族で見た。
+mixC	C-104	who の発表を読んだ。
+mixC	C-105	イポの価格が決まった。
+mixC	C-106	m a の交渉が進んでいる。
+mixC	C-107	esg の報告書を作成する。
+mixC	C-108	dx の推進を任された。
+mixC	C-109	bcp の訓練を実施した。
+mixC	C-110	mba を取るために留学する。
+mixC	C-111	gemini pro no api を試した。
+mixC	C-112	claude code でbug を直した。
+mixC	C-113	llama のモデルを量子化する。
+mixC	C-114	bert の制度を比較した。
+mixC	C-115	swift no async を学んでいる。
+mixC	C-116	MongoDB のしゃrd を追加する。
+mixC	C-117	MySQL no log を確認した。
+mixC	C-118	SQLite のファイルが破損した。
+mixC	C-119	vercel にdeploy が完了した。
+mixC	C-120	cloudflare no workers を試す。
+mixC	C-121	azure no cost を毎月確認する。
+mixC	C-122	gcp no project を整理した。
+mixC	C-123	firebase no auth が動かない。
+mixC	C-124	supabase でdb を立てた。
+mixC	C-125	stripe no webhook を検証する。
+mixC	C-126	shopify でstore を開いた。
+mixC	C-127	adobe no illustrator で書いた。
+mixC	C-128	photoshop no layer を統合する。
+mixC	C-129	unity no prefab を複製した。
+mixC	C-130	unreal engine でゲームを作る。
+mixC	C-131	blender no render が終わった。
+mixC	C-132	kubernetes no pod がcrashloopbackoff 担った。
+mixC	C-133	GitHub actions でlint を自動化した。
+mixC	C-134	python no pandas でcsv を読み込む。
+mixC	C-135	jira no ticket を今週中に閉じる。
+mixC	C-136	slack no channel にurl を貼っておく。
+mixC	C-137	svelte でspa を作り直した。
+mixC	C-138	notion のpage をpdf で書き出す。
+mixC	C-139	heroku からrender 並行した。
+mixC	C-140	MacBook no battery が急に減る。
+mixC	C-141	zoom no recording を共有してください。
+mixC	C-142	DeepL で英文のmail を翻訳した。
+mixC	C-143	spotify no playlist を作った。
+mixC	C-144	yaml no indent がズレている。
+mixC	C-145	cpu の使用率が百％に張り付いた。
+mixC	C-146	４月からcととしてstartup に入る。
+mixC	C-147	samsung to apple の決算を比べた。
+mixC	C-148	microsoft no teams で会議を開いた。
+mixC	C-149	ruby no gem を更新したらtest が落ちた。
+mixC	C-150	intel no cpu からamd に変えた。
