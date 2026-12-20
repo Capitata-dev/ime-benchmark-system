@@ -424,8 +424,7 @@ function rowTip(x, top) {
   return imeHead(x.name) + `<br>${t("fair")} <b>${n1(x.fair)}%</b> <span class="dim">${PAR(n1(x.lo) + "–" + n1(x.hi))}</span><br>${t("exact")} ${n1(x.exact)}%${SEP()}${t("lenient")} ${n1(x.lenient)}%`
     + (top && x !== top ? `<br>${t("gap")}${CO()}${n1(x.fair - top.fair)}` : "");
 }
-const imeOrder = () => { const jp = groupsIn("normal", "jp")[0];
-  return [...new Set([...(jp ? jp.systems.concat(jp.ref || []) : []).map(x => baseIme(x.name)), ...DATA.overview.rows.map(r => baseIme(r.name))])]; };
+const imeOrder = () => [...new Set(DATA.overview.rows.map(r => baseIme(r.name)))].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" }));
 
 // Routes: "" and "live" results, "ime=SLUG", "set=NAME", "tests", "how", "more/levels|scatter|pair|table".
 const route = () => decodeURIComponent(location.hash.slice(1));
