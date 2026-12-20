@@ -26,13 +26,13 @@ its own text box, commits as the mode needs (Space then Enter, or Enter), and
 records the text. It reads only which input method is in use, so any TSF
 input method can be measured.
 
-What is measured, each kind shown on its own (no score adds them up):
+Input modes are split into three kinds and compared only within the same
+kind; groups are not added together. Results with live conversion on are
+shown apart from normal input.
 
-- **Japanese**: romaji typed without separators.
-- **Japanese with English words**, typed two ways and measured apart:
-  - (1) in one mode, for input methods made for it: with Space around the English, and run together;
-  - (2) switching the input method's mode for the English, for every input method.
-- **English**: typed in the input method's English mode.
+- **Japanese-only modes**: Japanese (romaji typed without separators). Input methods without such a mode are shown for reference.
+- **Modes for Japanese and English together**: Japanese, Japanese with English words (spaces around them, -SP, or run together, -RUN), and English.
+- **English-only modes**: English. With nothing to compare with, shown on that input method's page for reference.
 
 ## Sets
 
@@ -45,15 +45,15 @@ one slip per sentence.
 | JA-SLIP | sentences from JA-A to C with one slip | 300 |
 | JA-CTX | Japanese only the sentence before decides; that sentence is put in the box first (reaches the input method from runner v0.4.0) | 200 |
 | POST-JA / POST-JA-SLIP | tweet-like posts (right / up to one slip a sentence) | 100 posts (203 sentences) each |
-| MIX-A / MIX-B / MIX-C | with English, little / some / much ambiguity (product names, abbreviations) | 148 / 147 / 150 |
-| MIX-SLIP | with English and one slip (half in the Japanese, half in an English word) | 296 |
-| POST-MIX / POST-MIX-SLIP | posts with English (right / with slips) | 99 posts (198 sentences) each |
+| MIX-A / MIX-B / MIX-C (-SP / -RUN) | with English, little / some / much ambiguity (product names, abbreviations) | 148 / 147 / 150 |
+| MIX-SLIP (-SP / -RUN) | with English and one slip (half in the Japanese, half in an English word) | 296 |
+| POST-MIX / POST-MIX-SLIP (-SP / -RUN) | posts with English (right / with slips) | 99 posts (198 sentences) each |
 | EN / EN-SLIP | English (right / one slip) | 300 each |
 | POST-EN / POST-EN-SLIP | posts in English (right / one slip) | 100 posts each |
 | AJIMEE | AJIMEE-Bench, all items, exactly as published (romaji keys added) | 200 |
 | MOZC | Mozc evaluation rows with one expected conversion | 296 |
 
-- The sets with English come three ways: (1) spaced, (1) run together (`c3_mix*run.tsv`), and (2) `c3_mix*2.tsv`, switching at "|".
+- The sets with English come spaced (-SP, `c3_mix*.tsv`) and run together (-RUN, `c3_mix*run.tsv`). Sets for switching the mode at "|" (`c3_mix*2.tsv`) exist but are not on the results page.
 - Sizes are the rows scored: rows with the very same keys count once. Posts are typed and scored sentence by sentence.
 - Each row's ambiguity and use (chat, work, names, numbers, tech, daily) is in `sets/c3_meta.tsv`.
 - AJIMEE comes from azooKey/AJIMEE-Bench (CC BY-SA 3.0), MOZC from google/mozc (BSD-3-Clause); the rest was written for this benchmark.
@@ -132,21 +132,20 @@ python tools\bench.py score results\<run>
 `tools/site.py` builds the [results page](https://capitata-dev.github.io/ime-benchmark-system/) (GitHub Pages, Japanese and
 English) on every push:
 
-- a rank per kind of text (Japanese, with English, English), with 95%
-  intervals and whether each is different from the first
-- a dot plot of the score on every set
-- a page per input method: points written from the numbers, where it does
-  better and worse, rows only it got wrong
-- the McNemar test for every pair, and every sentence's outputs
+- ranks per kind of mode and group, normal input and live conversion apart,
+  with 95% intervals and whether each is different from the first
+- a page per test: accuracy, the McNemar test, every sentence's outputs
+- a page per input method: every mode's results, scores per test, rows only
+  it got wrong
 
 `--pdf` also writes A4 portrait PDFs with Chrome or Edge, each with when and
 where the results were measured:
 
 | PDF | what |
 |---|---|
-| `report-summary.en.pdf` | summary (one page) |
-| `report-full.en.pdf` | every set in full |
-| `report.<input method>.en.pdf` | one input method (one page) |
+| `report-summary.en.pdf` | summary |
+| `report-full.en.pdf` | summary and every test in full |
+| `report.<input method>.en.pdf` | one input method |
 
 Japanese ones end in `.ja.pdf`.
 

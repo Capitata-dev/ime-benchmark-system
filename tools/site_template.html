@@ -222,6 +222,13 @@ table.sigm th { text-align: center; font-weight: 700; } table.sigm th:first-chil
 .dscale { display: grid; grid-template-columns: minmax(100px, 160px) minmax(0, 1fr) 44px; gap: 8px; font-size: 11px; color: var(--ink-3); }
 .dscale div { display: flex; justify-content: space-between; }
 .grp3 { margin: 0 0 14px; } .grp3 h3 { font-size: 16px; margin: 0 0 6px; } .grp3 h3 span { font-weight: 400; font-size: 14px; color: var(--ink-2); }
+.unit { padding: 14px 0; border-top: 1px solid var(--grid); } .unit:first-of-type { border-top: 0; padding-top: 0; }
+.unit h3 { font-size: 16px; margin: 0 0 2px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; } .unit .meta { margin: 0 0 8px; }
+.ubody { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 16px; align-items: center; } .ubody .radar2 svg { max-width: 260px; }
+.ubody > .udots:only-child { grid-column: 1 / -1; }
+@media (max-width: 700px) { .ubody { grid-template-columns: 1fr; } }
+table.sumt td:nth-child(-n+2), table.sumt td:last-child { white-space: nowrap; }
+table.sumt tr.cont td { border-top: 0; padding-top: 0; }
 .radar2 svg { width: 100%; max-width: 380px; display: block; margin: 0 auto; overflow: visible; }
 .alinks { display: flex; flex-direction: column; gap: 6px; }
 .search2 { font: inherit; font-size: 14px; padding: 6px 10px; min-height: 36px; border: 1px solid var(--line); border-radius: var(--radius-s); background: var(--surface); color: var(--ink); }
@@ -232,23 +239,9 @@ table.sigm th { text-align: center; font-weight: 700; } table.sigm th:first-chil
 .bars.ref { opacity: 0.6; } tr.refrow td { color: var(--ink-2); }
 .refhead { font-size: 12px; color: var(--ink-2); border-top: 1px dashed var(--divider); margin: 8px 0 4px; padding-top: 6px; }
 body.scr #printonly, body:not(.scr) #page { display: none; }
-@media print { #page, .right .nl { display: none !important; } }
+@media print { header .right { display: none !important; } }
 @media (max-width: 640px) { .sout { grid-template-columns: 110px minmax(0, 1fr) max-content; } .tlist > div { grid-template-columns: 1fr 60px; } .tlist > div span:nth-child(2) { grid-column: 1 / -1; grid-row: 2; } }
 
-@media print {
-  .two { grid-template-columns: 1fr 1fr; gap: 6px; margin: 4px 0; }
-  .card h2.in { font-size: 10pt; margin: 0 0 3px; } .legend2 { font-size: 6.5pt; gap: 2px 10px; }
-  dl.dl { font-size: 7pt; gap: 0 10px; } .points { margin: 0; } .points li { margin: 0; }
-  .radar2 svg { max-width: 220px; } .radar2 .rlabel { font-size: 15px; }
-  .grp3 { margin: 0 0 4px; break-inside: avoid; } .grp3 h3 { font-size: 8pt; margin: 0 0 1px; } .grp3 h3 span { font-size: 7pt; }
-  .dotrow { min-height: 12px; grid-template-columns: 100px minmax(0, 1fr) 30px; gap: 4px; } .dotrow a { font-size: 6.5pt; text-decoration: none; }
-  .dotrow .bv { font-size: 6.5pt; } .dtrack { height: 12px; } .dtrack .base { top: 6px; } .dtrack .o { top: 3px; width: 6px; height: 6px; margin-left: -3px; }
-  .dtrack .ci { top: 5px; height: 2px; } .dtrack svg { top: -1px; width: 11px; height: 11px; margin-left: -5px; }
-  .dscale { grid-template-columns: 100px minmax(0, 1fr) 30px; gap: 4px; font-size: 6pt; }
-  body.one h1 svg { width: 16px; height: 16px; } .card.brk { break-inside: auto; }
-  .types .brow { grid-template-columns: 105px minmax(0, 1fr) 28px; gap: 4px; min-height: 13px; font-size: 6.5pt; } .types .btrack { height: 8px; } .types .btrack i.ci { top: 3px; } .types .btrack i.cl { top: 0; height: 8px; }
-  .types .brow > div:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .types .tie { font-size: 5.5pt; padding: 0 2px; } .types .refhead { font-size: 6pt; margin: 3px 0 2px; padding-top: 2px; } .bars svg { width: 8px !important; height: 8px !important; }
-}
 /* A4 landscape report: everything expanded, no controls, no sentence browser. */
 @page { size: A4 portrait; margin: 10mm 11mm; }
 @media print {
@@ -312,6 +305,22 @@ body.scr #printonly, body:not(.scr) #page { display: none; }
   body.one .env { font-size: 6.5pt; }
   body.one .segkey, body.one .legend { font-size: 6.5pt; margin: 0 0 2px; } body.one .levels .tycol svg { max-height: 40mm; width: auto; }
   .types { grid-template-columns: 1fr 1fr 1fr; }
+}
+
+/* PDFs: the screen pages, A4 portrait, without controls. */
+@media print {
+  body.pr .card.brk, body.pr .card:has(.kind), body.pr .card:has(.unit) { break-inside: auto; } body.pr .kl, body.pr .kind > p, body.pr .unit h3, body.pr h2 { break-after: avoid; }
+  body.pr .radar2 .rlabel { font-size: 21px; } body.pr footer { break-inside: avoid; } body.pr .card { padding: 14px 16px; } body.pr .kind { padding: 10px; }
+  body.pr .seg, body.pr .tchips, body.pr .crumb, body.pr .pnav, body.pr .viewsw, body.pr #sents, body.pr .tip { display: none !important; }
+  body.pr .pp { break-before: page; } body.pr .pp.first { break-before: auto; }
+  body.pr .gcard, body.pr .unit, body.pr .card:not(.brk), body.pr .kind > p, body.pr tr { break-inside: avoid; }
+  body.pr .ggrid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; }
+  body.pr .card { margin: 10px 0; } body.pr h1 { margin: 6px 0 4px; }
+  body.pr .pph { font-size: 20px; margin: 0 0 8px; }
+  body.pr .ubody { grid-template-columns: 190px minmax(0, 1fr); gap: 10px; } body.pr .ubody .radar2 svg { max-width: 190px; }
+  body.pr .printed { margin: 0 0 6px; }
+  body.pr .brow { min-height: 16px; line-height: 1.15; } body.pr .btrack { height: 11px; } body.pr .btrack i.ci { top: 4.5px; } body.pr .btrack i.cl { top: 1px; height: 9px; } body.pr .card { padding: 10px 14px; margin: 8px 0; } body.pr .bars { gap: 1px; } body.pr .card h3 { margin: 8px 0 3px !important; } body.pr .refhead { margin: 4px 0 2px; padding-top: 3px; }
+  body.pr .tpage-head { margin-bottom: 0; } body.pr .tpage-head h1 { margin: 0; } body.pr .tpage-head .card { margin: 6px 0; padding: 8px 14px; } body.pr .legend2 { margin: 2px 0 4px; }
 }
 </style>
 </head>
@@ -501,6 +510,10 @@ Object.assign(T, {
   pointRef: ["{0}：正解率 {1}（参考）", "{0}: accuracy {1} (reference)"], refOf: ["正解率 {0}（参考）", "accuracy {0} (reference)"],
   howModes: ["入力モードは、日本語だけのモード、日本語と英語をまとめて入力できるモード、英語だけのモードに分け、同じ種類のモードどうしで比較しました。ライブ変換をオンにした結果は、通常入力の結果と分けて掲載しています。", "Input modes are split into Japanese-only modes, modes for Japanese and English together, and English-only modes, and compared only within the same kind. Results with live conversion on are shown apart from normal input."],
   imeExtra: ["参考：比較の対象外のモード", "For reference: modes outside the comparison"], imeExtraNote: ["比較の対象がないモードの結果。", "Results of modes with nothing to be compared with."],
+  sumTitle: ["モードごとの結果", "Results per mode"], colView: ["入力", "Input"], colMode: ["モード", "Mode"], colTest: ["区分", "Group"], colCmp: ["比較", "Compared among"], colRank: ["順位", "Rank"],
+  rankCell: ["{0} 種中 {1} 位", "{1} of {0}"], noCmp: ["比較の対象なし", "Nothing to compare with"], cmpWith: ["比較：", "compared among: "],
+  notFound: ["ページが見つかりません", "Page not found"], toTop: ["トップへ", "To the top"],
+  lead1: ["各 IME に同じキー入力を送り、確定した文を正解の文と比べました。正解率は、完全に一致した文と表記の違いのみの文の割合です（英語は完全一致のみ）。", "Every input method got the same keys, and the committed text was compared with the correct sentence. Accuracy is the share of exact matches plus notation-only differences (English: exact matches only)."],
 });
 const EXAMPLE = { ja: "okutteokimashita.", mix: "kono pc haugokigaosoi.", mixrun: "konopchaugokigaosoi.", en: "I sent the email.", live: "okutteokimashita." };
 // Only what is published or checked; "—" where nothing is.
@@ -695,7 +708,6 @@ function ovTable(sets) {
 // --- Views added for cycle 3: ranks per kind of text, dot plot, one page per input method.
 const PMODE = new URLSearchParams(location.search).get("print") || "";
 // The full report is landscape so the wide comparison table fits one page.
-if (PMODE === "full") document.head.insertAdjacentHTML("beforeend", "<style>@page { size: A4 landscape; margin: 9mm 10mm; } .card > svg { width: auto; max-width: 100%; max-height: 50mm; display: block; } .legend { font-size: 7pt; margin: 0; } .brand .icon, .brand .wordmark { height: 30px; width: auto; } .first .note { margin: 0 0 2px; } .card { margin: 5px 0; } h1 { margin-top: 4px; } .ovt .ov { display: none; } .ovcard { break-inside: auto; } .levels .tycol svg { max-height: 27mm; } .ovt td, .ovt th { padding: 0 3px; line-height: 1.15; } .sum2 h2 { margin: 6px 0 2px; } .ovt td, .ovt th { padding: 1px 3px; } .types .tycol svg { max-height: 34mm; width: auto; } .types h3 { font-size: 8.5pt; } .levels .tycol svg { max-height: 40mm; width: auto; } .levels { grid-template-columns: repeat(3, 1fr); }</style>");
 const PIME = new URLSearchParams(location.search).get("ime") || "";
 // Fixed identity per input method (overview order): a color and a shape, so
 // print in black and white still tells them apart.
@@ -964,7 +976,7 @@ function modeBoxes(v) {
 }
 function homePage() {
   if (DATA.old) return oldHome();
-  let h = `<h1>${t("title")}</h1><p class="lead">${t("lead1")}</p><p class="lead">${t("lead2")}</p>`;
+  let h = `<h1>${t("title")}</h1><p class="lead">${t("lead1")}</p>`;
   h += `<div class="shead"><h2>${t("byGroup")}</h2>${viewSw("")}</div>${legend2()}`;
   h += modeBoxes(VIEW);
   if (VIEW === "normal" && DATA.overview.rows.some(r => modeOf(r.name) === "Auto")) h += `<p class="note">${t("enOnlyNote")}</p>`;
@@ -1000,7 +1012,7 @@ function howPage() {
 const BR = { set: null, q: "", n: 20 };
 function testPage(n) {
   const set = DATA.sets[n];
-  if (!set) return `<p>${esc(n)}?</p>`;
+  if (!set) return notFound();
   if (BR.set !== n + VIEW) Object.assign(BR, { set: n + VIEW, q: "", n: 20 });
   const test = testOfSet(n), aj = set.kind === "ajimee";
   const blocks = groupsIn(VIEW).filter(g => g.sets.includes(n)).map(g => ({ g, title: t("mode_" + g.mode),
@@ -1018,7 +1030,8 @@ function testPage(n) {
   let h = `<p class="crumb"><a href="${L("")}">${t("crumbTop")}</a>${test ? ` › ${t("g_" + test)}` : ""} › ${esc(setLabel(n))}</p>
     <div class="tpage-head"><div>${test ? `<div class="kicker">${t("g_" + test)}</div>` : ""}<h1>${esc(setLabel(n))}</h1><p style="margin:0">${esc(setDesc(n))}</p></div>
     <div class="card"><dl class="dl">${test ? `<dt>${t("tInput")}</dt><dd>${t("m_" + test)}</dd><dt>${t("tKeys")}</dt><dd><code>${esc(EXAMPLE[test])}</code></dd>` : ""}<dt>${t("tRows")}</dt><dd>${fmt("nRows", set.rows.length)}</dd></dl></div></div>`;
-  if (!DATA.old) h += `<div class="shead" style="margin-top:24px"><span></span>${viewSw("set=" + n)}</div>`;
+  if (!DATA.old && !PRINT) h += `<div class="shead" style="margin-top:24px"><span></span>${viewSw("set=" + n)}</div>`;
+  if (PRINT && !blocks.some(b => b.main.length || b.ref.length)) return { head: h, acc: "", sig: "" };
   if (!blocks.some(b => b.main.length || b.ref.length)) return h + `<div class="card"><p style="margin:0">${t("notInView")}</p></div>`;
   const id = "t:" + n, view = SEG[id] || "graph";
   h += `<div class="card"><div class="headrow"><h2 class="in">${t("accTitle")}</h2>${segSw(id, [["graph", "graph"], ["table", "tableV"]])}</div>${legend2()}${blocks.map(b => {
@@ -1030,6 +1043,8 @@ function testPage(n) {
   const sigBlocks = blocks.filter(b => b.main.length > 1);
   if (sigBlocks.length) h += `<div class="card"><h2 class="in">${t("sigTitle2")}</h2><p class="note" style="margin:0 0 8px">${t("sigNote2")}</p>${sigBlocks.map(b => `${sigBlocks.length > 1 || b.title ? `<h3 style="margin:12px 0 6px">${b.title}</h3>` : ""}${sigMatrix(set, byFair(b.main))}`).join("")}
     <div class="legend2" style="margin-top:8px"><span><b style="color:var(--win)">${t("sigHi")}</b> ${t("sigHiL")}</span><span><b style="color:var(--vc-ink)">${t("sigLo")}</b> ${t("sigLoL")}</span><span><b>－</b> ${t("sigNoL")}</span></div></div>`;
+  if (PRINT) { const accEnd = h.indexOf('<div class="card"><h2 class="in">' + t("sigTitle2")); const head = h.slice(0, h.indexOf('<div class="card"><div class="headrow"><h2 class="in">' + t("accTitle")));
+    return { head, acc: h.slice(head.length, accEnd < 0 ? h.length : accEnd), sig: accEnd < 0 ? "" : h.slice(accEnd) }; }
   BR.sys = [...new Set(blocks.flatMap(b => byFair(b.main).concat(byFair(b.ref))))];
   h += `<div class="card" id="sents"><div class="headrow"><h2 class="in">${t("sentsTitle")}</h2>${segSw("br", [["all", "f_all"], ["bad", "f_bad"], ["diff", "f_diff"]])}<input type="search" class="search2" id="brq" placeholder="${t("search")}" value="${esc(BR.q)}"></div><div id="brbody">${sentRows(set)}</div></div>`;
   h += `<div class="pnav">${i > 0 ? `<a href="${L("set=" + encodeURIComponent(order[i - 1]))}">← ${esc(setLabel(order[i - 1]))}</a>` : "<span></span>"}${i >= 0 && i < order.length - 1 ? `<a href="${L("set=" + encodeURIComponent(order[i + 1]))}">${esc(setLabel(order[i + 1]))} →</a>` : "<span></span>"}</div>`;
@@ -1079,7 +1094,7 @@ function radar2(name, sets, peers) {
   sets.forEach((s, i) => { const [x, y] = pt(i, 100), [lx, ly] = pt(i, 118), a = Math.abs(lx - cx) < 4 ? "middle" : lx < cx ? "end" : "start";
     g += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--grid)"/><text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="${a}" class="rlabel">${esc(setLabel(s))}</text>`; });
   const best = sets.map(s => Math.max(...peers.map(p => (rowOf(p) || { values: {} }).values[s]).filter(v => v != null)));
-  g += `<polygon points="${poly(best)}" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+  if (best.every(isFinite)) g += `<polygon points="${poly(best)}" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
   g += `<polygon points="${poly(sets.map(s => r.values[s]))}" fill="${c}" fill-opacity="0.2" stroke="${c}" stroke-width="2" stroke-linejoin="round"/>`;
   sets.forEach((s, i) => { const v = r.values[s], [x, y] = pt(i, v == null ? 0 : v);
     g += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="${c}" stroke="var(--surface)" stroke-width="2"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="10" fill="transparent" class="rhit" data-tip="${esc(setLabel(s))}: ${v == null ? "—" : v.toFixed(1)}"/>`; });
@@ -1088,49 +1103,63 @@ function radar2(name, sets, peers) {
 const groupName = g => `${g.view === "live" ? t("viewLive") + "・" : ""}${t("mode_" + g.mode)}・${t("g_" + g.test)}`;
 function imePage(slug) {
   const b = Object.keys(DATA.slugs).find(k => DATA.slugs[k] === slug);
-  if (!b) return `<p>${esc(slug)}?</p>`;
-  const mine = DATA.overview.rows.filter(r => baseIme(r.name) === b), names = mine.map(r => r.name);
+  if (!b) return notFound();
+  const mine = DATA.overview.rows.filter(r => baseIme(r.name) === b);
   const sys = mine.filter(r => !isLive(r.name)).flatMap(r => Object.entries(r.systems).map(([n, s]) => DATA.sets[n].systems.find(x => x.system === s))).filter(Boolean);
   const versions = [...new Set(sys.map(s => s.version + (s.versionAdded ? "*" : "")).filter(Boolean))].join(", ");
   const ds = [...new Set(sys.map(s => (s.date || "").slice(0, 10)))].sort();
-  // Every group a mode of it is in: ranked, or shown for reference.
-  const gs = (DATA.groups || []).map(g => { const i = g.systems.findIndex(e => names.includes(e.name)), j = g.ref.findIndex(e => names.includes(e.name));
-    return i >= 0 ? { g, e: g.systems[i], i } : j >= 0 ? { g, e: g.ref[j], ref: true } : null; }).filter(Boolean);
-  const pts = gs.map(({ g, e, i, ref }) => ref ? fmt("pointRef", groupName(g), e.fair.toFixed(1))
-    : fmt("pointRank", groupName(g), e.fair.toFixed(1), i + 1, g.systems.length, i === 0 ? "" : (lang ? ", " : "、") + (e.tie ? t("tieFirst") : t("belowFirst"))));
-  const groupsHtml = gs.map(({ g, e, i, ref }) => {
-    const peers = g.systems.concat(g.ref).filter(x => x.name !== e.name).map(x => rowOf(x.name)).filter(Boolean), me = rowOf(e.name);
-    const rows = g.sets.filter(n => me.values[n] != null).map(n => {
-      const s = sysFor(e.name, n), v = me.values[n], c = ident(e.name.replace(/ \(live\)$/, "")).color;
-      return `<div class="dotrow"><a href="${g.view === "live" ? "#live/" : "#"}set=${encodeURIComponent(n)}">${esc(setLabel(n))}</a><div class="dtrack"><div class="base"></div>${peers.map(p => p.values[n]).filter(x => x != null).map(o => `<span class="o" style="left:${pct(o)}" title="${o.toFixed(1)}"></span>`).join("")}
-        ${s ? `<div class="ci" style="left:${pct(s.lo)};width:${pct(s.hi - s.lo)};background:${c}"></div>` : ""}<svg width="14" height="14" viewBox="0 0 14 14" style="left:${pct(v)}" class="dot" data-tip="${esc(setLabel(n))}: ${v.toFixed(1)}">${mark(7, 7, e.name.replace(/ \(live\)$/, ""), 5)}</svg></div><span class="bv">${v.toFixed(1)}</span></div>`; }).join("");
-    return `<div class="grp3"><h3>${esc(groupName(g))} <span>${esc(dispName(e.name))}・${ref ? fmt("refOf", e.fair.toFixed(1)) : fmt("rankOf", e.fair.toFixed(1), g.systems.length, i + 1)}</span></h3>${rows}<div class="dscale"><span></span><div><span>0</span><span>50</span><span>100</span></div><span></span></div></div>`; }).join("");
-  // Radar and misses: the Japanese tests in the Japanese-only group (ranked or reference).
-  const jg = gs.find(x => x.g.view === "normal" && x.g.mode === "jp");
-  const jaSets = jg ? jg.g.sets : [], jname = jg ? jg.e.name : null;
-  const only = [];
-  if (jg) for (const n of jaSets) {
-    const set = DATA.sets[n], me = sysFor(jname, n), others = jg.g.systems.concat(jg.g.ref).filter(x => x.name !== jname).map(x => sysFor(x.name, n)).filter(Boolean);
-    if (!me || others.length < 2) continue;
-    for (const row of set.rows) if (me.verdict[row.id] === "C" && others.every(o => GOODV(o.verdict[row.id]))) only.push({ n, meant: row.meant, out: me.out[row.id] });
+  // A unit: one mode of this input method on one kind of test, with every comparison it is in.
+  const units = [];
+  for (const live of [false, true]) for (const r of mine.filter(x => isLive(x.name) === live)) for (const test of TESTS) {
+    const sets = Object.keys(r.values).filter(n => testOfSet(n) === test);
+    if (!sets.length) continue;
+    const cmps = (DATA.groups || []).filter(g => g.test === test && g.view === (live ? "live" : "normal")).map(g => {
+      const i = g.systems.findIndex(e => e.name === r.name), j = g.ref.findIndex(e => e.name === r.name);
+      return i >= 0 ? { g, e: g.systems[i], i } : j >= 0 ? { g, e: g.ref[j], ref: true } : null; }).filter(Boolean);
+    const rowsN = sets.map(n => (sysFor(r.name, n) || {}).n || DATA.sets[n].rows.length);
+    const fair = cmps.length ? cmps[0].e.fair : sets.reduce((a, n, k) => a + r.values[n] * rowsN[k], 0) / rowsN.reduce((a, x) => a + x, 0);
+    const peers = [...new Set(cmps.flatMap(c => c.g.systems.concat(c.g.ref).map(x => x.name)).filter(x => x !== r.name))];
+    units.push({ name: r.name, live, test, sets, cmps, fair, peers });
   }
-  // Modes in no group (an English-only mode): for reference.
-  const loose = mine.filter(r => !gs.some(x => x.e.name === r.name));
+  const kindIdx = u => u.cmps.some(c => c.g.mode === "jp") ? 0 : u.cmps.length ? 1 : 2;
+  units.sort((x, y) => (x.live - y.live) || (kindIdx(x) - kindIdx(y)) || (TESTS.indexOf(x.test) - TESTS.indexOf(y.test)));
+  const viewTxt = u => t(u.live ? "viewLive" : "viewNormal");
+  const rankTxt = c => c.ref ? t("refBadge") : fmt("rankCell", c.g.systems.length, c.i + 1) + (c.i > 0 && c.e.tie ? (lang ? " (" : "（") + t("tieFirst") + (lang ? ")" : "）") : "");
+  const sumRows = units.flatMap(u => (u.cmps.length ? u.cmps : [null]).map((c, k) =>
+    `<tr${k ? ' class="cont"' : ""}><td>${k ? "" : esc(viewTxt(u))}</td><td>${k ? "" : swatch(u.name) + " " + esc(dispName(u.name))}</td><td>${k ? "" : esc(t("g_" + u.test))}</td><td class="num">${k ? "" : `<b>${u.fair.toFixed(1)}</b>`}</td><td>${c ? esc(t("mode_" + c.g.mode)) : esc(t("noCmp"))}</td><td class="num">${c ? esc(rankTxt(c)) : "—"}</td></tr>`)).join("");
+  const unitHtml = u => {
+    const c = ident(u.name.replace(/ \(live\)$/, "")).color, me = rowOf(u.name);
+    const rows = u.sets.map(n => {
+      const s = sysFor(u.name, n), v = me.values[n];
+      return `<div class="dotrow"><a href="${u.live ? "#live/" : "#"}set=${encodeURIComponent(n)}">${esc(setLabel(n))}</a><div class="dtrack"><div class="base"></div>${u.peers.map(p => (rowOf(p) || { values: {} }).values[n]).filter(x => x != null).map(o => `<span class="o" style="left:${pct(o)}" title="${o.toFixed(1)}"></span>`).join("")}
+        ${s ? `<div class="ci" style="left:${pct(s.lo)};width:${pct(s.hi - s.lo)};background:${c}"></div>` : ""}<svg width="14" height="14" viewBox="0 0 14 14" style="left:${pct(v)}" class="dot" data-tip="${esc(setLabel(n))}: ${v.toFixed(1)}">${mark(7, 7, u.name.replace(/ \(live\)$/, ""), 5)}</svg></div><span class="bv">${v.toFixed(1)}</span></div>`; }).join("");
+    const cmpTxt = u.cmps.length ? u.cmps.map(x => `${t("mode_" + x.g.mode)}${lang ? " " : ""}（${rankTxt(x)}）`).join(lang ? ", " : "、") : t("noCmp");
+    return `<div class="unit"><h3>${swatch(u.name)} ${esc(dispName(u.name))}・${esc(t("g_" + u.test))}${u.live ? `<span class="badge">${t("viewLive")}</span>` : ""}</h3>
+      <p class="meta">${t("colFair")} ${u.fair.toFixed(1)}・${esc(t("cmpWith"))}${esc(cmpTxt)}</p>
+      <div class="ubody">${u.sets.length > 2 ? radar2(u.name, u.sets, u.peers) : ""}<div class="udots">${rows}<div class="dscale"><span></span><div><span>0</span><span>50</span><span>100</span></div><span></span></div></div></div></div>`;
+  };
+  // Its own misses: Japanese tests in the Japanese-only comparison.
+  const ju = units.find(u => !u.live && u.cmps.some(c => c.g.mode === "jp"));
+  const only = [];
+  if (ju) { const jg = ju.cmps.find(c => c.g.mode === "jp").g;
+    for (const n of jg.sets) {
+      const set = DATA.sets[n], me = sysFor(ju.name, n), others = jg.systems.concat(jg.ref).filter(x => x.name !== ju.name).map(x => sysFor(x.name, n)).filter(Boolean);
+      if (!me || others.length < 2) continue;
+      for (const row of set.rows) if (me.verdict[row.id] === "C" && others.every(o => GOODV(o.verdict[row.id]))) only.push({ n, meant: row.meant, out: me.out[row.id] });
+    } }
   const pdf = `report.${slug}.${lang ? "en" : "ja"}.pdf`;
   return `${PRINT ? "" : `<p class="crumb"><a href="#">${t("crumbTop")}</a> › ${t("imesTitle")} › ${esc(b)}</p>`}
     <div class="headrow" style="margin-top:8px"><h1 style="margin:0;flex:1 1 300px">${swatch(b, 26)} ${esc(b)}</h1>${PRINT || DATA.old ? "" : `<a class="pdf" href="${pdf}">${t("imePdf")}</a>`}</div>
     ${IME_NOTES[b] ? `<p class="note">${IME_NOTES[b][lang]}</p>` : ""}
-    <div class="two"><div class="card"><h2 class="in">${t("points")}</h2><ul class="points">${pts.map(p => `<li>${esc(p)}</li>`).join("")}</ul><p class="note" style="margin:4px 0 10px">${t("pointsNote")}</p>
-      <dl class="dl"><dt>${t("version")}</dt><dd>${esc(versions || "—")}</dd><dt>${t("colEngine")}</dt><dd>${esc((ENGINE[b] || ["—", "—"])[lang])}</dd><dt>${t("colPeriod")}</dt><dd>${esc(ds.length > 1 ? ds[0] + " – " + ds[ds.length - 1].slice(5) : ds[0] || "—")}</dd></dl>
+    <div class="card"><h2 class="in">${t("sumTitle")}</h2><div class="scroll"><table class="sumt"><tr><th>${t("colView")}</th><th>${t("colMode")}</th><th>${t("colTest")}</th><th class="num">${t("colFair")}</th><th>${t("colCmp")}</th><th class="num">${t("colRank")}</th></tr>${sumRows}</table></div>
+      <dl class="dl" style="margin-top:12px"><dt>${t("version")}</dt><dd>${esc(versions || "—")}</dd><dt>${t("colEngine")}</dt><dd>${esc((ENGINE[b] || ["—", "—"])[lang])}</dd><dt>${t("colPeriod")}</dt><dd>${esc(ds.length > 1 ? ds[0] + " – " + ds[ds.length - 1].slice(5) : ds[0] || "—")}</dd></dl>
       ${versions.includes("*") ? `<p class="note" style="margin:6px 0 0">${t("verAdded2")}</p>` : ""}</div>
-      ${jaSets.length > 2 ? `<div class="card"><h2 class="in">${t("radarTitle")}</h2><div class="legend2"><span>${swatch(jname)} ${esc(dispName(jname))}</span><span><i class="ln" style="background:var(--line)"></i>${t("radarBest")}</span></div>${radar2(jname, jaSets, jg.g.systems.concat(jg.g.ref).map(x => x.name))}</div>` : ""}</div>
-    <div class="card brk"><h2 class="in">${t("scoresTitle2")}</h2><div class="legend2" style="margin-bottom:10px"><span>${swatch(b)} ${esc(b)}（${t("ciLine")}）</span><span><i style="background:var(--line);border-radius:50%;opacity:0.6"></i>${t("othersLbl")}</span></div>${groupsHtml}</div>
+    <div class="card brk"><h2 class="in">${t("scoresTitle2")}</h2><div class="legend2" style="margin-bottom:10px"><span>${swatch(b)} ${esc(b)}（${t("ciLine")}）</span><span><i style="background:var(--line);border-radius:50%;opacity:0.6"></i>${t("othersLbl")}</span><span><i class="ln" style="background:var(--line)"></i>${t("radarBest")}</span></div>${units.map(unitHtml).join("")}</div>
     ${PRINT ? "" : levels(b)}
-    ${loose.length ? `<div class="card"><h2 class="in">${t("imeExtra")}</h2><p class="note">${t("imeExtraNote")}</p><div class="scroll"><table><tr><th>${t("ime")}</th><th>${t("set")}</th><th class="num">${t("colFair")}</th><th class="num">${t("colCI")}</th></tr>${loose.flatMap(r => Object.keys(r.values).map(n => { const s = sysFor(r.name, n);
-      return `<tr><td>${esc(dispName(r.name))}</td><td>${esc(setLabel(n))}</td><td class="num">${r.values[n].toFixed(1)}</td><td class="num">${s ? s.lo.toFixed(1) + "–" + s.hi.toFixed(1) : ""}</td></tr>`; })).join("")}</table></div></div>` : ""}
-    ${only.length ? `<div class="card"><h2 class="in">${t("onlyTitle")}</h2><p class="note" style="margin:0 0 8px">${fmt("onlyNote", only.length)}</p><div class="scroll"><table><tr><th>${t("set")}</th><th>${t("meant")}</th><th>${esc(dispName(jname))}</th></tr>${only.slice(0, PRINT ? 6 : 10).map(o =>
+    ${only.length ? `<div class="card"><h2 class="in">${t("onlyTitle")}</h2><p class="note" style="margin:0 0 8px">${fmt("onlyNote", only.length)}</p><div class="scroll"><table><tr><th>${t("set")}</th><th>${t("meant")}</th><th>${esc(dispName(ju.name))}</th></tr>${only.slice(0, PRINT ? 6 : 10).map(o =>
       `<tr><td>${esc(setLabel(o.n))}</td><td>${esc(o.meant)}</td><td style="color:var(--vc-ink)">${esc(o.out)}</td></tr>`).join("")}</table></div></div>` : ""}`;
 }
+const notFound = () => `<p class="crumb"><a href="#">${t("crumbTop")}</a></p><h1>${t("notFound")}</h1><p><a href="#">${t("toTop")}</a></p>`;
 
 function screenPage() {
   const hsh = route();
@@ -1150,11 +1179,33 @@ function wireScreen() {
   wireSents();
 }
 
+// PDFs: summary (both views and conditions), full (summary, then a page per test, then how it is measured), one input method.
+function printPage() {
+  if (PMODE === "ime") return imePage(decodeURIComponent(PIME));
+  const views = ["normal", "live"].filter(v => groupsIn(v).length);
+  let h = `<h1>${t("title")}</h1><p class="lead">${t("lead1")}</p><p class="note printed">${t("generated")}: ${esc(DATA.generated || "")}. ${t("webpage")}</p>${envLine(allSystems())}`;
+  views.forEach((v, k) => { VIEW = v;
+    h += `<section class="pp${k ? "" : " first"}"><h2 class="pph">${t("byGroup")}：${t(v === "live" ? "viewLive" : "viewNormal")}</h2>${legend2()}${modeBoxes(v)}${v === "normal" && DATA.overview.rows.some(r => modeOf(r.name) === "Auto") ? `<p class="note">${t("enOnlyNote")}</p>` : ""}</section>`; });
+  h += conditions();
+  if (PMODE !== "full") return h;
+  const order = DATA.overview.sets.filter(n => (DATA.groups || []).some(g => g.sets.includes(n)));
+  for (const n of order) {
+    const inLive = groupsIn("live").some(g => g.sets.includes(n));
+    VIEW = "normal"; const a = testPage(n);
+    if (!inLive) { h += `<section class="pp">${a.head}${a.acc}${a.sig}</section>`; continue; }
+    VIEW = "live"; const b = testPage(n);
+    const tag = (k, x) => x.replace(/<h2 class="in">([^<]*)<\/h2>/, `<h2 class="in">$1：${t(k)}</h2>`);
+    h += `<section class="pp">${a.head}${tag("viewNormal", a.acc)}${tag("viewLive", b.acc.replace(legend2(), ""))}${tag("viewNormal", a.sig)}${tag("viewLive", b.sig)}</section>`;
+  }
+  VIEW = "normal";
+  return h + `<section class="pp">${howPage()}</section>`;
+}
 function render() {
   document.documentElement.lang = lang ? "en" : "ja";
   document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
   document.querySelectorAll(".toggle button[data-lang]").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.lang === "en") === (lang === 1))));
-  document.body.classList.toggle("scr", !PRINT);
+  document.body.classList.toggle("scr", true);
+  if (PRINT && !DATA.old) { document.body.classList.add("pr"); document.getElementById("page").innerHTML = printPage(); return; }
   if (!PRINT) {
     document.getElementById("page").innerHTML = screenPage();
     wireScreen(); wireExplore(); wireZoom();
