@@ -21,8 +21,7 @@
 5. A check runs on the pull request. If it fails, the message says which row
    or field is wrong.
 6. Outputs nobody has judged yet are judged by the maintainers, which can
-   take a few days. Your result then appears on the results page as
-   **community**.
+   take a few days. Your result then appears on the results page.
 
 One input method, one Windows build and one learning setting per run.
 

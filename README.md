@@ -28,10 +28,10 @@ input method can be measured.
 
 Input modes are split into three kinds and compared only within the same
 kind; groups are not added together. Results with live conversion on are
-shown apart from normal input.
+shown apart from standard input.
 
 - **Japanese-only modes**: Japanese (romaji typed without separators). Input methods without such a mode are shown for reference.
-- **Modes for Japanese and English together**: Japanese, Japanese with English words (spaces around them, -SP, or run together, -RUN), and English.
+- **Mixed Japanese–English modes**: Japanese, Japanese with English words (spaces around them, -SP, or run together, -RUN), and English.
 - **English-only modes**: English. With nothing to compare with, shown on that input method's page for reference.
 
 ## Sets
@@ -132,11 +132,14 @@ python tools\bench.py score results\<run>
 `tools/site.py` builds the [results page](https://capitata-dev.github.io/ime-benchmark-system/) (GitHub Pages, Japanese and
 English) on every push:
 
-- ranks per kind of mode and group, normal input and live conversion apart,
-  with 95% intervals and whether each is different from the first
-- a page per test: accuracy, the McNemar test, every sentence's outputs
-- a page per input method: every mode's results, scores per test, rows only
-  it got wrong
+- results for standard input and for live conversion, each on its own page:
+  accuracy per kind of mode and group, with 95% intervals and whether each is
+  different from the first
+- a page per input method: where it was measured and its rank, accuracy per
+  test against the others, sentences only it got wrong
+- a page per test: accuracy, every sentence's outputs, the McNemar test
+- the method and conditions (versions, conversion engines, dates), and
+  further analysis
 
 `--pdf` also writes A4 portrait PDFs with Chrome or Edge, each with when and
 where the results were measured:
@@ -159,15 +162,10 @@ GitHub Actions checks it (every row once, the set's hash, the metadata, a
 released build of the app, no file changed after measuring, each row typed in
 the time its keys take) and scores it from the raw outputs; scores in a
 submission are never used.
-Maintainers judge new outputs and add them to `labels.tsv`. The results page
-marks **verified** the maintainers' runs and runs whose sample of rows the
-maintainers measured again with the same version and got the same outputs;
-others are **community**.
+Maintainers judge new outputs and add them to `labels.tsv`.
 
 ## Planned
 
-- Every input method on cycle 3, with learning and cloud features off as the
-  main condition.
 - The effort to fix a result, as the extra keys it takes.
 - Live conversion as shown while typing.
 
@@ -204,7 +202,6 @@ keeps its own license:
 
 The logo lettering uses [851ゴチカクット](https://pm85122.onamae.jp/851Gkktt.html)
 (試) and [f.k 機械彫刻](https://font.kim/) (IME精度測定), converted to outlines.
-The results page uses the Digital Agency Design System.
 
 IME Benchmark system is made by [Capitata](https://capitata.dev).
 
