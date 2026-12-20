@@ -1,0 +1,99 @@
+{
+  "measured_by": "maintainer (verified)",
+  "sets_sha256": {
+    "ajimee": "c2fb8949947d44270ab693e36b738ba95e9a4c845d9911bfd4be1a8fcc4a5bbb",
+    "mozc": "038bb5ac3c29c0e23c9bceab873365a53bbf7b920a54b241d9fa8d8747a1acb0",
+    "c3_jaA": "b17593000667cc79f6e2873b35e320d8479763d1ca5080c783725837be65d441",
+    "c3_jaB": "38c01145f33d3694dd53f7bf755a96352c49ddab61ae3a844a3a64d67f7311e3",
+    "c3_jaC": "c22f04d8f73a95d200c007886c8126898f48628b8192a3e5700bcfc84ddbece1",
+    "c3_jactx": "3d6f59f7bdd374e1e16a9bea81d12b1157f96866fa89cefab1685d6e5b16565b",
+    "c3_jaslip": "5d981a9d85f46f2fd3e40e9402247f3681ecde08995dcdacda9b6fc023171aec",
+    "c3_postsja": "cabed8c57b2b26cc9dbf51e6ec69bc3b9d3002c3ea4d16e40be1b4655604c211",
+    "c3_postsjaslip": "1198f40c5188eddc46ba47bcb76484316b4ac5bcdccc993083f5e0391b53c0d9"
+  },
+  "done": [
+    "mozkeylive/ajimee",
+    "mozkeylive/mozc",
+    "mozkeylive/c3_jaA",
+    "mozkeylive/c3_jaB",
+    "mozkeylive/c3_jaC",
+    "mozkeylive/c3_jactx",
+    "mozkeylive/c3_jaslip",
+    "mozkeylive/c3_postsja",
+    "mozkeylive/c3_postsjaslip",
+    "sweetlive/ajimee",
+    "sweetlive/mozc",
+    "sweetlive/c3_jaA",
+    "sweetlive/c3_jaB",
+    "sweetlive/c3_jaC",
+    "sweetlive/c3_jactx",
+    "sweetlive/c3_jaslip",
+    "sweetlive/c3_postsja",
+    "sweetlive/c3_postsjaslip",
+    "shuntilive/ajimee",
+    "shuntilive/mozc",
+    "shuntilive/c3_jaA",
+    "shuntilive/c3_jaB",
+    "shuntilive/c3_jaC",
+    "shuntilive/c3_jactx",
+    "shuntilive/c3_jaslip",
+    "shuntilive/c3_postsja",
+    "shuntilive/c3_postsjaslip",
+    "bekilive/ajimee",
+    "bekilive/mozc",
+    "bekilive/c3_jaA",
+    "bekilive/c3_jaB",
+    "bekilive/c3_jaC",
+    "bekilive/c3_jactx",
+    "bekilive/c3_jaslip",
+    "bekilive/c3_postsja",
+    "bekilive/c3_postsjaslip",
+    "meltypelive/ajimee",
+    "meltypelive/mozc",
+    "meltypelive/c3_jaA",
+    "meltypelive/c3_jaB",
+    "meltypelive/c3_jaC",
+    "meltypelive/c3_jactx",
+    "meltypelive/c3_jaslip",
+    "meltypelive/c3_postsja",
+    "meltypelive/c3_postsjaslip"
+  ],
+  "kind": "real-ime",
+  "windows": "Windows 11 Pro 26H2 build 26300.10251",
+  "learning": "off",
+  "group": "dev",
+  "note": "cycle 3 on ImeBench v0.4.0: live conversion on in each input method's own settings (Mozkey Zenz live correction at its value as installed)",
+  "skipped": [],
+  "date": "2026-12-19 10:26",
+  "imes": {
+    "mozkeylive": {
+      "product_version": "101.3.0",
+      "modified": "2026-12-09T13:21:34",
+      "dll": "C:\\Program Files (x86)\\Mozc\\mozc_tip64.dll",
+      "version": "101.3.0.0"
+    },
+    "sweetlive": {
+      "product_version": "2.2.0",
+      "modified": "2026-12-13T11:08:32",
+      "dll": "C:\\Program Files\\SweetIME\\x64\\sweet_tsf.dll",
+      "version": ""
+    },
+    "shuntilive": {
+      "modified": "2026-12-11T02:24:26",
+      "dll": "C:\\Program Files\\shunti IME\\shunti_ime_x64.dll",
+      "version": "0.8.5"
+    },
+    "bekilive": {
+      "modified": "2026-12-13T08:54:38",
+      "dll": "C:\\Program Files\\Beki IME\\x64\\bekiime.dll",
+      "version": "0.81.0.1384"
+    },
+    "meltypelive": {
+      "product_version": "1.8.0",
+      "modified": "2026-12-07T18:15:32",
+      "dll": "C:\\Program Files\\Meltype\\tip\\x64\\MeltypeTip.dll",
+      "version": "1.0.0"
+    }
+  },
+  "harness": "ImeBench 64f2adbee8f2"
+}

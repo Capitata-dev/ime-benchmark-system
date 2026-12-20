@@ -1,0 +1,31 @@
+{
+  "measured_by": "maintainer (verified)",
+  "learning": "off",
+  "note": "check: Sweet IME 2.2.0 English tests in its Japanese mode, live conversion off",
+  "imes": {
+    "sweeten": {
+      "version": "",
+      "modified": "2026-12-13T11:08:32",
+      "product_version": "2.2.0",
+      "dll": "C:\\Program Files\\SweetIME\\x64\\sweet_tsf.dll"
+    }
+  },
+  "group": "dev",
+  "harness": "ImeBench 64f2adbee8f2",
+  "skipped": [],
+  "done": [
+    "sweeten/c3_en",
+    "sweeten/c3_enslip",
+    "sweeten/c3_postsen",
+    "sweeten/c3_postsenslip"
+  ],
+  "windows": "Windows 11 Pro 26H2 build 26300.10251",
+  "sets_sha256": {
+    "c3_en": "eeaf1785418986305d89f36d74a0767da03cfd1d7130d8d9acb25ad00683ffbb",
+    "c3_enslip": "0bef9872fd132c498ebaa11a5b35e78212e01ddf8a309d2e94fb3901efa538b4",
+    "c3_postsen": "b76ef58370c1a41ebb73555dfc4136ee040f90c5b57ce4fcd6d187cac7ab4444",
+    "c3_postsenslip": "7d2d3a986c459c9961a5c40db0d71a5e421d8442437290b0eaeea6b438e0619d"
+  },
+  "kind": "real-ime",
+  "date": "2026-12-20 08:45"
+}

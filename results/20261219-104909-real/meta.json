@@ -1,0 +1,55 @@
+{
+  "measured_by": "maintainer (verified)",
+  "group": "dev",
+  "note": "check, not published: TEKITO 1.2.0 Mix on the Japanese and English tests",
+  "kind": "real-ime",
+  "skipped": [],
+  "imes": {
+    "tekitomix": {
+      "version": "",
+      "dll": "C:\\Program Files\\TEKITO\\Tekito.Tsf.dll",
+      "product_version": "1.2.0",
+      "modified": "2026-12-12T00:58:58"
+    },
+    "tekitomixen": {
+      "version": "",
+      "dll": "C:\\Program Files\\TEKITO\\Tekito.Tsf.dll",
+      "product_version": "1.2.0",
+      "modified": "2026-12-12T00:58:58"
+    }
+  },
+  "sets_sha256": {
+    "ajimee": "c2fb8949947d44270ab693e36b738ba95e9a4c845d9911bfd4be1a8fcc4a5bbb",
+    "mozc": "038bb5ac3c29c0e23c9bceab873365a53bbf7b920a54b241d9fa8d8747a1acb0",
+    "c3_jaA": "b17593000667cc79f6e2873b35e320d8479763d1ca5080c783725837be65d441",
+    "c3_jaB": "38c01145f33d3694dd53f7bf755a96352c49ddab61ae3a844a3a64d67f7311e3",
+    "c3_jaC": "c22f04d8f73a95d200c007886c8126898f48628b8192a3e5700bcfc84ddbece1",
+    "c3_jactx": "3d6f59f7bdd374e1e16a9bea81d12b1157f96866fa89cefab1685d6e5b16565b",
+    "c3_jaslip": "5d981a9d85f46f2fd3e40e9402247f3681ecde08995dcdacda9b6fc023171aec",
+    "c3_postsja": "cabed8c57b2b26cc9dbf51e6ec69bc3b9d3002c3ea4d16e40be1b4655604c211",
+    "c3_postsjaslip": "1198f40c5188eddc46ba47bcb76484316b4ac5bcdccc993083f5e0391b53c0d9",
+    "c3_en": "eeaf1785418986305d89f36d74a0767da03cfd1d7130d8d9acb25ad00683ffbb",
+    "c3_enslip": "0bef9872fd132c498ebaa11a5b35e78212e01ddf8a309d2e94fb3901efa538b4",
+    "c3_postsen": "b76ef58370c1a41ebb73555dfc4136ee040f90c5b57ce4fcd6d187cac7ab4444",
+    "c3_postsenslip": "7d2d3a986c459c9961a5c40db0d71a5e421d8442437290b0eaeea6b438e0619d"
+  },
+  "learning": "off",
+  "date": "2026-12-19 12:21",
+  "harness": "ImeBench 64f2adbee8f2",
+  "done": [
+    "tekitomix/ajimee",
+    "tekitomix/mozc",
+    "tekitomix/c3_jaA",
+    "tekitomix/c3_jaB",
+    "tekitomix/c3_jaC",
+    "tekitomix/c3_jactx",
+    "tekitomix/c3_jaslip",
+    "tekitomix/c3_postsja",
+    "tekitomix/c3_postsjaslip",
+    "tekitomixen/c3_en",
+    "tekitomixen/c3_enslip",
+    "tekitomixen/c3_postsen",
+    "tekitomixen/c3_postsenslip"
+  ],
+  "windows": "Windows 11 Pro 26H2 build 26300.10251"
+}
