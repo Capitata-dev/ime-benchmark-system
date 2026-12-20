@@ -309,18 +309,31 @@ body.scr #printonly, body:not(.scr) #page { display: none; }
 
 /* PDFs: the screen pages, A4 portrait, without controls. */
 @media print {
-  body.pr .card.brk, body.pr .card:has(.kind), body.pr .card:has(.unit) { break-inside: auto; } body.pr .kl, body.pr .kind > p, body.pr .unit h3, body.pr h2 { break-after: avoid; }
-  body.pr .radar2 .rlabel { font-size: 21px; } body.pr footer { break-inside: avoid; } body.pr .card { padding: 14px 16px; } body.pr .kind { padding: 10px; }
+  @page { margin: 8mm 9mm; }
+  body.pr header { border-bottom-width: 2px; } body.pr header .top { padding: 0 0 3px; } body.pr .brand .icon { width: 24px; height: 24px; } body.pr .brand .wordmark { height: 24px; width: auto; }
+  body.pr #page, body.pr footer { zoom: 0.72; } body.pr .pp.sumv { zoom: 1.15; }
+  body.pr footer { padding: 6px 0 0; break-inside: avoid; }
   body.pr .seg, body.pr .tchips, body.pr .crumb, body.pr .pnav, body.pr .viewsw, body.pr #sents, body.pr .tip { display: none !important; }
   body.pr .pp { break-before: page; } body.pr .pp.first { break-before: auto; }
-  body.pr .gcard, body.pr .unit, body.pr .card:not(.brk), body.pr .kind > p, body.pr tr { break-inside: avoid; }
-  body.pr .ggrid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; }
-  body.pr .card { margin: 10px 0; } body.pr h1 { margin: 6px 0 4px; }
-  body.pr .pph { font-size: 20px; margin: 0 0 8px; }
-  body.pr .ubody { grid-template-columns: 190px minmax(0, 1fr); gap: 10px; } body.pr .ubody .radar2 svg { max-width: 190px; }
-  body.pr .printed { margin: 0 0 6px; }
-  body.pr .brow { min-height: 16px; line-height: 1.15; } body.pr .btrack { height: 11px; } body.pr .btrack i.ci { top: 4.5px; } body.pr .btrack i.cl { top: 1px; height: 9px; } body.pr .card { padding: 10px 14px; margin: 8px 0; } body.pr .bars { gap: 1px; } body.pr .card h3 { margin: 8px 0 3px !important; } body.pr .refhead { margin: 4px 0 2px; padding-top: 3px; }
-  body.pr .tpage-head { margin-bottom: 0; } body.pr .tpage-head h1 { margin: 0; } body.pr .tpage-head .card { margin: 6px 0; padding: 8px 14px; } body.pr .legend2 { margin: 2px 0 4px; }
+  body.pr .pp.tp { break-before: auto; break-inside: avoid; padding-top: 10px; } body.pr .howp + .pp.tp { break-before: page; } body.pr .howp .crumb { display: none; } body.pr .howp h1 { font-size: 20px; }
+  body.pr table.sigm td, body.pr table.sigm th { padding: 1px 4px; line-height: 1.25; } body.pr table.sigm th svg { display: none; }
+  body.pr .acc2 .brow > div:first-child { white-space: nowrap; } body.pr .acc2 .brow { grid-template-columns: 200px minmax(0, 1fr) 40px; } body.pr .acc2 .tie { font-size: 11px; padding: 0 4px; } body.pr code { font-size: 13px; }
+  body.pr footer { padding: 4px 0 0; font-size: 12px; } body.pr footer .madeby { padding-top: 4px; font-size: 12px; } body.pr footer .madeby img { height: 16px; }
+  body.pr .acc2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: start; } body.pr .acc2 > .card { margin: 6px 0; } body.pr .acc2 .legend2 { flex-wrap: wrap; }
+  body.pr .gcard, body.pr .unit, body.pr .kind, body.pr .card:not(.brk), body.pr tr { break-inside: avoid; }
+  body.pr .card.brk { break-inside: auto; } body.pr h2, body.pr .unit h3 { break-after: avoid; }
+  body.pr h1 { font-size: 26px; margin: 4px 0 2px; } body.pr .lead { margin: 0 0 2px; } body.pr .printed { margin: 0 0 2px; }
+  body.pr .pph { font-size: 20px; margin: 4px 0 4px; } body.pr h2 { margin: 6px 0 4px; }
+  body.pr .card { padding: 10px 14px; margin: 6px 0; } body.pr .card h2.in { margin: 0 0 4px; } body.pr .card h3 { margin: 6px 0 2px !important; }
+  body.pr .kind { padding: 8px 10px; margin: 6px 0; } body.pr .kind > .kl { margin-bottom: 2px; } body.pr .kind > p { margin: 0 0 6px !important; }
+  body.pr .ggrid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 8px; } body.pr .gcard { padding: 10px 12px; }
+  body.pr .brow { min-height: 17px; line-height: 1.15; } body.pr .bars { gap: 1px; } body.pr .refhead { margin: 3px 0 2px; padding-top: 3px; }
+  body.pr .btrack { height: 11px; } body.pr .btrack i.ci { top: 4.5px; } body.pr .btrack i.cl { top: 1px; height: 9px; }
+  body.pr .legend2 { margin: 2px 0 4px; } body.pr .meta { line-height: 1.4; }
+  body.pr .tpage-head { margin: 0; gap: 12px; } body.pr .tpage-head h1 { margin: 0; } body.pr .tpage-head .card { margin: 4px 0; padding: 6px 12px; }
+  body.pr .unit { padding: 8px 0; border-top: 1px solid var(--grid); } body.pr .unit h3 { font-size: 15px; }
+  body.pr .ubody { grid-template-columns: 150px minmax(0, 1fr); gap: 16px; } body.pr .ubody .radar2 svg { max-width: 150px; } body.pr .udots { max-width: 760px; } body.pr .radar2 .rlabel { font-size: 24px; }
+  body.pr .dotrow { min-height: 17px; } body.pr .unit .meta { margin: 0 0 2px; } body.pr table td, body.pr table th { padding-top: 3px; padding-bottom: 3px; }
 }
 </style>
 </head>
@@ -1154,7 +1167,7 @@ function imePage(slug) {
     <div class="card"><h2 class="in">${t("sumTitle")}</h2><div class="scroll"><table class="sumt"><tr><th>${t("colView")}</th><th>${t("colMode")}</th><th>${t("colTest")}</th><th class="num">${t("colFair")}</th><th>${t("colCmp")}</th><th class="num">${t("colRank")}</th></tr>${sumRows}</table></div>
       <dl class="dl" style="margin-top:12px"><dt>${t("version")}</dt><dd>${esc(versions || "—")}</dd><dt>${t("colEngine")}</dt><dd>${esc((ENGINE[b] || ["—", "—"])[lang])}</dd><dt>${t("colPeriod")}</dt><dd>${esc(ds.length > 1 ? ds[0] + " – " + ds[ds.length - 1].slice(5) : ds[0] || "—")}</dd></dl>
       ${versions.includes("*") ? `<p class="note" style="margin:6px 0 0">${t("verAdded2")}</p>` : ""}</div>
-    <div class="card brk"><h2 class="in">${t("scoresTitle2")}</h2><div class="legend2" style="margin-bottom:10px"><span>${swatch(b)} ${esc(b)}（${t("ciLine")}）</span><span><i style="background:var(--line);border-radius:50%;opacity:0.6"></i>${t("othersLbl")}</span><span><i class="ln" style="background:var(--line)"></i>${t("radarBest")}</span></div>${units.map(unitHtml).join("")}</div>
+    <div class="card brk"><h2 class="in">${t("scoresTitle2")}</h2><div class="legend2" style="margin-bottom:10px"><span>${swatch(b)} ${esc(b)}（${t("ciLine")}）</span><span><i style="background:var(--line);border-radius:50%;opacity:0.6"></i>${t("othersLbl")}</span><span><i class="ln" style="background:var(--line)"></i>${t("radarBest")}</span></div><div class="units">${units.map(unitHtml).join("")}</div></div>
     ${PRINT ? "" : levels(b)}
     ${only.length ? `<div class="card"><h2 class="in">${t("onlyTitle")}</h2><p class="note" style="margin:0 0 8px">${fmt("onlyNote", only.length)}</p><div class="scroll"><table><tr><th>${t("set")}</th><th>${t("meant")}</th><th>${esc(dispName(ju.name))}</th></tr>${only.slice(0, PRINT ? 6 : 10).map(o =>
       `<tr><td>${esc(setLabel(o.n))}</td><td>${esc(o.meant)}</td><td style="color:var(--vc-ink)">${esc(o.out)}</td></tr>`).join("")}</table></div></div>` : ""}`;
@@ -1185,20 +1198,21 @@ function printPage() {
   const views = ["normal", "live"].filter(v => groupsIn(v).length);
   let h = `<h1>${t("title")}</h1><p class="lead">${t("lead1")}</p><p class="note printed">${t("generated")}: ${esc(DATA.generated || "")}. ${t("webpage")}</p>${envLine(allSystems())}`;
   views.forEach((v, k) => { VIEW = v;
-    h += `<section class="pp${k ? "" : " first"}"><h2 class="pph">${t("byGroup")}：${t(v === "live" ? "viewLive" : "viewNormal")}</h2>${legend2()}${modeBoxes(v)}${v === "normal" && DATA.overview.rows.some(r => modeOf(r.name) === "Auto") ? `<p class="note">${t("enOnlyNote")}</p>` : ""}</section>`; });
+    h += `<section class="pp sumv${k ? "" : " first"}"><h2 class="pph">${t("byGroup")}：${t(v === "live" ? "viewLive" : "viewNormal")}</h2>${legend2()}${modeBoxes(v)}${v === "normal" && DATA.overview.rows.some(r => modeOf(r.name) === "Auto") ? `<p class="note">${t("enOnlyNote")}</p>` : ""}</section>`; });
   h += conditions();
   if (PMODE !== "full") return h;
+  h += `<div class="pp tp howp">${howPage()}</div>`;
   const order = DATA.overview.sets.filter(n => (DATA.groups || []).some(g => g.sets.includes(n)));
   for (const n of order) {
     const inLive = groupsIn("live").some(g => g.sets.includes(n));
     VIEW = "normal"; const a = testPage(n);
-    if (!inLive) { h += `<section class="pp">${a.head}${a.acc}${a.sig}</section>`; continue; }
+    if (!inLive) { h += `<section class="pp tp">${a.head}${a.acc}${a.sig}</section>`; continue; }
     VIEW = "live"; const b = testPage(n);
     const tag = (k, x) => x.replace(/<h2 class="in">([^<]*)<\/h2>/, `<h2 class="in">$1：${t(k)}</h2>`);
-    h += `<section class="pp">${a.head}${tag("viewNormal", a.acc)}${tag("viewLive", b.acc.replace(legend2(), ""))}${tag("viewNormal", a.sig)}${tag("viewLive", b.sig)}</section>`;
+    h += `<section class="pp tp">${a.head}<div class="acc2">${tag("viewNormal", a.acc)}${tag("viewLive", b.acc.replace(legend2(), ""))}</div>${tag("viewNormal", a.sig)}${tag("viewLive", b.sig)}</section>`;
   }
   VIEW = "normal";
-  return h + `<section class="pp">${howPage()}</section>`;
+  return h;
 }
 function render() {
   document.documentElement.lang = lang ? "en" : "ja";
