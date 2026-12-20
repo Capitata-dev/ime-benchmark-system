@@ -43,7 +43,7 @@ one slip per sentence.
 |---|---|---|
 | JA-A / JA-B / JA-C | Japanese with little / some / much ambiguity (names, terms, numbers) | 300 / 298 / 298 |
 | JA-SLIP | sentences from JA-A to C with one slip | 300 |
-| JA-CTX | Japanese only the sentence before decides; that sentence is put in the box first | 200 |
+| JA-CTX | Japanese only the sentence before decides; that sentence is put in the box first (reaches the input method from runner v0.4.0) | 200 |
 | POST-JA / POST-JA-SLIP | tweet-like posts (right / up to one slip a sentence) | 100 posts (203 sentences) each |
 | MIX-A / MIX-B / MIX-C | with English, little / some / much ambiguity (product names, abbreviations) | 148 / 147 / 150 |
 | MIX-SLIP | with English and one slip (half in the Japanese, half in an English word) | 296 |
@@ -78,6 +78,8 @@ names (`JUDGE.md`):
 - **A**: same words, other notation (kanji/kana, okurigana, width, case)
 - **B**: other words that still read naturally (read on its own unless the set gives context)
 - **C**: an error a reader would notice (including a wrong proper noun or number)
+
+How a number is written (kanji or digits, thousands separators) is evened out before judging: 三月十五日 and 3月15日 are an exact match.
 
 Each (meant text, output) pair is judged once and published in `labels.tsv`.
 Claude Opus 5.5 and Claude Sonnet 5.5 agreed on 98.5% of 200 outputs (Cohen's

@@ -138,6 +138,40 @@ def norm(text: str) -> str:
     return re.sub(r"\s+", "", unicodedata.normalize("NFKC", text)).lower()
 
 
+KANJI_DIGIT = {"〇": 0, "零": 0, "一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9}
+KANJI_TEN = {"十": 10, "百": 100, "千": 1000}
+KANJI_MAN = {"万": 10**4, "億": 10**8, "兆": 10**12}
+NUMBER_RUN = re.compile(r"[〇零一二三四五六七八九十百千万億兆0-9]+")
+
+
+def kanji_number(run: str) -> int:
+    if all(c in KANJI_DIGIT or c.isdigit() for c in run):
+        return int("".join(str(KANJI_DIGIT.get(c, c)) for c in run))
+    total = section = cur = 0
+    digits = ""
+    for c in run:
+        if c.isdigit():
+            digits += c
+            continue
+        if digits:
+            cur, digits = int(digits), ""
+        if c in KANJI_DIGIT:
+            cur = KANJI_DIGIT[c]
+        elif c in KANJI_TEN:
+            section += (cur or 1) * KANJI_TEN[c]
+            cur = 0
+        else:
+            total += (section + cur) * KANJI_MAN[c]
+            section = cur = 0
+    return total + section + int(digits or cur)
+
+
+def same(text: str) -> str:
+    """norm, and numbers count the same however they are written (三月十五日 = 3月15日, 1,200 = 1200)."""
+    t = re.sub(r"(?<=\d),(?=\d{3})", "", norm(text))
+    return NUMBER_RUN.sub(lambda m: m.group(0) if m.group(0).isdigit() else str(kanji_number(m.group(0))), t)
+
+
 def labels_path(group: str) -> Path:
     return group_dir(group) / f"labels.tsv{gz(group)}"
 
@@ -169,12 +203,30 @@ def places(want: str, got: str) -> int:
     return sum(1 for op in ops if op[0] != "equal")
 
 
+CLOSERS = ")」』】]}〉》"
+
+
+def drop_auto_closers(got: str, meant: str) -> str:
+    """Closing brackets beyond those in the meant text, from the end: an input
+    method that closes a bracket when it is opened leaves one more when the
+    typed keys close it too (or when the meant text leaves it open)."""
+    g, m = norm(got), norm(meant)
+    for c in CLOSERS:
+        extra = g.count(c) - m.count(c)
+        while extra > 0:
+            i = g.rindex(c)
+            g = g[:i] + g[i + 1:]
+            extra -= 1
+    return g
+
+
 def verdict(row: dict, got: str, labels: dict) -> str:
     """exact, A, B, C, or ? (not judged yet)."""
-    g = norm(got)
-    if any(norm(f) == g for f in row["forms"]):
+    g = drop_auto_closers(got, row["meant"])
+    if any(same(f) == same(g) for f in row["forms"]):
         return "exact"
-    return labels.get((norm(row["meant"]), g), "?")
+    m = norm(row["meant"])
+    return labels.get((m, g)) or labels.get((m, norm(got)), "?")
 
 
 def score_sentences(rows, texts, labels) -> tuple[dict, dict]:
@@ -189,8 +241,9 @@ def score_sentences(rows, texts, labels) -> tuple[dict, dict]:
         v = verdict(row, got, labels)
         c[v] += 1
         per_row[f"{row['source']}:{row['id']}"] = v
-        best = min((norm(f) for f in row["forms"]), key=lambda f: distance(norm(got), f))
-        errors += distance(norm(got), best)
+        g = same(drop_auto_closers(got, row["meant"]))
+        best = min((same(f) for f in row["forms"]), key=lambda f: distance(g, f))
+        errors += distance(g, best)
         chars += len(best)
     n = sum(c[k] for k in ("exact", "A", "B", "C", "?"))
     s = {"n": n, "exact": c["exact"], "fair": c["exact"] + c["A"], "lenient": c["exact"] + c["A"] + c["B"],
@@ -211,7 +264,7 @@ def score_posts(rows, texts, labels) -> tuple[dict, dict]:
             got = texts.get((row["source"], row["id"]), "")
             v = verdict(row, got, labels)
             per_row[f"{row['source']}:{row['id']}"] = v
-            p = places(norm(row["meant"]), norm(got))
+            p = places(same(row["meant"]), same(drop_auto_closers(got, row["meant"])))
             raw_places += p
             if v not in ("exact", "A"):
                 fair_places += p
@@ -221,8 +274,8 @@ def score_posts(rows, texts, labels) -> tuple[dict, dict]:
             pending += v == "?"
         right += ok_all
         right_exact += exact_all
-        want = norm("".join(r["meant"] for r in parts))
-        got = norm("".join(texts.get((r["source"], r["id"]), "") for r in parts))
+        want = same("".join(r["meant"] for r in parts))
+        got = same(drop_auto_closers("".join(texts.get((r["source"], r["id"]), "") for r in parts), "".join(r["meant"] for r in parts)))
         errors += distance(want, got)
         chars += len(want)
     s = {"n": n, "exact": right_exact, "fair": right, "places": fair_places / max(n, 1),
