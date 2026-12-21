@@ -26,13 +26,13 @@ its own text box, commits as the mode needs (Space then Enter, or Enter), and
 records the text. It reads only which input method is in use, so any TSF
 input method can be measured.
 
-Input modes are split into three kinds and compared only within the same
-kind; groups are not added together. Results with live conversion on are
-shown apart from standard input.
+Tests are split into three kinds, each compared among the input methods
+that can type it; kinds are not added together. Results with live conversion
+on are shown apart from standard input.
 
-- **Japanese-only modes**: Japanese (romaji typed without separators). Input methods without such a mode are shown for reference.
-- **Mixed Japanese–English modes**: Japanese, Japanese with English words (spaces around them, -SP, or run together, -RUN), and English.
-- **English-only modes**: English. With nothing to compare with, shown on that input method's page for reference.
+- **Japanese**: romaji typed without separators.
+- **Japanese with English words**: spaces around the words (-SP) or run together (-RUN). Only input methods that type the words in English without switching.
+- **English sentences**: English typed as it is.
 
 ## Sets
 

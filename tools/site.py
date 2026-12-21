@@ -29,25 +29,32 @@ NAMES = {
     "sweetlive": "Sweet IME (live)", "mozkeylive": "Mozkey (live)",
     # The same modes measured in a later run on the English tests.
     "tekitomixen": "TEKITO Mix", "sweeten": "Sweet IME",
+    # Mixed English typed in one mode, where the Japanese run had a switch key.
+    "shuntimix": "shunti IME", "shuntimixlive": "shunti IME (live)", "tekitomixlive": "TEKITO Mix (live)",
 }
 GOOD = {"exact", "A"}
 HIDDEN: set[str] = set()
 OWN_PAGE_ONLY: dict[str, str] = {}
 # Each mode of an input method is its own row (TEKITO, TEKITO Mix, TEKITO Auto).
 OVERVIEW_AS: dict[str, str] = {}
-# Modes are compared only with modes of the same kind: Japanese only, or
-# Japanese and English together. Input methods without a Japanese-only mode
-# are shown in that group for reference, unranked. English-only modes
-# (TEKITO Auto) have nothing to be compared with.
-JP_ONLY = ["TEKITO", "Microsoft IME", "Google 日本語入力", "Copilot Keyboard", "Mozc", "Mozkey", "Beki IME", "shunti IME"]
-JP_REF = ["Meltype", "Sweet IME"]
-MIXED = ["TEKITO Mix", "Meltype", "Sweet IME"]
-MODE_GROUPS = [  # (view, mode, test, members, reference)
-    ("normal", "jp", "ja", JP_ONLY, JP_REF),
-    ("normal", "mm", "ja", MIXED, []), ("normal", "mm", "mix", MIXED, []),
-    ("normal", "mm", "mixrun", MIXED, []), ("normal", "mm", "en", MIXED, []),
-    ("live", "jp", "ja", [n + " (live)" for n in JP_ONLY], [n + " (live)" for n in JP_REF]),
-    ("live", "mm", "ja", [n + " (live)" for n in MIXED], []),
+# Each test is compared among the input methods that can do it: Japanese
+# among all that type Japanese (TEKITO in its Japanese mode); Japanese with
+# English words among those that type the words in English without switching;
+# English sentences among those that type them as they are. A mode of TEKITO
+# outside these (TEKITO Mix on Japanese, TEKITO Auto) is on its own page only.
+JAPANESE = ["TEKITO", "Microsoft IME", "Google 日本語入力", "Copilot Keyboard", "Mozc", "Mozkey", "Beki IME", "shunti IME", "Meltype", "Sweet IME"]
+# Mozkey, as installed, puts only the words in its English spelling dictionary
+# in English: its mixed results are on its own page only.
+MIXED = ["TEKITO Mix", "Meltype", "Sweet IME", "shunti IME"]
+ENGLISH = ["TEKITO Mix", "Meltype"]
+live = lambda names: [n + " (live)" for n in names]
+MODE_GROUPS = [  # (view, family, test, members, reference)
+    ("normal", "jp", "ja", JAPANESE, []),
+    ("normal", "mm", "mix", MIXED, []), ("normal", "mm", "mixrun", MIXED, []),
+    ("normal", "en", "en", ENGLISH, []),
+    ("live", "jp", "ja", live(JAPANESE), []),
+    ("live", "mm", "mix", live(MIXED), []), ("live", "mm", "mixrun", live(MIXED), []),
+    ("live", "en", "en", live(ENGLISH), []),
 ]
 OVERVIEW_ORDER = ["tekito", "tekitomix", "tekitoauto"]
 

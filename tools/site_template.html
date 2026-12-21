@@ -52,6 +52,23 @@ header .right { margin-left: auto; display: flex; align-items: center; gap: 8px;
 .repo:hover { background: var(--side); border-color: var(--line-2); text-decoration: none; }
 .repo .rt { min-width: 0; font-family: "M PLUS 1 Code", monospace; font-size: 14px; overflow-wrap: anywhere; }
 .repo .ra { margin-left: auto; color: var(--ink-3); font-size: 18px; }
+.ask { display: flex; align-items: center; gap: 14px; margin: 20px 0 0; padding: 14px 18px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--side); color: var(--ink); }
+.ask:hover { border-color: var(--ink-3); text-decoration: none; }
+.ask b { display: block; font-size: 15px; }
+.ask span { display: block; color: var(--ink-2); font-size: 13px; }
+.ask .ra { margin-left: auto; color: var(--ink-3); font-size: 18px; }
+pre.aig { max-height: 260px; overflow: auto; margin: 0; padding: 12px 14px; border-radius: 8px; background: var(--side); font-family: "M PLUS 1 Code", monospace; line-height: 1.6; word-break: normal; overflow-wrap: anywhere; }
+.picks { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 640px) { .picks { grid-template-columns: 1fr; } }
+.pick { display: block; padding: 16px 18px; border: 1px solid var(--line-2); border-radius: 10px; color: var(--ink); }
+.pick:hover { background: var(--side); text-decoration: none; }
+.pick.on { border: 2px solid var(--key); padding: 15px 17px; background: var(--key-bg); }
+.pick b { display: block; font-size: 15px; } .pick span { display: block; margin-top: 2px; color: var(--ink-2); font-size: 13px; }
+details.aid summary { cursor: pointer; font-size: 14px; } details.aid pre { margin-top: 12px; }
+ol.steps { margin: 0; padding-left: 1.4em; font-size: 14px; } ol.steps li { margin: 4px 0; }
+.go { display: flex; justify-content: center; margin: 40px 0 8px; }
+.go a { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 22px; border-radius: 10px; background: var(--ink); color: var(--page); font-weight: 700; }
+.go a:hover { opacity: .88; text-decoration: none; }
 .lang { display: inline-flex; border: 1px solid var(--line-2); border-radius: 8px; overflow: hidden; }
 .lang button { border: 0; background: var(--page); color: var(--ink-2); font: inherit; font-size: 13px; height: 30px; padding: 0 10px; cursor: pointer; }
 .lang button[aria-pressed="true"] { background: var(--ink); color: var(--page); }
@@ -275,23 +292,68 @@ svg text { font-family: "Noto Sans JP", sans-serif; }
 const DATA = /*DATA*/null;
 const T = {
   title: ["IME 変換精度の比較", "Comparing IME conversion accuracy"],
-  lead: ["各 IME に同じキー入力を送り、確定した文を正解の文と比べました。正解率は、完全一致と表記の違いのみの文の割合です（英語は完全一致のみ）。",
+  sideJoin: ["計測へのご協力", "Help us measure"],
+  joinLead: ["お手元の PC で計測した結果を募集しています。特に、未掲載の IME と、掲載より新しいバージョンの結果をお待ちしています。", "We welcome results measured on your own PC, especially for input methods not yet here and for newer versions than those shown."],
+  joinSteps: ["提出の流れ", "How it works"],
+  joinS1: ["リポジトリと計測アプリ（ImeBench.exe）を入手", "Get the repository and the app (ImeBench.exe)"],
+  joinS2: ["runner\\realime.ps1 で計測（メンテナーと同じ方法）", "Measure with runner\\realime.ps1 (the same way as the maintainers)"],
+  joinS3: ["結果フォルダをプルリクエストで提出", "Send the run folder in a pull request"],
+  joinS4: ["自動検査と判定の後、本ページに掲載", "Checked and judged, then shown on this page"],
+  joinTime: ["計測には IME 1 種につき数時間を要します。計測中に PC を操作すると、計測は一時停止します。", "One input method takes a few hours. Using the PC pauses the run."],
+  joinCond: ["掲載の条件", "Conditions for publishing"],
+  jcLearn: ["学習機能", "Learning"], jcLearnV: ["無効", "Off"],
+  jcSet: ["IME の設定", "Settings"], jcSetV: ["既定値（変更した設定はプルリクエストに記載）", "Defaults (note any change in the pull request)"],
+  jcLive: ["ライブ変換", "Live conversion"], jcLiveV: ["通常入力は無効、ライブ変換の結果は有効", "Off for standard input, on for the live results"],
+  jcTests: ["試験", "Tests"], jcTestsV: ["当該 IME で計測可能な全試験", "Every test the input method can take"],
+  jcRun: ["1 回の計測", "One run"], jcRunV: ["IME 1 種、Windows 環境 1 種、学習設定 1 種", "One input method, one Windows build, one learning setting"],
+  jcPub: ["掲載", "Publishing"], jcPubV: ["同一 IME・同一バージョンの結果が複数ある場合は、メンテナーが選択", "Several results for the same version: the maintainers choose"],
+  joinData: ["公開される情報とライセンス", "What is published, and the license"],
+  jdRec: ["記録される情報", "Recorded"], jdRecV: ["計測日、Windows のバージョン、IME の名称・バージョン・DLL の場所、学習設定、各文の出力（ユーザー名は含まず）", "Date, Windows version, input method name, version and DLL location, learning setting, each sentence's output (no user name)"],
+  jdName: ["名称", "Name"], jdNameV: ["結果名（-Name）と結果フォルダ名は公開", "The name given to the result (-Name) and the folder name are published"],
+  jdLic: ["ライセンス", "License"],
+  joinGo: ["同意して GitHub へ進む", "Agree and continue to GitHub"],
+  sideDev: ["開発者の方へ", "For developers"],
+  devT: ["開発者の方へのお願い", "A request to developers"],
+  devLead: ["試験文はすべて公開しています。公平な比較のため、次の点にご協力をお願いします。", "Every test sentence is public. For a fair comparison, we ask for the following."],
+  devAsk: ["お願い", "What we ask"],
+  devA1: ["試験文を学習や調整に使用しないでください。学習データ、辞書、変換規則、パラメータの調整を含みます。", "Do not use the test sentences for training or tuning, including training data, dictionaries, conversion rules and parameters."],
+  devA2: ["特定の試験文に合わせた個別の対応は行わないでください。", "Do not add handling aimed at particular test sentences."],
+  devA3: ["学習データに試験文が含まれる場合は、Issue でお知らせください。結果ページに注記します。", "If your training data contains test sentences, tell us in an issue. We note it on the results page."],
+  devWhy: ["試験文で学習すると、実際の入力精度とは無関係に点数が上がり、IME 間の比較が成立しなくなります。", "Training on the test sentences raises the score without raising accuracy in real typing, and the comparison stops meaning anything."],
+  devSrc: ["外部由来の試験文", "Sentences from outside"],
+  devSrcV: ["AJIMEE（azooKey/AJIMEE-Bench、日本語版 Wikipedia 由来）と MOZC（google/mozc の評価用の文）は、外部で公開されている文です。これらを含むデータで学習している場合は、可能であればお知らせください。その他の試験文は、本ベンチマーク用に作成しました。",
+            "AJIMEE (azooKey/AJIMEE-Bench, from the Japanese Wikipedia) and MOZC (google/mozc's evaluation sentences) are public elsewhere. If you trained on data that contains them, we would appreciate hearing about it. The other test sentences were written for this benchmark."],
+  devCheck: ["確認", "Checks"],
+  devCheckV: ["非公開の文でも計測し、公開済みの文との差を確認する場合があります。", "We may also measure on sentences not yet public and compare."],
+  devIssue: ["Issue を作成", "Open an issue"],
+  joinWay: ["進め方", "How to take part"],
+  waySelf: ["自分で計測する", "Measure it yourself"], waySelfD: ["コマンドで計測し、GitHub で提出します。", "Measure from a command line and send it on GitHub."],
+  wayAi: ["AI アシスタントに任せる", "Leave it to an AI assistant"], wayAiD: ["コマンドを実行できる AI アシスタントが、計測から提出までを代行します。", "An AI assistant that can run commands takes it from measuring to sending."],
+  joinA1: ["下のボタンで AI 向けの説明をコピー", "Copy the text for the AI assistant with the button below"],
+  joinA2: ["コマンドを実行できる AI アシスタントに渡す", "Give it to an AI assistant that can run commands"],
+  joinA3: ["AI アシスタントの案内に沿って IME の設定を確認し、提出", "Check the input method's settings and send the result as it guides you"],
+  aiShow: ["AI 向けの説明を表示", "Show the text for the AI assistant"],
+  joinCopy: ["同意して AI 向けの説明をコピー", "Agree and copy the text for the AI assistant"],
+  copied: ["コピーしました", "Copied"],
+  askT: ["計測へのご協力のお願い", "Help us measure"], askD: ["お手元の PC で計測した結果をお送りください。未掲載の IME や新しいバージョンの結果を特に募集しています。", "Please run the benchmark on your PC and send us the result. Input methods not yet here and newer versions are especially welcome."],
+  lead: ["各 IME に同じキー入力を送り、確定した文を正解文と比較しました。正解率は、完全一致と表記の違いのみの文の割合です（英文は完全一致のみ）。",
          "Each input method got the same keystrokes, and the committed text was compared with the correct sentence. Accuracy is the share of sentences that match exactly or differ only in notation (English: exact match only)."],
   viewNormal: ["通常入力", "Standard input"], viewLive: ["ライブ変換", "Live conversion"],
-  leadLive: ["ライブ変換をオンにして計測した結果です。ライブ変換のある IME のみです。", "Measured with live conversion on, for the input methods that have it."],
+  leadLive: ["ライブ変換を有効にして計測した結果です。ライブ変換機能を持つ IME のみが対象です。", "Measured with live conversion on, for the input methods that have it."],
   period: ["計測期間", "Measured"], learnOff: ["学習機能は全 IME で無効", "learning off in every input method"],
   stImes: ["計測した IME", "Input methods"], stTests: ["試験", "Tests"], stSents: ["文", "Sentences"], nKinds: ["{0} 種", "{0}"],
   legExact: ["完全一致", "Exact match"], legFair: ["表記の違いのみ（ここまでが正解率）", "Notation only (accuracy up to here)"], legCi: ["95% 信頼区間", "95% interval"],
-  mode_jp: ["日本語専用モード", "Japanese-only modes"], mode_mm: ["日英混在モード", "Mixed Japanese–English modes"], mode_en: ["英語専用モード", "English-only mode"],
-  modeDesc_jp: ["日本語の入力専用のモードどうしの比較です。", "Modes made for Japanese only, compared with each other."],
-  modeDesc_mm: ["切り替えずに日本語と英語を入力できるモードどうしの比較です。", "Modes that take Japanese and English without switching, compared with each other."],
-  g_ja: ["日本語", "Japanese"], g_mix: ["英語混在・空白区切り", "Mixed, spaces around English"], g_mixrun: ["英語混在・空白なし", "Mixed, no spaces"], g_en: ["英語", "English"],
-  m_ja: ["ローマ字を区切らずに入力", "Romaji typed without breaks"], m_mix: ["英単語の前後に空白を入れて入力", "Spaces around English words"],
-  m_mixrun: ["空白を入れずに続けて入力", "Typed without spaces"], m_en: ["英文をそのまま入力", "English typed as is"],
+  mode_jp: ["日本語", "Japanese"], mode_mm: ["英単語を含む日本語", "Japanese with English words"], mode_en: ["英文", "English sentences"],
+  modeDesc_jp: ["日本語を入力できる IME の比較です。", "Input methods that type Japanese, compared."],
+  modeDesc_mm: ["日本語文中の英単語を、入力モードを切り替えずに英字で入力できる IME の比較です。", "Input methods that type English words inside Japanese in English without switching, compared."],
+  modeDesc_en: ["英文をそのまま入力できる IME の比較です。", "Input methods that type English sentences as they are, compared."],
+  g_ja: ["日本語", "Japanese"], g_mix: ["英単語混在・空白区切り", "English words, spaces around them"], g_mixrun: ["英単語混在・空白なし", "English words, no spaces"], g_en: ["英文", "English sentences"],
+  m_ja: ["ローマ字を区切らずに入力", "Romaji typed without breaks"], m_mix: ["英単語の前後を空白で区切って入力", "Spaces around English words"],
+  m_mixrun: ["空白を挟まず連続して入力", "Typed without spaces"], m_en: ["英文をそのまま入力", "English typed as is"],
   nTests: ["{0} 試験", "{0} tests"], nSent: ["{0} 文", "{0} sentences"],
   refHead: ["参考：日本語専用モードのない IME", "For reference: input methods without a Japanese-only mode"],
   tie: ["1 位と差なし", "no difference from first"], more: ["試験別結果", "Results per test"],
-  sideResults: ["結果", "Results"], sideIme: ["IME 別結果", "By input method"], sideTests: ["試験一覧", "Tests"], sideTestsAll: ["すべての試験", "All tests"],
+  sideResults: ["結果", "Results"], sideIme: ["IME 別結果", "By input method"], sideTests: ["試験一覧", "Tests"], sideTestsAll: ["全試験", "All tests"],
   sideHow: ["計測方法", "Method"], sideMore: ["詳細分析", "Further analysis"],
   model: ["AI モデル", "AI model"], version: ["バージョン", "Version"], date: ["計測日", "Measured"], engine: ["変換エンジン", "Conversion engine"],
   exact: ["完全一致", "Exact"], fair: ["正解率", "Accuracy"], lenient: ["語の違いを含むが文として自然", "Different words, still natural"], gap: ["1 位との差", "Behind first"],
@@ -299,35 +361,35 @@ const T = {
   modeJa: ["日本語", "Japanese"], liveSuffix: ["・ライブ変換", ", live"],
   supTitle: ["対応状況", "Where it was measured"], colView: ["変換方式", "Conversion"], colMode: ["モード", "Mode"], colTest: ["区分", "Group"], colRank: ["順位", "Rank"],
   rankIn: ["{0}で {1} 種中 {2} 位", "{2} of {1} in {0}"], refIn: ["{0}の参考", "reference in {0}"], noCmp: ["比較の対象なし", "nothing to compare with"],
-  perTest: ["試験ごとの正解率", "Accuracy per test"], dotsLeg: ["他の IME", "Other input methods"], ciLine: ["線は 95% 信頼区間", "line: 95% interval"],
-  onlyTitle: ["この IME のみが誤った文", "Sentences only this input method got wrong"], onlyNote: ["日本語専用モードの比較で、他の IME がすべて正解し、この IME のみが誤った文です（全 {0} 文）。", "In the Japanese-only comparison: every other input method right, this one wrong ({0} in all)."],
-  meant: ["正解の文", "Correct sentence"], set: ["試験", "Test"],
+  perTest: ["試験別の正解率", "Accuracy per test"], dotsLeg: ["他の IME", "Other input methods"], ciLine: ["線は 95% 信頼区間", "line: 95% interval"],
+  onlyTitle: ["この IME のみが誤った文", "Sentences only this input method got wrong"], onlyNote: ["日本語の比較で、他の IME がすべて正解し、この IME のみが誤った文です（全 {0} 文）。", "In the Japanese comparison: every other input method right, this one wrong ({0} in all)."],
+  meant: ["正解文", "Correct sentence"], set: ["試験", "Test"],
   tInput: ["入力方法", "Typed as"], tKeys: ["送信キーの例", "Keys sent, for example"], tRows: ["文数", "Sentences"],
   accN: ["正解率：通常入力", "Accuracy: standard input"], accL: ["正解率：ライブ変換", "Accuracy: live conversion"],
-  sentsTitle: ["文ごとの出力", "Outputs sentence by sentence"], f_diff: ["結果が分かれた文", "Where results differ"], f_bad: ["誤りを含む文", "With an error"], f_all: ["すべての文", "All"],
+  sentsTitle: ["各文の出力", "Outputs sentence by sentence"], f_diff: ["結果が異なる文", "Where results differ"], f_bad: ["誤りを含む文", "With an error"], f_all: ["全件", "All"],
   search: ["検索", "Search"], shownN: ["{0} 文（全 {1} 文中）", "{0} of {1} sentences"], showMore: ["さらに表示", "Show more"],
   vexact: ["完全一致", "Exact"], vA: ["表記の違い", "Notation"], vB: ["語の違い", "Other words"], vC: ["誤り", "Error"], vq: ["未判定", "Not judged"],
   allSame: ["全 {0} 種", "all {0}"],
   sigTitle: ["統計の詳細（有意差）", "Statistics (significance)"], sigNote: ["McNemar 検定（同じ文での比較）、有意水準 5%。行の IME から見た結果です。", "McNemar test on the same sentences, 5% level, read from the row's input method."],
   sigHiL: ["有意に高い", "significantly higher"], sigLoL: ["有意に低い", "significantly lower"], sigNoL: ["有意差なし", "no significant difference"],
   sigTip: ["{0} のみ正解 {1} 文、{2} のみ正解 {3} 文、p = {4}", "Only {0} right: {1}; only {2} right: {3}; p = {4}"],
-  testsLead: ["試験は入力方法によって区分に分かれています。打ち間違いを含む試験では、1 文につき最大 1 か所です。", "Tests are grouped by how they are typed. Tests with slips have at most one slip a sentence."],
-  how: ["各文のローマ字を同じ手順で入力し、確定された文字を記録しました。正解の文と異なる出力は、IME 名を伏せた状態で言語モデルが判定しました。判定は、表記の違いのみ（A）、語の違いを含むが文として自然（B）、誤り（C）の 3 種類です。正解率は完全一致と A の合計です。漢数字と算用数字の違いは完全一致として扱いました。閉じ括弧の自動入力による差は採点に含めていません。",
+  testsLead: ["試験は入力方法ごとに区分しています。誤入力を含む試験では、誤入力は 1 文につき最大 1 か所です。", "Tests are grouped by how they are typed. Tests with slips have at most one slip a sentence."],
+  how: ["各文のローマ字を同じ手順で入力し、確定された文字を記録しました。正解文と異なる出力は、IME 名を伏せた状態で言語モデルが判定しました。判定は、表記の違いのみ（A）、語の違いを含むが文として自然（B）、誤り（C）の 3 種類です。正解率は完全一致と A の合計です。漢数字と算用数字の違いは完全一致として扱いました。閉じ括弧の自動入力による差は採点に含めていません。",
         "Each sentence's romaji was typed the same way and the committed text recorded. Outputs that differ from the correct sentence were judged by a language model without input method names: notation only (A), other words that read naturally (B), or error (C). Accuracy is exact plus A. Kanji and Arabic numerals count as exact. Closing brackets added automatically are not scored."],
-  howModes: ["入力モードは、日本語専用モード、日英混在モード、英語専用モードに分け、同じ種類のモードどうしで比較しました。ライブ変換をオンにした結果は、通常入力の結果と分けて掲載しています。",
-             "Input modes are split into Japanese-only, mixed Japanese–English and English-only modes, and compared only within the same kind. Results with live conversion on are shown apart from standard input."],
+  howModes: ["日本語、英単語を含む日本語、英文の 3 区分に分け、各区分を入力できる IME 間で比較しました。英単語を含む日本語は、入力モードを切り替えずに英単語を英字で入力できる IME のみを対象としています。ライブ変換を有効にした結果は、通常入力の結果と分けて掲載しています。",
+             "Tests are split into Japanese, Japanese with English words and English sentences, each compared among the input methods that can type it. Japanese with English words covers only input methods that type English words in English without switching. Results with live conversion on are shown apart from standard input."],
   condTitle: ["計測条件", "Conditions"], ime: ["IME", "Input method"],
   condLearn: ["学習機能", "Learning"], condLearnV: ["全 IME で無効", "Off in every input method"], condLive: ["ライブ変換", "Live conversion"], condLiveV: ["無効（ライブ変換の結果を除く）", "Off (except for the live conversion results)"],
   condOther: ["その他の設定", "Other settings"], condOtherV: ["各 IME の既定値", "Each input method's defaults"],
-  heldTitle: ["事前に公開したハッシュ", "Hashes published in advance"], heldNote: ["c1 と c2 は、結果より先にハッシュを公開し、あとで中身を公開しました（heldout/）。", "c1 and c2 were published as hashes before any result, and in full later (heldout/)."],
+  heldTitle: ["事前に公開したハッシュ", "Hashes published in advance"], heldNote: ["c1 と c2 は、結果より先にハッシュを公開し、後日、内容を公開しました（heldout/）。", "c1 and c2 were published as hashes before any result, and in full later (heldout/)."],
   oldTitle: ["過去の計測結果", "Earlier results"], oldNote: ["以前の試験（第 1・2 サイクル）と、計測アプリ v0.4.0 より前の結果です。", "Results on the earlier tests (cycles 1 and 2), and from before runner v0.4.0."],
-  ana_levels: ["紛れの多さと正解率", "Accuracy by ambiguity"], ana_scatter: ["2 つの試験で比較", "Two tests against each other"], ana_pair: ["2 つの IME の差", "Two input methods, test by test"], ana_table: ["試験別の正解率一覧", "Accuracy per test, all at once"],
+  ana_levels: ["紛れの多さと正解率", "Accuracy by ambiguity"], ana_scatter: ["2 試験の比較", "Two tests against each other"], ana_pair: ["IME 間の差", "Two input methods, test by test"], ana_table: ["試験別の正解率一覧", "Accuracy per test, all at once"],
   levelsNote: ["A：紛れが少ない文、B：紛れが中程度の文、C：紛れが多い文。", "A: little ambiguity, B: some, C: much."],
-  ex_x: ["横軸", "Across"], ex_y: ["縦軸", "Up"], exNone: ["選んだ条件で計測した結果がありません。", "Nothing measured for this choice."],
+  ex_x: ["横軸", "Across"], ex_y: ["縦軸", "Up"], exNone: ["選択した条件の計測結果はありません。", "Nothing measured for this choice."],
   exPairNote: ["{0} − {1}（正解率）。濃い棒と「*」は有意差あり（McNemar 検定、p < 0.05）。", "{0} minus {1} (accuracy). Dark bars and \"*\": a significant difference (McNemar test, p < 0.05)."],
   tableNote: ["試験ごとの正解率（%）です。", "Accuracy per test (%)."],
   notFound: ["ページが見つかりません", "Page not found"], toTop: ["トップへ", "To the top"],
-  generated: ["作成日", "Generated"], webpage: ["文ごとの出力はウェブページにあります。", "Per-sentence outputs are on the web page."],
+  generated: ["作成日", "Generated"], webpage: ["各文の出力はウェブページに掲載しています。", "Per-sentence outputs are on the web page."],
 };
 // Test codes and what each test holds.
 const SETS = {
@@ -363,8 +425,10 @@ const linkText = u => { const x = new URL(u); return x.host.startsWith("support.
 const WEB_ICON = w => `<svg width="${w}" height="${w}" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4 2.8 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.2 5.5 5.2 8S6 12.5 8 14.5"/></svg>`;
 const GH_ICON = w => `<svg width="${w}" height="${w}" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>`;
 // One line on an input method's own page, where how it was measured needs saying.
-const IME_NOTES = { "TEKITO": ["日本語モードは日本語専用モード、Mix モードは日英混在モード、Auto モードは英語専用モードとして扱いました。",
-                               "Its Japanese mode counts as a Japanese-only mode, Mix as a mixed Japanese–English mode, and Auto as an English-only mode."] };
+const IME_NOTES = { "TEKITO": ["日本語は日本語モード、英単語を含む日本語と英文は Mix モードで比較しました。",
+                               "Japanese is compared in its Japanese mode; Japanese with English words and English sentences in Mix."],
+  "Mozkey": ["既定の設定では英字表記辞書にある語のみ英字になるため、英単語を含む日本語は比較の対象外としました。",
+             "With its default settings only words in its English spelling dictionary come out in English, so Japanese with English words is not compared."] };
 
 const Q = new URLSearchParams(location.search);
 const PRINT = Q.has("print"), PMODE = Q.get("print") || "", PIME = Q.get("ime") || "";
@@ -462,19 +526,19 @@ const legend = plain => `<div class="legend${plain ? " plain" : ""}"><span><i st
   <span><svg width="22" height="10"><path d="M1 1v8M21 1v8M1 5h20" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>${t("legCi")}</span></div>`;
 
 // --- Results (home): one chart per group, the Japanese-only modes first.
-function groupCard(g) {
+function groupCard(g, solo) {
   const n = g.systems[0] ? g.systems[0].n : 0;
-  return `<section class="card"><h3>${t("g_" + g.test)}</h3><p class="cmeta">${t("m_" + g.test)}${SEP()}${fmt("nTests", g.sets.length)}${SEP()}${fmt("nSent", n.toLocaleString())}</p>
+  return `<section class="card">${solo ? "" : `<h3>${t("g_" + g.test)}</h3>`}<p class="cmeta">${t("m_" + g.test)}${SEP()}${fmt("nTests", g.sets.length)}${SEP()}${fmt("nSent", n.toLocaleString())}</p>
     ${bars(g.systems)}${g.ref && g.ref.length ? `<div class="refh">${t("refHead")}</div>${bars(g.ref, true)}` : ""}
     <a class="more" href="#set=${g.sets[0]}">${t("more")} →</a></section>`;
 }
 function modeSections(v, hTag) {
   const H = hTag || "h2";
   let h = "";
-  for (const mode of ["jp", "mm"]) {
+  for (const mode of ["jp", "mm", "en"]) {
     const gs = groupsIn(v, mode); if (!gs.length) continue;
     h += `<${H}${H === "h2" ? "" : ' class="msub"'}>${t("mode_" + mode)}</${H}><p class="sdesc">${t("modeDesc_" + mode)}</p>`;
-    h += gs.length > 1 ? `<div class="grid2">${gs.map(groupCard).join("")}</div>` : groupCard(gs[0]);
+    h += gs.length > 1 ? `<div class="grid2">${gs.map(g => groupCard(g)).join("")}</div>` : groupCard(gs[0], true);
   }
   return h;
 }
@@ -484,6 +548,7 @@ function home(v) {
   return `<p class="kicker">${t(v === "live" ? "viewLive" : "viewNormal")}</p><h1>${t("title")}</h1>
     <p class="lead">${t(v === "live" ? "leadLive" : "lead")}</p>
     <p class="meta">${t("period")} ${dayRange(dates)}${SEP()}${t("learnOff")}${SEP()}<a href="#how">${t("sideHow")} →</a></p>
+    <a class="ask noprint" href="#join"><div><b>${t("askT")}</b><span>${t("askD")}</span></div><span class="ra">→</span></a>
     ${v === "live" ? "" : `<div class="stats"><div class="stat"><b>${fmt("nKinds", nIme)}</b><span>${t("stImes")}</span></div><div class="stat"><b>${sets.length}</b><span>${t("stTests")}</span></div><div class="stat"><b>${nSent.toLocaleString()}</b><span>${t("stSents")}</span></div></div>`}
     ${legend()}${modeSections(v)}`;
 }
@@ -644,6 +709,130 @@ function howPage() {
     ${PRINT ? "" : `<h2>${t("oldTitle")}</h2><p class="sdesc">${t("oldNote")}</p><p><a href="old.html">${t("oldTitle")} →</a></p>`}`;
 }
 
+// --- Asking for results: the conditions, then on to GitHub.
+const AI_GUIDE = [String.raw`あなたは、利用者が「IME 精度測定」に IME の計測結果を提出するのを手伝います。計測は、あなたがコマンドで実行します。次の内容に沿って、一つずつ進めてください。利用者の PC や IME の設定は、利用者の同意なしに変えないでください。
+
+# 概要
+- runner\realime.ps1 が、計測アプリ ImeBench.exe で文ごとのローマ字を入力欄に打ち込み、IME が確定した文字を記録します。メンテナーの計測と同じ方法です。
+- 結果は GitHub のプルリクエストで提出します。自動の検査とメンテナーの判定のあと、結果ページに掲載されます。
+- 結果ページ：https://capitata-dev.github.io/ime-benchmark-system/
+- リポジトリ：https://github.com/Capitata-dev/ime-benchmark-system
+
+# 必要なもの
+- Windows 10 または 11（Windows PowerShell 5.1 または PowerShell 7）
+- 計測する IME（Windows の入力方式の一覧に追加済み）
+- GitHub のアカウント
+- Python 3.10 以上（提出前の確認に使用）
+
+# 手順
+1. リポジトリを入手します（git clone、または GitHub の「Code」→「Download ZIP」で展開）。以降のコマンドは、リポジトリのフォルダで実行します。
+2. https://github.com/Capitata-dev/ime-benchmark-system/releases/latest から ImeBench.exe を入手し、runner フォルダに置きます。
+3. 利用者に、IME の設定を確認してもらいます。学習機能は無効、その他は既定値、ライブ変換は無効です。既定値から変更した設定は控えておきます。
+4. IME の一覧を表示し、計測する IME の行（{clsid}{profile} の形）を選びます。
+   powershell -ExecutionPolicy Bypass -File runner\realime.ps1 -List
+5. 計測する試験を決めます。
+   - ja（日本語）：すべての IME
+   - mix（英単語を含む日本語）：切り替えずに英単語を英字で入力できる IME のみ（IME の説明書で確認します）
+   - en（英文）：英文をそのまま入力できる IME のみ
+6. 計測します。-Name は結果の名前（英小文字と数字）です。
+   powershell -ExecutionPolicy Bypass -File runner\realime.ps1 -Tip "{clsid}{profile}" -Name 名前 -Tests ja,mix -Learning off -Note "IME の名前と版、既定値から変更した設定"
+   - 数時間を要します。計測中は、利用者に PC を操作しないよう伝えます。マウスやキーに触れると一時停止し、5 秒たつと再開します。計測の画面は前面に置いたままにします。
+   - 日本語に変換されない場合、その試験はとばされ、最後に「skipped」と表示されます。IME の状態を直してから計測し直します。
+7. ライブ変換のある IME は、利用者にライブ変換を有効にしてもらい、-Live を付けて同じように計測します。終わったら、無効に戻してもらいます。
+8. 結果を確認します。結果は results フォルダの新しいフォルダに入ります。
+   python tools\bench.py check results\結果フォルダ
+   python tools\bench.py score results\結果フォルダ
+9. 結果フォルダを、中のファイルを変えずに results/ に加えるプルリクエストを送ります。利用者が同意すれば、gh コマンドでフォークしてプルリクエストを作れます。または、https://github.com/Capitata-dev/ime-benchmark-system/upload/main/results に結果フォルダをドラッグし、「Propose changes」→「Create pull request」を押します。説明欄には、IME と版、学習の設定、ライブ変換の有無、既定値から変更した設定を書きます。
+10. 自動の検査が走ります。失敗した場合は、どの行のどの項目かが表示されます。
+
+# 掲載の条件
+- 学習機能：無効
+- IME の設定：既定値（変更した設定はプルリクエストに記載）
+- ライブ変換：通常入力は無効、ライブ変換の結果は有効
+- 試験：その IME で計測できる試験すべて
+- 1 回の計測：1 つの IME、1 つの Windows 環境、1 つの学習設定
+- 掲載：同じ IME の同じ版の結果が複数ある場合は、メンテナーが選びます
+
+# 公開される情報とライセンス
+- 記録される情報：計測日、Windows の版、IME の名前・版・DLL の場所、学習設定、各文の出力（ユーザー名は含みません）
+- 結果フォルダ名と -Name は公開されます
+- 提出した結果は CC BY 4.0 で公開されます
+
+詳しい説明：https://github.com/Capitata-dev/ime-benchmark-system/blob/main/CONTRIBUTING_JP.md`, String.raw`You are helping someone send an input method (IME) result to the IME accuracy benchmark. You run the measurement yourself, from a command line. Go one step at a time using what follows. Do not change their PC or input method settings without their consent.
+
+# Overview
+- runner\realime.ps1 has the app ImeBench.exe type each sentence's romaji into its text box and records what the input method commits. It is the same way the maintainers measure.
+- Results are sent as a GitHub pull request. After an automatic check and the maintainers' judging, they appear on the results page.
+- Results page: https://capitata-dev.github.io/ime-benchmark-system/
+- Repository: https://github.com/Capitata-dev/ime-benchmark-system
+
+# Needed
+- Windows 10 or 11 (Windows PowerShell 5.1 or PowerShell 7)
+- The input method to measure, added to the Windows input list
+- A GitHub account
+- Python 3.10 or later (for the check before sending)
+
+# Steps
+1. Get the repository (git clone, or "Code" > "Download ZIP" on GitHub and unpack it). Run the commands below in the repository's folder.
+2. Get ImeBench.exe from https://github.com/Capitata-dev/ime-benchmark-system/releases/latest and put it in the runner folder.
+3. Ask the person to check the input method's settings: learning off, everything else at its default, live conversion off. Note any setting changed from its default.
+4. List the input methods and pick the line ({clsid}{profile}) of the one to measure.
+   powershell -ExecutionPolicy Bypass -File runner\realime.ps1 -List
+5. Choose the tests:
+   - ja (Japanese): every input method
+   - mix (English words inside Japanese): only input methods that type English words in English without switching (check their documentation)
+   - en (English sentences): only input methods that type English sentences as they are
+6. Measure. -Name is a name for the result (lowercase letters and digits).
+   powershell -ExecutionPolicy Bypass -File runner\realime.ps1 -Tip "{clsid}{profile}" -Name name -Tests ja,mix -Learning off -Note "input method name and version, settings changed from defaults"
+   - It takes a few hours. Ask the person not to use the PC meanwhile. Touching the mouse or keys pauses it; it goes on 5 s after they stop. Keep the bench window in front.
+   - A test where nothing is converted to Japanese is skipped and listed as "skipped" at the end. Fix the input method's state and measure again.
+7. For an input method with live conversion, ask the person to turn it on, and measure the same way with -Live. Then ask them to turn it off again.
+8. Check the result. It is in a new folder under results.
+   python tools\bench.py check results\run-folder
+   python tools\bench.py score results\run-folder
+9. Open a pull request that adds the run folder under results/ with its files unchanged. If the person agrees, the gh command can fork and open it. Or drag the folder onto https://github.com/Capitata-dev/ime-benchmark-system/upload/main/results and press "Propose changes", then "Create pull request". In the description, give the input method and version, the learning setting, whether live conversion was on, and any changed settings.
+10. A check runs automatically. If it fails, it says which row or field.
+
+# Conditions for publishing
+- Learning: off
+- Settings: defaults (note any change in the pull request)
+- Live conversion: off for standard input, on for the live results
+- Tests: every test the input method can take
+- One run: one input method, one Windows build, one learning setting
+- Several results for the same version of an input method: the maintainers choose which to show
+
+# What is published, and the license
+- Recorded: date, Windows version, input method name, version and DLL location, learning setting, each sentence's output (no user name)
+- The run folder's name and -Name are published
+- Results sent are published under CC BY 4.0
+
+More: https://github.com/Capitata-dev/ime-benchmark-system/blob/main/CONTRIBUTING.md`];
+function joinPage(way) {
+  const dl = rows => `<div class="card"><dl class="dl">${rows.map(([k, v]) => `<dt>${t(k)}</dt><dd>${v}</dd>`).join("")}</dl></div>`;
+  const gh = "https://github.com/Capitata-dev/ime-benchmark-system/blob/main/" + (lang ? "CONTRIBUTING.md#sharing-a-result" : "CONTRIBUTING_JP.md#%E7%B5%90%E6%9E%9C%E3%82%92%E6%8F%90%E5%87%BA%E3%81%99%E3%82%8B");
+  const pick = (k, title, desc) => `<a class="pick${way === k ? " on" : ""}" href="#join/${k}"><b>${t(title)}</b><span>${t(desc)}</span></a>`;
+  let h = `<h1>${t("askT")}</h1><p class="lead">${t("joinLead")}</p>
+    <h2>${t("joinWay")}</h2><div class="picks">${pick("self", "waySelf", "waySelfD")}${pick("ai", "wayAi", "wayAiD")}</div>`;
+  if (way !== "self" && way !== "ai") return h;
+  const steps = way === "self" ? ["joinS1", "joinS2", "joinS3", "joinS4"] : ["joinA1", "joinA2", "joinA3", "joinS4"];
+  h += `<h2>${t("joinSteps")}</h2><div class="card"><ol class="steps">${steps.map(k => `<li>${t(k)}</li>`).join("")}</ol></div><p class="sdesc">${t("joinTime")}</p>
+    <h2>${t("joinCond")}</h2>${dl([["jcLearn", t("jcLearnV")], ["jcSet", t("jcSetV")], ["jcLive", t("jcLiveV")], ["jcTests", t("jcTestsV")], ["jcRun", t("jcRunV")], ["jcPub", t("jcPubV")]])}
+    <h2>${t("joinData")}</h2>${dl([["jdRec", t("jdRecV")], ["jdName", t("jdNameV")], ["jdLic", "CC BY 4.0"]])}`;
+  return h + (way === "self"
+    ? `<div class="go"><a href="${gh}">${GH_ICON(18)}${t("joinGo")}<span aria-hidden="true">→</span></a></div>`
+    : `<details class="card aid"><summary>${t("aiShow")}</summary><pre class="aig">${esc(AI_GUIDE[lang])}</pre></details>
+      <div class="go"><a href="#join/ai" onclick="event.preventDefault(); navigator.clipboard.writeText(AI_GUIDE[lang]).then(() => { this.lastChild.previousSibling.textContent = t('copied'); });"><span>${t("joinCopy")}</span><span aria-hidden="true">⧉</span></a></div>`);
+}
+
+// --- A request to input method developers: keep the test sentences out of training.
+function devPage() {
+  return `<h1>${t("devT")}</h1><p class="lead">${t("devLead")}</p>
+    <h2>${t("devAsk")}</h2><div class="card"><ol class="steps">${["devA1", "devA2", "devA3"].map(k => `<li>${t(k)}</li>`).join("")}</ol></div><p class="sdesc">${t("devWhy")}</p>
+    <h2>${t("devSrc")}</h2><p class="sdesc">${t("devSrcV")}</p>
+    <h2>${t("devCheck")}</h2><p class="sdesc">${t("devCheckV")}</p>
+    <div class="go"><a href="https://github.com/Capitata-dev/ime-benchmark-system/issues/new">${GH_ICON(18)}${t("devIssue")}<span aria-hidden="true">→</span></a></div>`;
+}
+
 // --- Further analysis: four views behind tabs.
 function span(vals) {
   const v = vals.filter(x => x != null && isFinite(x)); if (!v.length) return [0, 100];
@@ -656,7 +845,7 @@ const cmpRows = () => DATA.overview.rows.filter(r => !isLive(r.name) && modeOf(r
 const lgOf = names => `<div style="margin:6px 0">${names.map(nm => `<span class="lg">${swatch(nm)}${esc(dispName(nm))}</span>`).join("")}</div>`;
 function levels() {
   const pre = DATA.current || "", gs = groupsIn("normal");
-  const charts = [["jp", "ja", ["jaA", "jaB", "jaC"]], ["mm", "ja", ["jaA", "jaB", "jaC"]], ["mm", "mix", ["mixA", "mixB", "mixC"]], ["mm", "mixrun", ["mixArun", "mixBrun", "mixCrun"]]]
+  const charts = [["jp", "ja", ["jaA", "jaB", "jaC"]], ["mm", "mix", ["mixA", "mixB", "mixC"]], ["mm", "mixrun", ["mixArun", "mixBrun", "mixCrun"]]]
     .map(([m, te, ns]) => { const g = gs.find(x => x.mode === m && x.test === te); return g ? { g, ns: ns.map(n => pre + n), names: g.systems.concat(g.ref || []).map(e => e.name) } : null; })
     .filter(c => c && c.ns.every(n => DATA.overview.sets.includes(n)));
   const R = span(charts.flatMap(c => c.names.flatMap(nm => c.ns.map(n => (rowOf(nm) || { values: {} }).values[n]))));
@@ -728,7 +917,7 @@ function side(r) {
   return `<h4>${t("sideResults")}</h4><a href="#"${on(r === "")}>${t("viewNormal")}</a><a href="#live"${on(r === "live")}>${t("viewLive")}</a>
     <h4>${t("sideIme")}</h4>${imeOrder().map(b => `<a href="#ime=${DATA.slugs[b]}"${on(r === "ime=" + DATA.slugs[b])}>${swatch(b)}<span>${esc(b)}</span>${AI_MODEL[b] ? `<span class="ai">${mtag(b)}</span>` : ""}</a>`).join("")}
     <hr><details${r.startsWith("set=") || r === "tests" ? " open" : ""}><summary>${t("sideTests")}</summary><a href="#tests"${on(r === "tests")} style="margin-left:10px">${t("sideTestsAll")}</a>${tests.map(([k, sets]) => `<div class="tg">${t("g_" + k)}</div><div class="tl">${sets.map(s => `<a href="#set=${s}"${on(r === "set=" + s)}>${esc(code(s))}</a>`).join("")}</div>`).join("")}</details>
-    <hr><a href="#how"${on(r === "how")}>${t("sideHow")}</a><a href="#more/levels"${on(r.startsWith("more"))}>${t("sideMore")}</a>
+    <hr><a href="#how"${on(r === "how")}>${t("sideHow")}</a><a href="#more/levels"${on(r.startsWith("more"))}>${t("sideMore")}</a><a href="#join"${on(r.startsWith("join"))}>${t("sideJoin")}</a><a href="#dev"${on(r === "dev")}>${t("sideDev")}</a>
     <div class="by"><a href="https://capitata.dev" aria-label="Capitata"><picture><source media="(prefers-color-scheme: dark)" srcset="capitata-dark.png"><img src="capitata.svg" alt="Capitata"></picture></a></div>`;
 }
 function screenPage(r) {
@@ -737,6 +926,8 @@ function screenPage(r) {
   if (r.startsWith("set=")) return testPage(r.slice(4));
   if (r === "tests") return testsPage();
   if (r === "how") return howPage();
+  if (r === "join" || r.startsWith("join/")) return joinPage(r.slice(5));
+  if (r === "dev") return devPage();
   if (r.startsWith("more")) return analysisPage(r.slice(5));
   return notFound();
 }

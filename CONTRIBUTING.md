@@ -4,26 +4,60 @@
 
 ## Sharing a result
 
+Measure with `runner\realime.ps1`, the same as the maintainers. To leave it
+to an AI assistant that can run commands, give it the text for AI assistants
+under [Help us measure](https://capitata-dev.github.io/ime-benchmark-system/#join) on the results page.
+
 1. Download `ImeBench.exe` from Releases (or build it, see the README) into `runner\`.
-2. Run it, choose the input method and its mode in its text box, choose
-   whether learning is on, and press **Start** or **Measure all**. Leave the
-   PC alone until it is done.
-3. Check the result:
+2. Find the input method's line:
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File runner\realime.ps1 -List
+   ```
+
+3. Measure. For `-Tests`, choose from Japanese `ja`, English words inside
+   Japanese `mix` (only input methods that type them in English without
+   switching) and English sentences `en` (only input methods that type them as
+   they are). For live conversion results, turn it on in the input method and
+   add `-Live`. It takes a few hours; touching the mouse or keys pauses it.
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File runner\realime.ps1 -Tip "<line from -List>" -Name <lowercase letters and digits> -Tests ja -Learning off
+   ```
+
+4. Check the result:
 
    ```powershell
    python tools\bench.py check results\<your run>
    python tools\bench.py score results\<your run>
    ```
 
-4. Open a pull request. **Share the result** in the app shows the steps and opens GitHub's upload page, where dragging the folder is enough. Or open a pull request yourself that adds the run folder under `results/` as it is.
-   Name the folder `<date>-<input method>-<your name>` if you like; do not
-   edit the files in it.
-5. A check runs on the pull request. If it fails, the message says which row
+5. Open a pull request that adds the run folder under `results/` as it is;
+   dragging it onto the [upload page](https://github.com/Capitata-dev/ime-benchmark-system/upload/main/results) is enough.
+   In the description, give the input method and version, the learning
+   setting, whether live conversion was on and any changed settings. Do not
+   edit the files in the folder.
+6. A check runs on the pull request. If it fails, the message says which row
    or field is wrong.
-6. Outputs nobody has judged yet are judged by the maintainers, which can
+7. Outputs nobody has judged yet are judged by the maintainers, which can
    take a few days. Your result then appears on the results page.
 
-One input method, one Windows build and one learning setting per run.
+Results for input methods not yet on the page, and for newer versions than
+those shown, are especially welcome.
+
+### Conditions for publishing
+
+- **Learning:** off.
+- **Input method settings:** defaults. Note any changed setting in the pull request.
+- **Live conversion:** off for standard input; on for the live conversion results.
+- **Tests:** every test the input method can take.
+- **One run:** one input method, one Windows build and one learning setting.
+- **Publishing:** where there are several results for the same version of an input method, the maintainers choose which to show.
+
+### What is published, and the license
+
+- A run folder records the date, the Windows version, the input method's name, version and DLL location, the learning setting and each sentence's output. No user name is recorded. The name given to the result (`-Name`) and the folder name are published.
+- Results you send are published under CC BY 4.0.
 
 ## Proposing a change
 

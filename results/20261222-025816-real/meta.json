@@ -1,0 +1,63 @@
+{
+  "sets_sha256": {
+    "c3_mixA": "60f7ff809b499f4efa29878de7d2bf6afd83307cd7d9e4339dcaa754631fed17",
+    "c3_mixB": "2d844a910d14b3596dd234258d532a02c7c4e10a2da39e309e6384105afaa9a1",
+    "c3_mixC": "3b8a41f3265a2677b598b8746a437e4d61041a7fb533b829138af67c5899deeb",
+    "c3_mixslip": "39d4e66e973b9dd2ed0074519a84a1189d75139b17f058bb154dbdf8cac138e5",
+    "c3_postsmix": "4a93a1ce9d59f42c2086d8cfd4784acf8724199930fa2aecc6ab9071841f6ab1",
+    "c3_postsmixslip": "2d229f3fe9ebcf05f31c50b88d8295411c3a7cef978dc995359b465a8c0ac5a2",
+    "c3_mixArun": "b8d1bb2c604178a5b2305295a968a0096d116b225926fac5971588df726c183a",
+    "c3_mixBrun": "bdc42917c352a0ee08c2406aa3d74aedb707d1eb3f43c6abf26ebfcfcb5dadff",
+    "c3_mixCrun": "47d33c6a1d91775b7a149c7ab9b4fb69a8c41736c0279d33e41fd3512b8afccc",
+    "c3_mixsliprun": "4c3f5b2570e7900994fcb67990e1e36277107189432e622811c8fe1c450a2ff0",
+    "c3_postsmixrun": "e9ff2949d7fd4609e4f151ee4774350edf211337f9652018bad6f2295bb53485",
+    "c3_postsmixsliprun": "167be0f841cbdfa5c44192fdb6d4694d5443ffdd76e06aa42cf59b791edd7178"
+  },
+  "done": [
+    "shuntimix/c3_mixA",
+    "shuntimix/c3_mixB",
+    "shuntimix/c3_mixC",
+    "shuntimix/c3_mixslip",
+    "shuntimix/c3_postsmix",
+    "shuntimix/c3_postsmixslip",
+    "shuntimix/c3_mixArun",
+    "shuntimix/c3_mixBrun",
+    "shuntimix/c3_mixCrun",
+    "shuntimix/c3_mixsliprun",
+    "shuntimix/c3_postsmixrun",
+    "shuntimix/c3_postsmixsliprun",
+    "mozkey/c3_mixA",
+    "mozkey/c3_mixB",
+    "mozkey/c3_mixC",
+    "mozkey/c3_mixslip",
+    "mozkey/c3_postsmix",
+    "mozkey/c3_postsmixslip",
+    "mozkey/c3_mixArun",
+    "mozkey/c3_mixBrun",
+    "mozkey/c3_mixCrun",
+    "mozkey/c3_mixsliprun",
+    "mozkey/c3_postsmixrun",
+    "mozkey/c3_postsmixsliprun"
+  ],
+  "harness": "ImeBench 64f2adbee8f2",
+  "group": "dev",
+  "imes": {
+    "shuntimix": {
+      "modified": "2026-12-11T02:24:26",
+      "dll": "C:\\Program Files\\shunti IME\\shunti_ime_x64.dll",
+      "version": "0.8.5"
+    },
+    "mozkey": {
+      "modified": "2026-12-09T13:21:34",
+      "dll": "C:\\Program Files (x86)\\Mozc\\mozc_tip64.dll",
+      "product_version": "101.3.0",
+      "version": "101.3.0.0"
+    }
+  },
+  "date": "2026-12-22 04:59",
+  "windows": "Windows 11 Pro 26H2 build 26300.10251",
+  "note": "cycle 3 on ImeBench v0.4.0: Japanese with English words typed in one mode; live conversion off (shunti 英字を自動で打ち分ける on, Mozkey 英字表記辞書 on, both as installed)",
+  "learning": "off",
+  "kind": "real-ime",
+  "skipped": []
+}
