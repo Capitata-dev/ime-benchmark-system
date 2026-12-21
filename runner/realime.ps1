@@ -1,13 +1,17 @@
-# Several input methods and sets in one go, without the window (for
-# maintainers): ImeBench.exe activates each input method for its own window
-# by its TSF IDs and types the keys. Slow (minutes per set). Touching the
-# mouse or keys pauses it until they have been still for 5 s. The usual way
-# to measure is the window (ImeBench.exe without arguments).
+# Several input methods and sets in one go, without the window, run from a
+# command line (by a person or an AI assistant): ImeBench.exe activates each
+# input method for its own window by its TSF IDs and types the keys. Slow
+# (minutes per set). Touching the mouse or keys pauses it until they have been
+# still for 5 s. Runs in Windows PowerShell 5.1 and PowerShell 7.
 #
+# Any input method in the Windows input list:
+#   .\realime.ps1 -List
+#   .\realime.ps1 -Tip "{clsid}{profile}" -Name myime [-Tests ja,mix,en] [-Live] -Learning off [-Note "..."]
+# The input methods with a profile below:
 #   .\realime.ps1 [-Group dev|heldout] [-Imes msime,google,...] [-Sets a,b] [-Limit N] [-Learning on|off] [-Note "..."]
 #
 # Each input method must already be in the Windows input list. Then:
-#   python bench.py check <this run>; python bench.py score <this run>
+#   python tools\bench.py check results\<this run>; python tools\bench.py score results\<this run>
 param(
     [ValidateSet("dev", "heldout")][string]$Group = "dev",
     [string[]]$Imes = @("tekito", "tekitolive", "tekitomix", "msime", "google", "copilot", "mozc", "meltype"),
@@ -19,7 +23,18 @@ param(
     [ValidateSet("on", "off")][string]$Learning = "on",
     # AJIMEE-Bench's left context, put in the box before typing. Off: the input
     # methods measured did not read it (2026-10-12); kept for a later try.
-    [switch]$Context
+    [switch]$Context,
+    # Japanese input methods in the Windows input list, with the -Tip of each.
+    [switch]$List,
+    # Any input method: its TSF IDs as -List prints them, and a short name for
+    # the results (lowercase letters and digits).
+    [string]$Tip,
+    [string]$Name,
+    # The tests it takes: ja (Japanese), mix (English words inside Japanese,
+    # typed without switching), en (English sentences).
+    [ValidateSet("ja", "mix", "en")][string[]]$Tests = @("ja"),
+    # Live conversion on in the input method: Enter commits, no Space.
+    [switch]$Live
 )
 $ErrorActionPreference = "Stop"
 $K = $PSScriptRoot
@@ -38,6 +53,7 @@ $profiles = [ordered]@{
     tekito       = @{ ids = $T; product = "TEKITO"; keys = "1A,1C"; kinds = $ja }
     tekitolive   = @{ ids = $T; product = "TEKITO"; keys = "1A,1C"; live = $true; once = $true; kinds = $ja }
     tekitomix    = @{ ids = $T; product = "TEKITO"; keys = "1A,1C,1D,F3"; once = $true; kinds = $ja + $mix }
+    tekitomixlive = @{ ids = $T; product = "TEKITO"; keys = "1A,1C,1D,F3"; live = $true; once = $true; kinds = $ja + $mix + $en }
     tekitoauto   = @{ ids = $T; product = "TEKITO"; keys = "1A"; once = $true; english = $true; kinds = $en }
     tekitodirect = @{ ids = $T; product = "TEKITO"; keys = "1A,1D"; once = $true; english = $true; kinds = $en }
     # English sentences typed in Mix, converted with Space like the mix sets.
@@ -50,6 +66,10 @@ $profiles = [ordered]@{
     mozc         = @{ ids = @("{10A67BC8-22FA-4A59-90DC-2546652C56BF}", "{186F700C-71CF-43FE-A00E-AACB1D9E6D3D}"); keys = "16"; switch = "19"; kinds = $ja + $mix }
     beki         = @{ ids = @("{2F677219-B03B-4F12-975D-1B74EFA24FB5}", "{42CF9977-9B77-45D0-BD23-04C3A688F6B7}"); keys = "16"; switch = "19"; kinds = $ja + $mix }
     shunti       = @{ ids = @("{3CA2ED9D-36D7-4E5E-92FB-5A702C39A46B}", "{80F9DCBC-6C43-4043-B004-C6275415630E}"); keys = "16"; switch = "19"; kinds = $ja + $mix }
+    # shunti IME turns English words typed in its Japanese mode into English
+    # (its setting to tell English words apart, on by default): the mix sets typed in one mode.
+    shuntimix    = @{ ids = @("{3CA2ED9D-36D7-4E5E-92FB-5A702C39A46B}", "{80F9DCBC-6C43-4043-B004-C6275415630E}"); keys = "16"; kinds = $mix }
+    shuntimixlive = @{ ids = @("{3CA2ED9D-36D7-4E5E-92FB-5A702C39A46B}", "{80F9DCBC-6C43-4043-B004-C6275415630E}"); keys = "16"; live = $true; kinds = $mix }
     sumire       = @{ ids = @("{E7EA138E-69F8-11D7-A6EA-00065B84435C}", "{E7EA138F-69F8-11D7-A6EA-00065B84435C}"); keys = "16"; switch = "19"; kinds = $ja + $mix }
     meltype      = @{ product = "Meltype"; ids = @("{417D801B-A9BD-4C26-BD16-356A825A6998}", "{21F643F4-72D5-4946-BF70-0A126AB52D05}"); keys = "16"; kinds = $ja + $mix + $en }
     # Sweet IME takes English inside Japanese without a switch; whole English
@@ -58,13 +78,41 @@ $profiles = [ordered]@{
     # English sentences in its Japanese mode (it has no English mode of its own).
     sweeten      = @{ product = "Sweet IME"; ids = @("{7E1D3C2A-5B8F-4C1E-9A3D-2F6B8C4E1A01}", "{7E1D3C2A-5B8F-4C1E-9A3D-2F6B8C4E1A02}"); keys = "16"; kinds = $en }
     # Mozkey installs over Mozc with Mozc's IDs: with it installed, "mozc" is Mozkey.
-    mozkey       = @{ product = "Mozkey"; ids = @("{10A67BC8-22FA-4A59-90DC-2546652C56BF}", "{186F700C-71CF-43FE-A00E-AACB1D9E6D3D}"); keys = "16"; kinds = $ja }
+    # English words in its Japanese mode come out in English from its English
+    # spelling dictionary: the mix sets typed in one mode.
+    mozkey       = @{ product = "Mozkey"; ids = @("{10A67BC8-22FA-4A59-90DC-2546652C56BF}", "{186F700C-71CF-43FE-A00E-AACB1D9E6D3D}"); keys = "16"; kinds = $ja + $mix }
     # Live conversion, set on in each input method's own settings before the run.
     shuntilive   = @{ ids = @("{3CA2ED9D-36D7-4E5E-92FB-5A702C39A46B}", "{80F9DCBC-6C43-4043-B004-C6275415630E}"); keys = "16"; live = $true; kinds = $ja }
     bekilive     = @{ ids = @("{2F677219-B03B-4F12-975D-1B74EFA24FB5}", "{42CF9977-9B77-45D0-BD23-04C3A688F6B7}"); keys = "16"; live = $true; kinds = $ja }
-    meltypelive  = @{ product = "Meltype"; ids = @("{417D801B-A9BD-4C26-BD16-356A825A6998}", "{21F643F4-72D5-4946-BF70-0A126AB52D05}"); keys = "16"; live = $true; kinds = $ja }
-    sweetlive    = @{ product = "Sweet IME"; ids = @("{7E1D3C2A-5B8F-4C1E-9A3D-2F6B8C4E1A01}", "{7E1D3C2A-5B8F-4C1E-9A3D-2F6B8C4E1A02}"); keys = "16"; live = $true; kinds = $ja }
-    mozkeylive   = @{ product = "Mozkey"; ids = @("{10A67BC8-22FA-4A59-90DC-2546652C56BF}", "{186F700C-71CF-43FE-A00E-AACB1D9E6D3D}"); keys = "16"; live = $true; kinds = $ja }
+    meltypelive  = @{ product = "Meltype"; ids = @("{417D801B-A9BD-4C26-BD16-356A825A6998}", "{21F643F4-72D5-4946-BF70-0A126AB52D05}"); keys = "16"; live = $true; kinds = $ja + $mix + $en }
+    sweetlive    = @{ product = "Sweet IME"; ids = @("{7E1D3C2A-5B8F-4C1E-9A3D-2F6B8C4E1A01}", "{7E1D3C2A-5B8F-4C1E-9A3D-2F6B8C4E1A02}"); keys = "16"; live = $true; kinds = $ja + $mix }
+    mozkeylive   = @{ product = "Mozkey"; ids = @("{10A67BC8-22FA-4A59-90DC-2546652C56BF}", "{186F700C-71CF-43FE-A00E-AACB1D9E6D3D}"); keys = "16"; live = $true; kinds = $ja + $mix }
+}
+
+# The name Windows shows for an input method, from its TSF registration.
+function Tip-Name($clsid, $profile) {
+    $key = "HKLM:\SOFTWARE\Microsoft\CTF\TIP\$clsid\LanguageProfile\0x00000411\$profile"
+    $d = (Get-ItemProperty $key -ErrorAction SilentlyContinue).Description
+    if ($d) { "$d" } else { "" }
+}
+if ($List) {
+    foreach ($t in (Get-WinUserLanguageList | ForEach-Object { $_.InputMethodTips })) {
+        if ($t -match '^0411:(\{[0-9A-Fa-f-]{36}\})(\{[0-9A-Fa-f-]{36}\})$') {
+            "{0}{1}  {2}" -f $Matches[1], $Matches[2], (Tip-Name $Matches[1] $Matches[2])
+        }
+    }
+    return
+}
+if ($Tip) {
+    if ($Tip -notmatch '^(?:0411:)?(\{[0-9A-Fa-f-]{36}\})(\{[0-9A-Fa-f-]{36}\})$') { throw "-Tip: {clsid}{profile}, as -List prints it" }
+    $ids = @($Matches[1], $Matches[2])
+    if ($Name -notmatch '^[a-z0-9]+$') { throw "-Name: a short name in lowercase letters and digits" }
+    $k = @()
+    if ("ja" -in $Tests) { $k += $ja }
+    if ("mix" -in $Tests) { $k += $mix }
+    if ("en" -in $Tests) { $k += $en }
+    $profiles[$Name] = @{ ids = $ids; product = (Tip-Name $ids[0] $ids[1]); keys = "16"; live = [bool]$Live; kinds = $k }
+    $Imes = @($Name)
 }
 
 if ($Group -eq "heldout") {
@@ -73,7 +121,12 @@ if ($Group -eq "heldout") {
 } else {
     $setDir = if ($public) { "$root\sets" } else { "$K\dev\sets" }; $ext = ".tsv"
 }
-$kinds = Get-Content "$setDir\sets.json" -Raw | ConvertFrom-Json -AsHashtable
+$kinds = @{}
+(Get-Content "$setDir\sets.json" -Raw -Encoding utf8 | ConvertFrom-Json).PSObject.Properties | ForEach-Object { $kinds[$_.Name] = "$($_.Value)" }
+# UTF-8 without a BOM, in Windows PowerShell 5.1 too.
+function Write-Utf8([string]$path, [string[]]$lines) {
+    [IO.File]::WriteAllText($path, (($lines -join "`r`n") + "`r`n"), (New-Object Text.UTF8Encoding $false))
+}
 if (-not $Sets) { $Sets = $kinds.Keys | Sort-Object }
 $runId = (Get-Date -Format "yyyyMMdd-HHmmss") + "-real"
 $run = if ($public) { "$root\results\$runId" } else { "$K\$Group\runs\$runId" }
@@ -137,10 +190,10 @@ foreach ($ime in $Imes) {
         continue
     }
     # TEKITO's live conversion is a setting (user.db, Japanese and Mix): on for
-    # the live profile, off for the others; the user's values are put back at
+    # the live profiles, off for the others; the user's values are put back at
     # the end.
     if ($ime -like "tekito*") {
-        $want = if ($ime -eq "tekitolive") { 1 } else { 0 }
+        $want = if ($p.live) { 1 } else { 0 }
         $was = python "$lib\set_live.py" $want
         if ($null -eq $script:liveWas) { $script:liveWas = $was }
         Start-Sleep -Seconds 2
@@ -206,10 +259,9 @@ Remove-Item -Recurse -Force $work
 @{ group = $Group; kind = "real-ime"; note = $Note; date = (Get-Date -Format "yyyy-MM-dd HH:mm"); done = $done; skipped = $skipped
    windows = $windows; imes = $imeInfo; learning = $Learning; sets_sha256 = $setHash
    harness = "ImeBench " + (Get-FileHash "$K\ImeBench.exe").Hash.Substring(0, 12).ToLower() } |
-    ConvertTo-Json -Depth 4 | Set-Content "$run\meta.json" -Encoding utf8NoBOM
+    ConvertTo-Json -Depth 4 | ForEach-Object { Write-Utf8 "$run\meta.json" $_ }
 # The hash of every file as measured: the check sees any later edit.
-Get-ChildItem $run -Recurse -File | Where-Object Name -ne "manifest.sha256" | Sort-Object FullName |
-    ForEach-Object { "{0}  {1}" -f (Get-FileHash $_.FullName).Hash.ToLower(), $_.FullName.Substring($run.Length + 1).Replace("\", "/") } |
-    Set-Content "$run\manifest.sha256" -Encoding utf8NoBOM
+Write-Utf8 "$run\manifest.sha256" @(Get-ChildItem $run -Recurse -File | Where-Object Name -ne "manifest.sha256" | Sort-Object FullName |
+    ForEach-Object { "{0}  {1}" -f (Get-FileHash $_.FullName).Hash.ToLower(), $_.FullName.Substring($run.Length + 1).Replace("\", "/") })
 if ($skipped) { "skipped: " + ($skipped -join "; ") }
 "real-IME outputs in $run; score with: python bench.py score <engine run> --with $run"
