@@ -46,6 +46,12 @@ header .right { margin-left: auto; display: flex; align-items: center; gap: 8px;
 .hbtn { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 8px;
         color: var(--ink); font-size: 13px; background: var(--page); white-space: nowrap; }
 .hbtn:hover { background: var(--tag); text-decoration: none; }
+.ghbtn { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; color: var(--ink); }
+.ghbtn:hover { background: var(--tag); }
+.repo { display: flex; align-items: center; gap: 12px; margin: 40px 0 0; padding: 14px 18px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); }
+.repo:hover { background: var(--side); border-color: var(--line-2); text-decoration: none; }
+.repo .rt { min-width: 0; font-family: "M PLUS 1 Code", monospace; font-size: 14px; overflow-wrap: anywhere; }
+.repo .ra { margin-left: auto; color: var(--ink-3); font-size: 18px; }
 .lang { display: inline-flex; border: 1px solid var(--line-2); border-radius: 8px; overflow: hidden; }
 .lang button { border: 0; background: var(--page); color: var(--ink-2); font: inherit; font-size: 13px; height: 30px; padding: 0 10px; cursor: pointer; }
 .lang button[aria-pressed="true"] { background: var(--ink); color: var(--page); }
@@ -216,6 +222,7 @@ svg text { font-family: "Noto Sans JP", sans-serif; }
   header .right, .menu-btn, aside, .scrim, .tip, .noprint, .more, .pager, .tabs, #brbody, .exctl { display: none !important; }
   .layout { display: block; }
   main { padding: 10px 0 0; max-width: none; zoom: .74; }
+  body.p-ime main { zoom: .72; }
   h1 { font-size: 26px; margin-bottom: 6px; } h2 { margin: 20px 0 6px; }
   .legend { margin: 12px 0 0; padding: 6px 0; }
   .card { padding: 12px 16px 10px; margin-bottom: 10px; break-inside: avoid; }
@@ -241,7 +248,9 @@ svg text { font-family: "Noto Sans JP", sans-serif; }
   .refh { margin: 6px 0 2px; padding-top: 4px; }
   h2, h3, .sub { break-after: avoid; }
   .keep { break-inside: avoid; }
-  .pfoot { margin-top: 16px; padding-top: 8px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--ink-3); break-inside: avoid; }
+  .repo { margin: 6px 0 0; padding: 3px 10px; gap: 10px; break-inside: avoid; } .repo svg { width: 16px; height: 16px; }
+  .repo .rt { font-size: 12px; } .repo .ra { display: none; }
+  .pfoot { margin-top: 4px; padding-top: 3px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--ink-3); break-inside: avoid; }
   .pfoot img { height: 14px; }
 }
 </style>
@@ -251,6 +260,7 @@ svg text { font-family: "Noto Sans JP", sans-serif; }
   <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
   <a class="brand" href="#"><img class="icon" src="icon.png" alt=""><img class="wordmark" src="logotext.svg" alt="IME精度測定 IME Benchmark system"></a>
   <div class="right">
+    <a class="ghbtn" href="https://github.com/Capitata-dev/ime-benchmark-system" aria-label="GitHub" title="GitHub"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
     <a class="hbtn" id="pdf" href="report-summary.ja.pdf"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 2v7m0 0L4 6m3 3 3-3M2.5 11.5h9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>PDF</a>
     <div class="lang" role="group" aria-label="Language"><button data-lang="ja">JA</button><button data-lang="en">EN</button></div>
   </div>
@@ -343,6 +353,15 @@ const ENGINE = {
   "Google 日本語入力": ["非公開", "Not published"], "Microsoft IME": ["非公開", "Not published"], "Copilot Keyboard": ["非公開", "Not published"] };
 // Tag only the input methods that converted with an AI model as measured.
 const AI_MODEL = { "shunti IME": "shuntelligence", "Meltype": "zenz-v3.2-small" };
+// Each input method's own page: GitHub where it is published there, otherwise its official site.
+const LINKS = { "TEKITO": "https://github.com/Capitata-dev/tekito", "shunti IME": "https://github.com/shuntilettuce/Japanese-IME-for-HarmonyOS-next",
+  "Meltype": "https://github.com/meltype/Meltype", "Mozkey": "https://github.com/koyasi777/mozkey", "Mozc": "https://github.com/google/mozc",
+  "Sweet IME": "https://github.com/frost-1256/sweet-ime", "Beki IME": "https://nyk2.sakura.ne.jp/BekiIME/",
+  "Google 日本語入力": "https://www.google.co.jp/ime/", "Copilot Keyboard": "https://www.microsoft.com/ja-jp/area/atlife/copilotkeyboard",
+  "Microsoft IME": "https://support.microsoft.com/windows/microsoft-japanese-ime-da40471d-6b91-4042-ae8b-713a96476916" };
+const linkText = u => { const x = new URL(u); return x.host.startsWith("support.") ? x.host : (x.host + x.pathname).replace(/^www\./, "").replace(/\/$/, ""); };
+const WEB_ICON = w => `<svg width="${w}" height="${w}" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4 2.8 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.2 5.5 5.2 8S6 12.5 8 14.5"/></svg>`;
+const GH_ICON = w => `<svg width="${w}" height="${w}" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>`;
 // One line on an input method's own page, where how it was measured needs saying.
 const IME_NOTES = { "TEKITO": ["日本語モードは日本語専用モード、Mix モードは日英混在モード、Auto モードは英語専用モードとして扱いました。",
                                "Its Japanese mode counts as a Japanese-only mode, Mix as a mixed Japanese–English mode, and Auto as an English-only mode."] };
@@ -522,7 +541,8 @@ function imePage(slug) {
     <h2>${t("perTest")}${CO()}${t("viewNormal")}</h2><div class="legend plain"><span>${swatch(b)} ${esc(b)}${PAR(t("ciLine"))}</span><span><i style="width:8px;height:8px;border-radius:50%;background:var(--ink-3);opacity:.35"></i>${t("dotsLeg")}</span></div>${normal.map(unitHtml).join("")}
     ${live.length ? `<h2>${t("perTest")}${CO()}${t("viewLive")}</h2>${live.map(unitHtml).join("")}` : ""}
     ${only.length ? `<div class="keep"><h2>${t("onlyTitle")}</h2><p class="sdesc">${fmt("onlyNote", only.length)}</p><div class="card"><div class="scroll"><table><tr><th>${t("set")}</th><th>${t("meant")}</th><th>${esc(dispName(ju.name))}</th></tr>${only.slice(0, PRINT ? 8 : 12).map(o =>
-      `<tr><td class="nw"><code>${esc(code(o.n))}</code></td><td>${esc(o.meant)}</td><td style="color:var(--lo)">${esc(o.out)}</td></tr>`).join("")}</table></div></div></div>` : ""}`;
+      `<tr><td class="nw"><code>${esc(code(o.n))}</code></td><td>${esc(o.meant)}</td><td style="color:var(--lo)">${esc(o.out)}</td></tr>`).join("")}</table></div></div></div>` : ""}
+    ${LINKS[b] ? `<a class="repo" href="${LINKS[b]}">${(LINKS[b].includes("github.com") ? GH_ICON : WEB_ICON)(22)}<span class="rt">${esc(linkText(LINKS[b]))}</span><span class="ra">→</span></a>` : ""}`;
 }
 
 // --- One test: accuracy (standard, then live), the sentences, the statistics.
@@ -724,7 +744,7 @@ function screenPage(r) {
 // --- PDFs: summary (both conversions and the conditions), full (then the method and every test), one input method.
 function printPage() {
   const foot = `<div class="pfoot"><span>${t("generated")}${CO()}${esc(DATA.generated || "")}${SEP()}${t("webpage")}</span><img src="capitata.svg" alt="Capitata"></div>`;
-  if (PMODE === "ime") return imePage(PIME) + foot;
+  if (PMODE === "ime") { document.body.classList.add("p-ime"); return imePage(PIME) + foot; }
   const dates = allSystems().map(x => (x.date || "").slice(0, 10));
   let h = `<section class="pp first"><h1>${t("title")}</h1><p class="lead">${t("lead")}</p><p class="meta">${t("period")} ${dayRange(dates)}${SEP()}${t("learnOff")}</p>${legend()}
     <h2>${t("viewNormal")}</h2>${modeSections("normal", "h3")}</section>`;
