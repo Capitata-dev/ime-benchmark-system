@@ -172,3 +172,9 @@ IME精度測定は [Capitata](https://capitata.dev) が開発しています。
     </picture>
   </a>
 </p>
+
+## 計測協力
+
+計測結果をご提出いただいた方々です。ありがとうございます。
+
+- [ulong32](https://github.com/ulong32)：Mozkey 1.4.0

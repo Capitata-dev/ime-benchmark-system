@@ -58,7 +58,7 @@ those shown, are especially welcome.
 
 ### What is published, and the license
 
-- A run folder records the date, the Windows version, the input method's name, version and DLL location, the learning setting and each sentence's output. No user name is recorded. The names given to the result (`-Name`, `-By`) and the folder name are published. Your GitHub account name is shown on the input method's page as the one who measured; say so in the pull request if you do not want it.
+- A run folder records the date, the Windows version, the input method's name, version and DLL location, the learning setting and each sentence's output. No user name is recorded. The names given to the result (`-Name`, `-By`) and the folder name are published. Your GitHub account name is shown on the input method's page and in the README as the one who measured; say so in the pull request if you do not want it.
 - Results you send are published under CC BY 4.0.
 
 ## Proposing a change

@@ -38,3 +38,7 @@ jobs:
         run: |
           python tools/bench.py judge-export dev --size 100000 | tee -a "$GITHUB_STEP_SUMMARY"
           echo "Outputs not judged yet are judged by the maintainers after merge (labels.tsv)." >> "$GITHUB_STEP_SUMMARY"
+      - name: To fill in before the page is published
+        run: |
+          python tools/site.py --out "$RUNNER_TEMP/site" > site.log || { cat site.log; exit 1; }
+          sed -n 's/^to fill in: //p' site.log | while read -r l; do echo "::warning::$l"; echo "- To fill in by the maintainers: $l" >> "$GITHUB_STEP_SUMMARY"; done

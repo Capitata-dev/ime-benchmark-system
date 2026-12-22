@@ -1,0 +1,56 @@
+{
+ "Beki IME": {
+  "engine": ["独自", "Own"],
+  "link": "https://nyk2.sakura.ne.jp/BekiIME/",
+  "checked": ["0.81.0.1384"]
+ },
+ "Copilot Keyboard": {
+  "engine": ["非公開", "Not published"],
+  "link": "https://www.microsoft.com/ja-jp/area/atlife/copilotkeyboard",
+  "checked": ["1.0.0.11040"]
+ },
+ "Google 日本語入力": {
+  "engine": ["非公開", "Not published"],
+  "link": "https://www.google.co.jp/ime/",
+  "checked": ["3.35.6350.0"]
+ },
+ "Meltype": {
+  "engine": ["Mozc + zenz-v3.2-small", "Mozc + zenz-v3.2-small"],
+  "ai_model": "zenz-v3.2-small",
+  "link": "https://github.com/meltype/Meltype",
+  "checked": ["1.8.0"]
+ },
+ "Microsoft IME": {
+  "engine": ["非公開", "Not published"],
+  "link": "https://support.microsoft.com/windows/microsoft-japanese-ime-da40471d-6b91-4042-ae8b-713a96476916",
+  "checked": ["10.0.26100.9818 (WinBuild.160101.0800)"]
+ },
+ "Mozc": {
+  "engine": ["Mozc", "Mozc"],
+  "link": "https://github.com/google/mozc",
+  "checked": ["3.34.6345.100"]
+ },
+ "Mozkey": {
+  "engine": ["Mozc", "Mozc"],
+  "note": ["既定の設定では英字表記辞書にある語のみ英字になるため、英単語を含む日本語は比較の対象外としました。ライブ変換の標準の結果（確定まで約 0.45 秒）は、Zenz 補正（既定の設定では打ち終わりの約 0.9 秒後に開始）を含みません。", "With its default settings only words in its English spelling dictionary come out in English, so Japanese with English words is not compared. The standard live conversion results (committed after about 0.45 s) do not include its Zenz correction, which by default starts about 0.9 s after the last key."],
+  "link": "https://github.com/koyasi777/mozkey",
+  "checked": ["1.4.0"]
+ },
+ "shunti IME": {
+  "engine": ["shuntelligence", "shuntelligence"],
+  "ai_model": "shuntelligence",
+  "link": "https://github.com/shuntilettuce/Japanese-IME-for-HarmonyOS-next",
+  "checked": ["0.8.5"]
+ },
+ "Sweet IME": {
+  "engine": ["独自", "Own"],
+  "link": "https://github.com/frost-1256/sweet-ime",
+  "checked": ["2.2.0"]
+ },
+ "TEKITO": {
+  "engine": ["独自", "Own"],
+  "note": ["日本語は日本語モード、英単語を含む日本語と英文は Mix モードで比較しました。", "Japanese is compared in its Japanese mode; Japanese with English words and English sentences in Mix."],
+  "link": "https://github.com/Capitata-dev/tekito",
+  "checked": ["1.2.0"]
+ }
+}
