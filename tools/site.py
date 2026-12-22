@@ -135,11 +135,62 @@ ADDED_VERSIONS = {
 }
 # Install-record versions that differ from the version the project releases under.
 RELEASE_VERSIONS = {("mozkey", "101.3.0"): "1.3.0", ("mozkey", "101.4.0"): "1.4.0"}
-# Results sent as pull requests: bundle, and the GitHub account that measured it.
-CONTRIBUTED = {"20261222-171951-real": "ulong32", "20261222-194901-real": "ulong32"}
+# Who measured a bundle, where the commit that added it does not say or is not
+# to be shown: bundle, and the GitHub account ("" to show none).
+CONTRIBUTED: dict[str, str] = {}
+MAINTAINERS = {"Canta360"}
+# What the page says about each input method that no bundle records. "checked":
+# the versions it was checked for; a new version has to be added there by hand.
+IMES = json.loads((Path(__file__).parent / "imes.json").read_text(encoding="utf-8"))
 C3_ORDER = ["jaA", "jaB", "jaC", "jaslip", "jactx", "postsja", "postsjaslip", "ajimee", "mozc", "mixA", "mixB", "mixC", "mixslip", "postsmix", "postsmixslip",
             "mixArun", "mixBrun", "mixCrun", "mixsliprun", "postsmixrun", "postsmixsliprun",
             "mixA2", "mixB2", "mixC2", "mixslip2", "postsmix2", "postsmixslip2", "en", "enslip", "postsen", "postsenslip"]
+
+
+def contributors() -> dict[str, str | None]:
+    """Bundle to the GitHub account that added it, "" for a maintainer, None if the commit does not say."""
+    git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, encoding="utf-8").stdout
+    out: dict[str, str | None] = {}
+    if git("rev-parse", "--is-shallow-repository").strip() == "false":
+        who = None
+        for line in git("log", "--diff-filter=A", "--name-only", "--format=@%ae", "--", "results/*/meta.json").splitlines():
+            if line.startswith("@"):
+                m = re.fullmatch(r"@(?:\d+\+)?([^@]+)@users\.noreply\.github\.com", line)
+                who = ("" if m[1] in MAINTAINERS else m[1]) if m else None
+            elif line:
+                out[line.split("/")[1]] = who
+    return out | CONTRIBUTED
+
+
+def gaps(data: dict, custom: list[dict]) -> list[str]:
+    """What has to be filled in by hand before the page is right."""
+    out = set()
+    readmes = {f: (ROOT / f).read_text(encoding="utf-8").splitlines() for f in ("README.md", "README_JP.md")}
+    shown = [d for e in data["sets"].values() for d in e["systems"]] + [d for v in data.get("extra", {}).values() for d in v]
+    for d in shown + custom:
+        name, bundle, version = base_ime(d["name"]), d["bundle"], d["version"]
+        sender = d.get("sender", d["by"])   # a custom run's "by" is the name its sender asked for
+        if name not in IMES:
+            out.add(f"{name}: not in tools/imes.json (and its display name in NAMES, site.py)")
+        elif version not in IMES[name]["checked"]:
+            out.add(f"{name} {version or '(no version recorded)'}: check its engine, AI model and note, then add the version to \"checked\" in tools/imes.json")
+        if not re.search(r"\d", version):
+            out.add(f"{bundle}: no version of {name}; add it to ADDED_VERSIONS, site.py")
+        if d["learning"] != "off":
+            out.add(f"{bundle}: learning is {d['learning'] or 'not recorded'}; the page says it is off")
+        if d.get("pending"):
+            out.add(f"{bundle}: outputs of {name} not judged yet (labels.tsv)")
+        if sender is None:
+            out.add(f"{bundle}: the commit does not say who measured it; add it to CONTRIBUTED, site.py")
+        entry = f"[{sender}](https://github.com/{sender})"
+        for f, lines in readmes.items():
+            if sender and not any(entry in l and f"{name} {version}" in l for l in lines):
+                out.add(f"{f}: add {entry} with {name} {version} at the bottom")
+    for r in data["overview"]["rows"]:
+        if r["name"] == base_ime(r["name"]) and r["name"] not in JAPANESE:
+            out.add(f"{r['name']}: in no comparison; add it to JAPANESE, site.py")
+    return sorted(out)
+
 
 def test_sets(data: dict, test: str) -> list[str]:
     """The sets of one kind of test, in page order."""
@@ -253,11 +304,13 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(ROOT / "site"))
     ap.add_argument("--pdf", action="store_true", help="also write report.ja.pdf and report.en.pdf (A4) with a headless Chrome or Edge")
+    ap.add_argument("--strict", action="store_true", help="fail when something the page says by hand is missing or out of date")
     args = ap.parse_args()
     sets = bench.load_sets("dev")
     labels = bench.load_labels("dev")
     data = {"sets": {}, "commitments": [], "generated": datetime.date.today().isoformat()}
     custom: dict[tuple[str, str], dict] = {}
+    measured_by = contributors()
     # A bundle still being measured has no meta.json yet.
     for bundle in sorted(p for p in (ROOT / "results").iterdir() if (p / "meta.json").is_file()):
         meta = json.loads((bundle / "meta.json").read_text(encoding="utf-8"))
@@ -284,7 +337,7 @@ def main() -> int:
             info = imes.get(ime_key) or next((v for k, v in imes.items() if ime_key.startswith(k)), "")
             row_out = {f"{r['source']}:{r['id']}": texts.get((r["source"], r["id"]), "") for r in s["rows"]}
             sysd = {
-                "system": system, "name": display(system), "bundle": bundle.name, "verified": verified, "by": CONTRIBUTED.get(bundle.name, ""),
+                "system": system, "name": display(system), "bundle": bundle.name, "verified": verified, "by": measured_by.get(bundle.name, ""),
                 "harness": meta.get("harness", ""),
                 "date": meta.get("date", ""), "learning": meta.get("learning", ""), "windows": windows_name(meta.get("windows", "")),
                 "version": info if isinstance(info, str) else (info.get("product_version") or f"{info.get('product', '')} {info.get('version', '')}".strip()),
@@ -313,7 +366,8 @@ def main() -> int:
                 sysd["name"] = display(sysd["system"])
             if changed:
                 run = custom.setdefault((bundle.name, system), {"id": f"{bundle.name}|{system}", "name": sysd["name"], "version": sysd["version"], "date": sysd["date"],
-                                                                "changed": [c.strip() for c in re.split("[;\uff1b]", changed) if c.strip()], "wait": wait, "by": meta.get("by", ""), "verdicts": {}})
+                                                                "changed": [c.strip() for c in re.split("[;\uff1b]", changed) if c.strip()], "wait": wait, "by": meta.get("by", ""), "verdicts": {},
+                                                                "bundle": bundle.name, "learning": sysd["learning"], "sender": sysd["by"]})
                 run["verdicts"][set_name] = per
                 continue
             if system in OWN_PAGE_ONLY:
@@ -353,6 +407,7 @@ def main() -> int:
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     finish(data)
+    missing = gaps(data, list(custom.values()))
     data["custom"] = rank_custom(data, list(custom.values()))
     write_page(out / "index.html", data)
     if old["sets"]:
@@ -363,6 +418,10 @@ def main() -> int:
     for name in ("capitata.svg", "capitata-dark.png"):
         shutil.copyfile(ROOT / "assets" / name, out / name)
     print(f"wrote {out / 'index.html'}: {len(data['sets'])} sets; old.html: {len(old['sets'])} sets")
+    for g in missing:
+        print(f"to fill in: {g}")
+    if missing and args.strict:
+        return 1
     if args.pdf:
         write_pdfs(out, data)
     return 0
@@ -374,6 +433,7 @@ def write_page(path: Path, data: dict, template: str = "site_template.html") -> 
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     guides = [(ROOT / f).read_text(encoding="utf-8").strip() for f in ("AI_GUIDE_JP.md", "AI_GUIDE.md")]
     page = page.replace("/*AI_GUIDE*/[]", json.dumps(guides, ensure_ascii=False).replace("</", "<\\/"))
+    page = page.replace("/*IMES*/{}", json.dumps(IMES, ensure_ascii=False).replace("</", "<\\/"))
     path.write_text(page.replace("/*DATA*/null", payload), encoding="utf-8", newline="\n")
 
 

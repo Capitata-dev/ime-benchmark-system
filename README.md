@@ -219,3 +219,9 @@ IME Benchmark system is made by [Capitata](https://capitata.dev).
     </picture>
   </a>
 </p>
+
+## Contributors of results
+
+Thank you to everyone who has measured and sent results.
+
+- [ulong32](https://github.com/ulong32): Mozkey 1.4.0

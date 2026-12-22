@@ -20,10 +20,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # who added each result
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python tools/site.py --out site --pdf   # ubuntu-latest has Google Chrome for the A4 PDFs
+      - run: python tools/site.py --out site --pdf --strict   # ubuntu-latest has Google Chrome for the A4 PDFs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

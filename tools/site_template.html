@@ -418,28 +418,14 @@ const SETS = {
   c3_postsen: ["POST-EN", "投稿・英語", "Posts, English"], c3_postsenslip: ["POST-EN-SLIP", "投稿・英語・打ち間違い 1 か所", "Posts, English, one slip"],
 };
 const EXAMPLE = { ja: "okutteokimashita.", mix: "kono pc haugokigaosoi.", mixrun: "konopchaugokigaosoi.", en: "I sent the email." };
-// What each input method converts with, as measured: published notes plus the installed files and settings.
-const ENGINE = {
-  "TEKITO": ["独自", "Own"], "shunti IME": ["shuntelligence", "shuntelligence"], "Meltype": ["Mozc + zenz-v3.2-small", "Mozc + zenz-v3.2-small"],
-  "Beki IME": ["独自", "Own"], "Mozkey": ["Mozc", "Mozc"], "Mozc": ["Mozc", "Mozc"], "Sweet IME": ["独自", "Own"],
-  "Google 日本語入力": ["非公開", "Not published"], "Microsoft IME": ["非公開", "Not published"], "Copilot Keyboard": ["非公開", "Not published"] };
-// Tag only the input methods that converted with an AI model as measured.
-const AI_MODEL = { "shunti IME": "shuntelligence", "Meltype": "zenz-v3.2-small" };
-// Each input method's own page: GitHub where it is published there, otherwise its official site.
-const LINKS = { "TEKITO": "https://github.com/Capitata-dev/tekito", "shunti IME": "https://github.com/shuntilettuce/Japanese-IME-for-HarmonyOS-next",
-  "Meltype": "https://github.com/meltype/Meltype", "Mozkey": "https://github.com/koyasi777/mozkey", "Mozc": "https://github.com/google/mozc",
-  "Sweet IME": "https://github.com/frost-1256/sweet-ime", "Beki IME": "https://nyk2.sakura.ne.jp/BekiIME/",
-  "Google 日本語入力": "https://www.google.co.jp/ime/", "Copilot Keyboard": "https://www.microsoft.com/ja-jp/area/atlife/copilotkeyboard",
-  "Microsoft IME": "https://support.microsoft.com/windows/microsoft-japanese-ime-da40471d-6b91-4042-ae8b-713a96476916" };
+// tools/imes.json, put in by site.py: what each input method converts with as measured, its AI
+// model if it converted with one, its page, and a line on how it was measured where needed.
+const IMES = /*IMES*/{};
+const pickIme = k => Object.fromEntries(Object.entries(IMES).filter(([, v]) => v[k]).map(([n, v]) => [n, v[k]]));
+const ENGINE = pickIme("engine"), AI_MODEL = pickIme("ai_model"), LINKS = pickIme("link"), IME_NOTES = pickIme("note");
 const linkText = u => { const x = new URL(u); return x.host.startsWith("support.") ? x.host : (x.host + x.pathname).replace(/^www\./, "").replace(/\/$/, ""); };
 const WEB_ICON = w => `<svg width="${w}" height="${w}" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4 2.8 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.2 5.5 5.2 8S6 12.5 8 14.5"/></svg>`;
 const GH_ICON = w => `<svg width="${w}" height="${w}" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>`;
-// One line on an input method's own page, where how it was measured needs saying.
-const IME_NOTES = { "TEKITO": ["日本語は日本語モード、英単語を含む日本語と英文は Mix モードで比較しました。",
-                               "Japanese is compared in its Japanese mode; Japanese with English words and English sentences in Mix."],
-  "Mozkey": ["既定の設定では英字表記辞書にある語のみ英字になるため、英単語を含む日本語は比較の対象外としました。ライブ変換の標準の結果（確定まで約 0.45 秒）は、Zenz 補正（既定の設定では打ち終わりの約 0.9 秒後に開始）を含みません。",
-             "With its default settings only words in its English spelling dictionary come out in English, so Japanese with English words is not compared. The standard live conversion results (committed after about 0.45 s) do not include its Zenz correction, which by default starts about 0.9 s after the last key."] };
-
 const Q = new URLSearchParams(location.search);
 const PRINT = Q.has("print"), PMODE = Q.get("print") || "", PIME = Q.get("ime") || "";
 let lang = 0;

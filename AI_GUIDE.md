@@ -50,7 +50,7 @@ You are helping someone send an input method (IME) result to the IME accuracy be
 # What is published, and the license
 - Recorded: date, Windows version, input method name, version and DLL location, learning setting, each sentence's output (no user name)
 - The run folder's name, -Name and -By are published
-- The sender's GitHub account name is shown on the input method's page as the one who measured (say so in the pull request if they do not want it)
+- The sender's GitHub account name is shown on the input method's page and in the README as the one who measured (say so in the pull request if they do not want it)
 - Results sent are published under CC BY 4.0
 
 More: https://github.com/Capitata-dev/ime-benchmark-system/blob/main/CONTRIBUTING.md

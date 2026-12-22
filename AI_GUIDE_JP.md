@@ -50,7 +50,7 @@
 # 公開される情報とライセンス
 - 記録される情報：計測日、Windows の版、IME の名前・版・DLL の場所、学習設定、各文の出力（ユーザー名は含みません）
 - 結果フォルダ名、-Name、-By は公開されます
-- 提出者の GitHub のアカウント名を、計測協力者として IME のページに掲載します（希望しない場合はプルリクエストに書きます）
+- 提出者の GitHub のアカウント名を、計測協力者として IME のページと README に掲載します（希望しない場合はプルリクエストに書きます）
 - 提出した結果は CC BY 4.0 で公開されます
 
 詳しい説明：https://github.com/Capitata-dev/ime-benchmark-system/blob/main/CONTRIBUTING_JP.md
