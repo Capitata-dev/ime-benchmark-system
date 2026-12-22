@@ -170,6 +170,12 @@ the time its keys take) and scores it from the raw outputs; scores in a
 submission are never used.
 Maintainers judge new outputs and add them to `labels.tsv`.
 
+## Contributors of results
+
+Thank you to everyone who has measured and sent results.
+
+- [ulong32](https://github.com/ulong32): Mozkey 1.4.0
+
 ## Planned
 
 - The effort to fix a result, as the extra keys it takes.
@@ -219,9 +225,3 @@ IME Benchmark system is made by [Capitata](https://capitata.dev).
     </picture>
   </a>
 </p>
-
-## Contributors of results
-
-Thank you to everyone who has measured and sent results.
-
-- [ulong32](https://github.com/ulong32): Mozkey 1.4.0

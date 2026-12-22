@@ -185,7 +185,7 @@ def gaps(data: dict, custom: list[dict]) -> list[str]:
         entry = f"[{sender}](https://github.com/{sender})"
         for f, lines in readmes.items():
             if sender and not any(entry in l and f"{name} {version}" in l for l in lines):
-                out.add(f"{f}: add {entry} with {name} {version} at the bottom")
+                out.add(f"{f}: add {entry} with {name} {version}")
     for r in data["overview"]["rows"]:
         if r["name"] == base_ime(r["name"]) and r["name"] not in JAPANESE:
             out.add(f"{r['name']}: in no comparison; add it to JAPANESE, site.py")

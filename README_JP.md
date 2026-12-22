@@ -134,6 +134,12 @@ push するたびに、`tools/site.py` が[結果ページ](https://capitata-dev
 
 まだ判定していない出力は、メンテナーが判定して `labels.tsv` に足します。
 
+## 計測協力
+
+計測結果をご提出いただいた方々です。ありがとうございます。
+
+- [ulong32](https://github.com/ulong32)：Mozkey 1.4.0
+
 ## 今後の予定
 
 - 直す手間を、正解にするまでの追加のキー数で出す
@@ -172,9 +178,3 @@ IME精度測定は [Capitata](https://capitata.dev) が開発しています。
     </picture>
   </a>
 </p>
-
-## 計測協力
-
-計測結果をご提出いただいた方々です。ありがとうございます。
-
-- [ulong32](https://github.com/ulong32)：Mozkey 1.4.0
