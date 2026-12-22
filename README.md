@@ -108,19 +108,23 @@ kappa 0.94); Sonnet does routine judging.
 
 2. Run `runner\ImeBench.exe`, click its text box, and switch to the input
    method and mode to measure as usual (Win+Space and so on).
-3. Choose the set, the mode and whether learning is on, then press **Start**.
-   If the first three rows stay romaji, it stops and tells you. "Time to commit"
-   can be made longer (0.45 s is standard).
+3. Choose the test, the mode, whether learning is on and whether the input
+   method's settings are its defaults, then press **Start**. **Measure all**
+   runs every test. If settings are changed, enter them under "Changed
+   settings" (the result goes to Custom settings). "Time to commit" can be made
+   longer (0.45 s is standard). If the first three rows stay romaji, it stops
+   and tells you.
 
 While it runs, it shows the rows and time left. Touching the mouse or keys
-pauses it; it goes on 5 s after they stop, typing the row it was on again.
+pauses it; it goes on 5 s after they stop, typing the row it was on again. If
+another input method gets switched on, it waits until you switch back.
 
 The window is in Japanese or English. Results go to
 `results/<date-time>-<name>-<mode>/`:
 
 - `out/`: the outputs
 - `meta.json`: Windows build, the input method's DLL and version, mode,
-  learning, the set's SHA-256, the app's hash
+  learning, changed settings, time to commit, the set's SHA-256, the app's hash
 - `times/`: when each row was typed
 - `manifest.sha256`: the hash of every file
 
@@ -131,8 +135,7 @@ python tools\bench.py check results\<run>
 python tools\bench.py score results\<run>
 ```
 
-`runner\realime.ps1` measures several tests in one go from a command line. Use it
-for results with changed settings (Custom settings), as it records the changes;
+`runner\realime.ps1` measures several tests in one go from a command line;
 see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Results page
