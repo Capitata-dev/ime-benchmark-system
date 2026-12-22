@@ -151,6 +151,8 @@ h3 { font-size: 16px; margin: 0; font-weight: 700; }
 .trk i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; }
 .trk .ci { top: 4px; bottom: auto; height: 2px; background: var(--ink); border-radius: 0; opacity: .75; }
 .trk .ce { top: 1px; bottom: auto; width: 1.5px; height: 8px; background: var(--ink); border-radius: 0; opacity: .75; }
+.longer { font-size: 11.5px; color: var(--ink-3); margin-left: 6px; white-space: nowrap; }
+.trk i.lg, .dtrk .lg { position: absolute; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border: 2px solid; border-radius: 50%; background: var(--page); opacity: 1; z-index: 2; }
 .row.ref .nm { color: var(--ink-3); } .row.ref .v { color: var(--ink-3); font-weight: 500; } .row.ref .trk i { opacity: .55; }
 .refh { margin: 10px 0 4px; padding-top: 8px; border-top: 1px dashed var(--line-2); font-size: 12px; color: var(--ink-3); }
 .tie { flex: none; font-size: 11px; line-height: 1; padding: 3px 6px; border-radius: 4px; background: var(--key-bg); color: var(--key); }
@@ -302,14 +304,15 @@ const T = {
   joinTime: ["計測には IME 1 種につき数時間を要します。計測中に PC を操作すると、計測は一時停止します。", "One input method takes a few hours. Using the PC pauses the run."],
   joinCond: ["掲載の条件", "Conditions for publishing"],
   jcLearn: ["学習機能", "Learning"], jcLearnV: ["無効", "Off"],
-  jcSet: ["IME の設定", "Settings"], jcSetV: ["既定値（変更した設定はプルリクエストに記載）", "Defaults (note any change in the pull request)"],
+  jcSet: ["IME の設定", "Settings"], jcSetV: ["既定値。変更した結果は「自由設定」に掲載（-Changed で変更内容を記録）", "Defaults. Results with changed settings go to Custom settings (record the change with -Changed)"],
+  jcWait: ["ライブ変換の確定", "Live conversion commit"], jcWaitV: ["打ち終わりから約 0.45 秒後（全 IME 共通）。延長した結果は、標準の結果と同じ行に併記（順位の対象外。標準の結果も必要）。長すぎる場合は、メンテナーの判断で掲載しないことがあります", "About 0.45 s after the last key, the same for every input method. A result with a longer time is added to the row of the standard one, which is also needed (not ranked); the maintainers may leave out very long ones"],
   jcLive: ["ライブ変換", "Live conversion"], jcLiveV: ["通常入力は無効、ライブ変換の結果は有効", "Off for standard input, on for the live results"],
   jcTests: ["試験", "Tests"], jcTestsV: ["当該 IME で計測可能な全試験", "Every test the input method can take"],
   jcRun: ["1 回の計測", "One run"], jcRunV: ["IME 1 種、Windows 環境 1 種、学習設定 1 種", "One input method, one Windows build, one learning setting"],
   jcPub: ["掲載", "Publishing"], jcPubV: ["同一 IME・同一バージョンの結果が複数ある場合は、メンテナーが選択", "Several results for the same version: the maintainers choose"],
   joinData: ["公開される情報とライセンス", "What is published, and the license"],
   jdRec: ["記録される情報", "Recorded"], jdRecV: ["計測日、Windows のバージョン、IME の名称・バージョン・DLL の場所、学習設定、各文の出力（ユーザー名は含まず）", "Date, Windows version, input method name, version and DLL location, learning setting, each sentence's output (no user name)"],
-  jdName: ["名称", "Name"], jdNameV: ["結果名（-Name）と結果フォルダ名は公開", "The name given to the result (-Name) and the folder name are published"],
+  jdName: ["名称", "Name"], jdNameV: ["結果名（-Name）、結果フォルダ名、提出者の GitHub のアカウント名は公開（アカウント名は希望により非掲載）", "The name given to the result (-Name), the folder name and your GitHub account name are published (the account name can be left out on request)"],
   jdLic: ["ライセンス", "License"],
   joinGo: ["同意して GitHub へ進む", "Agree and continue to GitHub"],
   sideDev: ["開発者の方へ", "For developers"],
@@ -381,6 +384,13 @@ const T = {
   condTitle: ["計測条件", "Conditions"], ime: ["IME", "Input method"],
   condLearn: ["学習機能", "Learning"], condLearnV: ["全 IME で無効", "Off in every input method"], condLive: ["ライブ変換", "Live conversion"], condLiveV: ["無効（ライブ変換の結果を除く）", "Off (except for the live conversion results)"],
   condOther: ["その他の設定", "Other settings"], condOtherV: ["各 IME の既定値", "Each input method's defaults"],
+  condWait: ["ライブ変換の確定", "Live conversion commit"], condWaitV: ["打ち終わりから約 0.45 秒後（全 IME 共通）。延長した結果は、同じ行に時間と正解率を併記（順位の対象外）", "About 0.45 s after the last key, the same for every input method. A result with a longer time is added to the same row with its time (not ranked)"],
+  longer: ["{0} 秒で {1}%", "{1}% at {0} s"], measuredBy: ["計測協力", "Measured by"], longerLeg: ["確定までの時間を延ばした結果（順位の対象外）", "Longer time to commit (not ranked)"], longerTip: ["確定までの時間を {0} 秒に延ばした結果（順位の対象外）", "Committed after {0} s (not ranked)"],
+  viewCustom: ["自由設定", "Custom settings"], cuLead: ["設定を自由に変更した結果の順位です。通常入力とライブ変換は区別しません。既定の設定の順位とは別に集計しています。", "Results with any settings changed, ranked together whether or not live conversion is on. Ranked apart from the default results."],
+  cuNone: ["結果を募集しています。", "Open for results."], cuSet: ["設定", "Settings"], cuTime: ["確定まで", "Commit after"], cuDiff: ["既定との差", "vs default"], cuSec: ["{0} 秒", "{0} s"],
+  cuRules: ["条件", "Rules"], cuAll: ["すべての IME の順位", "Ranking of every input method"], cuR1: ["設定", "Settings"], cuR1V: ["自由。変更内容はすべて、各 IME のページに掲載", "Any. Every change is listed on the input method's page"],
+  cuR2: ["確定までの時間", "Time to commit"], cuR2V: ["打ち終わりから約 0.45 秒後。延長可（時間を表示）", "About 0.45 s after the last key; may be longer (shown)"],
+  cuR3: ["学習機能", "Learning"], cuR3V: ["無効", "Off"], cuR4: ["禁止事項", "Not allowed"], cuR4V: ["試験文の辞書への登録、試験文を使用した学習や調整", "Test sentences in a dictionary, or training or tuning on them"],
   heldTitle: ["事前に公開したハッシュ", "Hashes published in advance"], heldNote: ["c1 と c2 は、結果より先にハッシュを公開し、後日、内容を公開しました（heldout/）。", "c1 and c2 were published as hashes before any result, and in full later (heldout/)."],
   oldTitle: ["過去の計測結果", "Earlier results"], oldNote: ["以前の試験（第 1・2 サイクル）と、計測アプリ v0.4.0 より前の結果です。", "Results on the earlier tests (cycles 1 and 2), and from before runner v0.4.0."],
   ana_levels: ["紛れの多さと正解率", "Accuracy by ambiguity"], ana_scatter: ["2 試験の比較", "Two tests against each other"], ana_pair: ["IME 間の差", "Two input methods, test by test"], ana_table: ["試験別の正解率一覧", "Accuracy per test, all at once"],
@@ -427,8 +437,8 @@ const GH_ICON = w => `<svg width="${w}" height="${w}" viewBox="0 0 16 16" aria-h
 // One line on an input method's own page, where how it was measured needs saying.
 const IME_NOTES = { "TEKITO": ["日本語は日本語モード、英単語を含む日本語と英文は Mix モードで比較しました。",
                                "Japanese is compared in its Japanese mode; Japanese with English words and English sentences in Mix."],
-  "Mozkey": ["既定の設定では英字表記辞書にある語のみ英字になるため、英単語を含む日本語は比較の対象外としました。",
-             "With its default settings only words in its English spelling dictionary come out in English, so Japanese with English words is not compared."] };
+  "Mozkey": ["既定の設定では英字表記辞書にある語のみ英字になるため、英単語を含む日本語は比較の対象外としました。ライブ変換の標準の結果（確定まで約 0.45 秒）は、Zenz 補正（既定の設定では打ち終わりの約 0.9 秒後に開始）を含みません。",
+             "With its default settings only words in its English spelling dictionary come out in English, so Japanese with English words is not compared. The standard live conversion results (committed after about 0.45 s) do not include its Zenz correction, which by default starts about 0.9 s after the last key."] };
 
 const Q = new URLSearchParams(location.search);
 const PRINT = Q.has("print"), PMODE = Q.get("print") || "", PIME = Q.get("ime") || "";
@@ -446,9 +456,11 @@ function showTip(e, html) { tip.innerHTML = html; tip.style.display = "block"; c
 const hideTip = () => tip.style.display = "none";
 
 // Names and identity: one color and one shape per input method on every page.
+// A result with a longer time to Enter is named "Mozkey @1.50 (live)" and shown inside the row of the usual one.
 const isLive = n => / \(live\)$/.test(n);
-const baseIme = n => n.replace(/ \(live\)$/, "").replace(/ (Mix|Auto|Direct)$/, "");
-const modeOf = n => (n.replace(/ \(live\)$/, "").match(/ (Mix|Auto|Direct)$/) || [0, ""])[1];
+const noWait = n => n.replace(/ @[\d.]+/, "");
+const baseIme = n => noWait(n).replace(/ \(live\)$/, "").replace(/ (Mix|Auto|Direct)$/, "");
+const modeOf = n => (noWait(n).replace(/ \(live\)$/, "").match(/ (Mix|Auto|Direct)$/) || [0, ""])[1];
 const multiMode = b => DATA.overview.rows.some(r => baseIme(r.name) === b && modeOf(r.name));
 const dispName = n => { const b = baseIme(n), m = multiMode(b) ? (modeOf(n) || t("modeJa")) : ""; return m ? b + (lang ? ` (${m})` : `（${m}）`) : b; };
 const fullName = n => dispName(n) + (isLive(n) ? t("liveSuffix") : "");
@@ -458,7 +470,7 @@ const SHAPES = ["circle", "square", "triangle", "diamond", "cross", "tri-down", 
 function ident(name) {
   const known = ["Beki IME", "Copilot Keyboard", "Google 日本語入力", "Meltype", "Microsoft IME", "Mozc", "TEKITO", "shunti IME"];
   const others = [...new Set(DATA.overview.rows.map(r => baseIme(r.name)))].filter(n => !known.includes(n)).sort();
-  name = name.replace(/ \(live\)$/, "");
+  name = noWait(name).replace(/ \(live\)$/, "");
   const mode = known.find(k => name.startsWith(k + " "));
   if (mode) return { color: COLORS[known.indexOf(mode)], shape: "ostar" };
   const i = Math.max(0, known.includes(name) ? known.indexOf(name) : known.length + others.indexOf(name));
@@ -490,6 +502,10 @@ const sdesc = n => SETS[n] ? SETS[n][1 + lang] : "";
 const TESTS = ["ja", "mix", "mixrun", "en"];
 const GOODV = v => v === "exact" || v === "A";
 const rowOf = name => DATA.overview.rows.find(r => r.name === name);
+// The result with a longer time to Enter that goes with a row: on one set, and as a small tag.
+const longerOn = (name, n) => { const w = DATA.overview.waited.find(x => noWait(x.name) === name); return w && w.values[n] != null ? { sec: w.sec, fair: w.values[n] } : null; };
+const longerLeg = b => DATA.overview.waited.some(w => !b || baseIme(w.name) === b) ? `<span><svg width="11" height="11"><circle cx="5.5" cy="5.5" r="4" fill="none" stroke="currentColor" stroke-width="2"/></svg>${t("longerLeg")}</span>` : "";
+const longerTag = w => w ? `<span class="longer" title="${esc(fmt("longerTip", w.sec))}">${fmt("longer", w.sec, n1(w.fair))}</span>` : "";
 const sysFor = (name, n) => { const r = rowOf(name); return r && r.systems[n] ? DATA.sets[n].systems.find(x => x.system === r.systems[n]) : null; };
 const groupsIn = (v, mode) => DATA.groups.filter(g => g.view === v && (!mode || g.mode === mode));
 const testOfSet = n => TESTS.find(x => DATA.groups.some(g => g.test === x && g.sets.includes(n)));
@@ -517,13 +533,13 @@ function bars(list, ref, two) {
   const top = list[0];
   return `<div class="rows">${list.map((x, k) => {
     const c = ident(x.name).color;
-    return `<div class="row${ref ? " ref" : ""}${two ? " two" : ""}" data-tip="${esc(rowTip(x, ref ? null : top))}"><div class="nm">${swatch(x.name)}<span class="tx">${esc(dispName(x.name))}</span>${mtag(x.name)}${!ref && k && x.tie ? `<span class="tie">${t("tie")}</span>` : ""}</div>
+    return `<div class="row${ref ? " ref" : ""}${two ? " two" : ""}" data-tip="${esc(rowTip(x, ref ? null : top))}"><div class="nm">${swatch(x.name)}<span class="tx">${esc(dispName(x.name))}</span>${mtag(x.name)}${!ref && k && x.tie ? `<span class="tie">${t("tie")}</span>` : ""}${longerTag(x.longer)}</div>
       <div class="trk"><i style="width:${pct(x.fair)};background:${c};opacity:.38"></i><i style="width:${pct(x.exact)};background:${c}"></i>
-      <i class="ci" style="left:${pct(x.lo)};width:${pct(x.hi - x.lo)}"></i><i class="ce" style="left:${pct(x.lo)}"></i><i class="ce" style="left:${pct(x.hi)}"></i></div>
+      <i class="ci" style="left:${pct(x.lo)};width:${pct(x.hi - x.lo)}"></i><i class="ce" style="left:${pct(x.lo)}"></i><i class="ce" style="left:${pct(x.hi)}"></i>${x.longer ? `<i class="lg" style="left:${pct(x.longer.fair)};border-color:${c}"></i>` : ""}</div>
       <div class="v">${P(x.fair)}</div></div>`; }).join("")}</div>`;
 }
 const legend = plain => `<div class="legend${plain ? " plain" : ""}"><span><i style="background:var(--ink-2)"></i>${t("legExact")}</span><span><i style="background:var(--ink-2);opacity:.38"></i>${t("legFair")}</span>
-  <span><svg width="22" height="10"><path d="M1 1v8M21 1v8M1 5h20" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>${t("legCi")}</span></div>`;
+  <span><svg width="22" height="10"><path d="M1 1v8M21 1v8M1 5h20" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>${t("legCi")}</span>${longerLeg()}</div>`;
 
 // --- Results (home): one chart per group, the Japanese-only modes first.
 function groupCard(g, solo) {
@@ -554,6 +570,27 @@ function home(v) {
 }
 
 // --- One input method: where it stands, then each group test by test, then its own misses.
+// Custom settings: one ranking per test, standard and live conversion together.
+function customPage() {
+  const dl = rows => `<div class="card"><dl class="dl">${rows.map(k => `<dt>${t(k)}</dt><dd>${t(k + "V")}</dd>`).join("")}</dl></div>`;
+  const tables = DATA.custom.map(g => `<h2>${t("g_" + g.test)}</h2><div class="card"><div class="scroll"><table><tr><th>${t("colRank")}</th><th>${t("ime")}</th><th>${t("cuSet")}</th><th class="num">${t("cuTime")}</th><th class="num">${t("fair")}</th><th class="num">${t("cuDiff")}</th></tr>${g.entries.map((e, i) =>
+    `<tr><td class="nw">${i + 1}${e.tie ? PAR(t("tie")) : ""}</td><td class="nw">${swatch(e.name)} <a href="#ime=${DATA.slugs[baseIme(e.name)]}">${esc(dispName(e.name))}</a> ${esc(e.version)}</td><td>${[isLive(e.name) ? t("viewLive") : t("viewNormal"), ...e.changed, e.by].filter(Boolean).map(esc).join(SEP())}</td><td class="num nw">${fmt("cuSec", ((450 + e.wait) / 1000).toFixed(2))}</td><td class="num"><b>${n1(e.fair)}%</b></td><td class="num">${e.base == null ? "—" : (e.fair >= e.base ? "+" : "") + n1(e.fair - e.base)}</td></tr>`).join("")}</table></div></div>`).join("");
+  return `<h1>${t("viewCustom")}</h1><p class="lead">${t("cuLead")}</p>${tables || `<div class="card"><p style="margin:0">${t("cuNone")}</p></div>`}
+    <h2>${t("cuRules")}</h2>${dl(["cuR1", "cuR2", "cuR3", "cuR4"])}<p class="sdesc" style="margin-top:12px"><a href="#join">${t("sideJoin")} →</a></p>`;
+}
+
+// The custom settings shared for one input method: what to set, and what it gave.
+function sharedRuns(b) {
+  const runs = {};
+  for (const g of DATA.custom || []) g.entries.forEach((e, i) => { if (baseIme(e.name) === b) (runs[e.id] = runs[e.id] || { e, res: [] }).res.push({ g, e, i }); });
+  const list = Object.values(runs);
+  if (!list.length) return "";
+  return `<h2>${t("viewCustom")}</h2><p class="sdesc"><a href="#custom">${t("cuAll")} →</a></p>` + list.map(({ e, res }) => `<section class="card"><div class="chead"><h3>${esc(dispName(e.name))}${DOT()}${t(isLive(e.name) ? "viewLive" : "viewNormal")}</h3><span class="meta">${[e.by, e.version, e.date.slice(0, 10)].filter(Boolean).map(esc).join(SEP())}</span></div>
+      <ul style="margin:10px 0;padding-left:1.3em">${e.changed.map(c => `<li>${esc(c)}</li>`).join("")}<li>${t("cuTime")}${CO()}${fmt("cuSec", ((450 + e.wait) / 1000).toFixed(2))}</li></ul>
+      <div class="scroll"><table><tr><th>${t("colTest")}</th><th class="num">${t("fair")}</th><th class="num">${t("cuDiff")}</th><th class="num">${t("colRank")}</th></tr>${res.map(({ g, e, i }) =>
+      `<tr><td>${t("g_" + g.test)}</td><td class="num"><b>${n1(e.fair)}%</b></td><td class="num">${e.base == null ? "—" : (e.fair >= e.base ? "+" : "") + n1(e.fair - e.base)}</td><td class="num">${i + 1} / ${g.entries.length}</td></tr>`).join("")}</table></div></section>`).join("");
+}
+
 function imePage(slug) {
   const b = Object.keys(DATA.slugs).find(k => DATA.slugs[k] === slug);
   if (!b) return notFound();
@@ -576,14 +613,14 @@ function imePage(slug) {
   const rankTxt = c => c.ref ? fmt("refIn", t("mode_" + c.g.mode)) : fmt("rankIn", t("mode_" + c.g.mode), c.g.systems.length, c.i + 1) + (c.i > 0 && c.e.tie ? PAR(t("tie")) : "");
   let prevView = null;
   const sum = units.map(u => { const first = u.live !== prevView; prevView = u.live;
-    return `<tr><td class="nw">${first ? t(u.live ? "viewLive" : "viewNormal") : ""}</td><td class="nw">${swatch(u.name)} ${esc(dispName(u.name))}</td><td class="nw">${t("g_" + u.test)}</td><td class="num"><b>${n1(u.fair)}%</b></td><td>${u.cmps.length ? u.cmps.map(rankTxt).join("<br>") : t("noCmp")}</td></tr>`; }).join("");
+    return `<tr><td class="nw">${first ? t(u.live ? "viewLive" : "viewNormal") : ""}</td><td class="nw">${swatch(u.name)} ${esc(dispName(u.name))}</td><td class="nw">${t("g_" + u.test)}</td><td class="num nw"><b>${n1(u.fair)}%</b>${longerTag((u.cmps[0] || { e: {} }).e.longer)}</td><td>${u.cmps.length ? u.cmps.map(rankTxt).join("<br>") : t("noCmp")}</td></tr>`; }).join("");
   const unitHtml = u => {
     const c = ident(u.name).color, me = rowOf(u.name);
     const rows = u.sets.map(n => {
-      const s = sysFor(u.name, n), v = me.values[n];
+      const s = sysFor(u.name, n), v = me.values[n], w = longerOn(u.name, n);
       return `<div class="drow"><a href="#set=${encodeURIComponent(n)}">${esc(code(n))}</a><div class="dtrk"><div class="base"></div><div class="g" style="left:50%"></div>
         ${u.peers.map(p => [p, (rowOf(p) || { values: {} }).values[n]]).filter(x => x[1] != null).map(([p, o]) => `<span class="o" style="left:${pct(o)}" data-tip="${esc(imeHead(p) + "<br>" + code(n) + CO() + "<b>" + n1(o) + "%</b>" + PAR(fmt("diffFrom", dispName(u.name)) + " " + (o - v >= 0 ? "+" : "") + n1(o - v)))}"></span>`).join("")}
-        ${s ? `<div class="ci" style="left:${pct(s.lo)};width:${pct(s.hi - s.lo)};background:${c}"></div>` : ""}<svg width="14" height="14" viewBox="0 0 14 14" style="left:${pct(v)}" data-tip="${esc(imeHead(u.name) + "<br>" + code(n) + CO() + "<b>" + n1(v) + "%</b>")}">${mark(7, 7, u.name, 5)}</svg></div><div class="v">${P(v)}</div></div>`; }).join("");
+        ${s ? `<div class="ci" style="left:${pct(s.lo)};width:${pct(s.hi - s.lo)};background:${c}"></div>` : ""}${w ? `<span class="lg" style="left:${pct(w.fair)};border-color:${c}" data-tip="${esc(fmt("longerTip", w.sec) + "<br>" + code(n) + CO() + "<b>" + n1(w.fair) + "%</b>")}"></span>` : ""}<svg width="14" height="14" viewBox="0 0 14 14" style="left:${pct(v)}" data-tip="${esc(imeHead(u.name) + "<br>" + code(n) + CO() + "<b>" + n1(v) + "%</b>")}">${mark(7, 7, u.name, 5)}</svg></div><div class="v">${P(v)}</div></div>`; }).join("");
     return `<section class="card"><div class="chead"><h3>${esc(dispName(u.name))}${DOT()}${t("g_" + u.test)}</h3><span class="meta">${t("fair")} <b style="color:var(--ink)">${n1(u.fair)}%</b>${SEP()}${u.cmps.length ? u.cmps.map(rankTxt).join(SEP()) : t("noCmp")}</span></div>
       <div class="drows" style="margin-top:10px">${rows}<div class="dscale"><span></span><div><span>0</span><span>50</span><span>100</span></div><span></span></div></div></section>`;
   };
@@ -597,14 +634,16 @@ function imePage(slug) {
   const order = imeOrder(), k = order.indexOf(b), prev = order[k - 1], next = order[k + 1];
   const sys = mine.flatMap(r => Object.entries(r.systems).map(([n, s]) => DATA.sets[n].systems.find(x => x.system === s))).filter(Boolean);
   const vers = [...new Set(sys.map(s => s.version).filter(Boolean))].join(", ");
+  const by = [...new Set(sys.map(s => s.by).filter(Boolean))];
   const normal = units.filter(u => !u.live), live = units.filter(u => u.live);
   return `<div class="toprow"><div><p class="kicker">${t("sideIme")}</p><h1>${swatch(b, 22)}${esc(b)}${mtag(b)}</h1></div>
       <div class="nav2 noprint">${prev ? `<a class="hbtn" href="#ime=${DATA.slugs[prev]}">← ${esc(prev)}</a>` : ""}${next ? `<a class="hbtn" href="#ime=${DATA.slugs[next]}">${esc(next)} →</a>` : ""}</div></div>
-    <div class="inline-meta"><span><b>${t("version")}</b>${esc(vers || "—")}</span><span><b>${t("engine")}</b>${esc((ENGINE[b] || ["—", "—"])[lang])}</span><span><b>${t("period")}</b>${esc(dayRange(sys.map(s => (s.date || "").slice(0, 10))))}</span></div>
+    <div class="inline-meta"><span><b>${t("version")}</b>${esc(vers || "—")}</span><span><b>${t("engine")}</b>${esc((ENGINE[b] || ["—", "—"])[lang])}</span><span><b>${t("period")}</b>${esc(dayRange(sys.map(s => (s.date || "").slice(0, 10))))}</span>${by.length ? `<span><b>${t("measuredBy")}</b>${by.map(x => `<a href="https://github.com/${esc(x)}">${esc(x)}</a>`).join(", ")}</span>` : ""}</div>
     ${IME_NOTES[b] ? `<p class="lead" style="margin-top:10px">${IME_NOTES[b][lang]}</p>` : ""}
     <h2>${t("supTitle")}</h2><div class="card"><div class="scroll"><table class="sumt"><tr><th>${t("colView")}</th><th>${t("colMode")}</th><th>${t("colTest")}</th><th class="num">${t("fair")}</th><th>${t("colRank")}</th></tr>${sum}</table></div></div>
-    <h2>${t("perTest")}${CO()}${t("viewNormal")}</h2><div class="legend plain"><span>${swatch(b)} ${esc(b)}${PAR(t("ciLine"))}</span><span><i style="width:8px;height:8px;border-radius:50%;background:var(--ink-3);opacity:.35"></i>${t("dotsLeg")}</span></div>${normal.map(unitHtml).join("")}
+    <h2>${t("perTest")}${CO()}${t("viewNormal")}</h2><div class="legend plain"><span>${swatch(b)} ${esc(b)}${PAR(t("ciLine"))}</span><span><i style="width:8px;height:8px;border-radius:50%;background:var(--ink-3);opacity:.35"></i>${t("dotsLeg")}</span>${longerLeg(b)}</div>${normal.map(unitHtml).join("")}
     ${live.length ? `<h2>${t("perTest")}${CO()}${t("viewLive")}</h2>${live.map(unitHtml).join("")}` : ""}
+    ${sharedRuns(b)}
     ${only.length ? `<div class="keep"><h2>${t("onlyTitle")}</h2><p class="sdesc">${fmt("onlyNote", only.length)}</p><div class="card"><div class="scroll"><table><tr><th>${t("set")}</th><th>${t("meant")}</th><th>${esc(dispName(ju.name))}</th></tr>${only.slice(0, PRINT ? 8 : 12).map(o =>
       `<tr><td class="nw"><code>${esc(code(o.n))}</code></td><td>${esc(o.meant)}</td><td style="color:var(--lo)">${esc(o.out)}</td></tr>`).join("")}</table></div></div></div>` : ""}
     ${LINKS[b] ? `<a class="repo" href="${LINKS[b]}">${(LINKS[b].includes("github.com") ? GH_ICON : WEB_ICON)(22)}<span class="rt">${esc(linkText(LINKS[b]))}</span><span class="ra">→</span></a>` : ""}`;
@@ -614,7 +653,7 @@ function imePage(slug) {
 const BR = { set: null, q: "", n: 20, f: "diff", sys: null };
 function blocksFor(n, view) {
   const set = DATA.sets[n], byFair = l => l.slice().sort((a, b) => b.fair - a.fair);
-  const ties = l => l.map((s, k) => { const p = k && set.pairs[l[0].system + "|" + s.system]; return Object.assign({}, s, { tie: !!(k && p && p.p >= 0.05) }); });
+  const ties = l => l.map((s, k) => { const p = k && set.pairs[l[0].system + "|" + s.system]; return Object.assign({}, s, { tie: !!(k && p && p.p >= 0.05), longer: longerOn(s.name, n) }); });
   return groupsIn(view).filter(g => g.sets.includes(n)).sort((a, b) => (a.mode === "jp" ? 0 : 1) - (b.mode === "jp" ? 0 : 1)).map(g => ({ g,
     main: ties(byFair(g.systems.map(e => sysFor(e.name, n)).filter(Boolean))), ref: byFair((g.ref || []).map(e => sysFor(e.name, n)).filter(Boolean)) }))
     .filter(b => b.main.length || b.ref.length);
@@ -700,7 +739,7 @@ function conditions() {
   }).join("");
   const wins = [...new Set(allSystems().map(x => x.windows).filter(Boolean))].join(", ");
   return `<div class="card"><div class="scroll"><table><tr><th>${t("ime")}</th><th>${t("version")}</th><th>${t("engine")}</th><th class="num">${t("period")}</th></tr>${tr}</table></div>
-    <dl class="dl" style="margin-top:14px"><dt>${t("condLearn")}</dt><dd>${t("condLearnV")}</dd><dt>${t("condLive")}</dt><dd>${t("condLiveV")}</dd><dt>${t("condOther")}</dt><dd>${t("condOtherV")}</dd><dt>Windows</dt><dd>${esc(wins || "—")}</dd></dl></div>`;
+    <dl class="dl" style="margin-top:14px"><dt>${t("condLearn")}</dt><dd>${t("condLearnV")}</dd><dt>${t("condLive")}</dt><dd>${t("condLiveV")}</dd><dt>${t("condWait")}</dt><dd>${t("condWaitV")}</dd><dt>${t("condOther")}</dt><dd>${t("condOtherV")}</dd><dt>Windows</dt><dd>${esc(wins || "—")}</dd></dl></div>`;
 }
 function howPage() {
   return `<h1>${t("sideHow")}</h1><p class="lead">${t("how")}</p><p class="lead">${t("howModes")}</p>
@@ -710,103 +749,8 @@ function howPage() {
 }
 
 // --- Asking for results: the conditions, then on to GitHub.
-const AI_GUIDE = [String.raw`あなたは、利用者が「IME 精度測定」に IME の計測結果を提出するのを手伝います。計測は、あなたがコマンドで実行します。次の内容に沿って、一つずつ進めてください。利用者の PC や IME の設定は、利用者の同意なしに変えないでください。
-
-# 概要
-- runner\realime.ps1 が、計測アプリ ImeBench.exe で文ごとのローマ字を入力欄に打ち込み、IME が確定した文字を記録します。メンテナーの計測と同じ方法です。
-- 結果は GitHub のプルリクエストで提出します。自動の検査とメンテナーの判定のあと、結果ページに掲載されます。
-- 結果ページ：https://capitata-dev.github.io/ime-benchmark-system/
-- リポジトリ：https://github.com/Capitata-dev/ime-benchmark-system
-
-# 必要なもの
-- Windows 10 または 11（Windows PowerShell 5.1 または PowerShell 7）
-- 計測する IME（Windows の入力方式の一覧に追加済み）
-- GitHub のアカウント
-- Python 3.10 以上（提出前の確認に使用）
-
-# 手順
-1. リポジトリを入手します（git clone、または GitHub の「Code」→「Download ZIP」で展開）。以降のコマンドは、リポジトリのフォルダで実行します。
-2. https://github.com/Capitata-dev/ime-benchmark-system/releases/latest から ImeBench.exe を入手し、runner フォルダに置きます。
-3. 利用者に、IME の設定を確認してもらいます。学習機能は無効、その他は既定値、ライブ変換は無効です。既定値から変更した設定は控えておきます。
-4. IME の一覧を表示し、計測する IME の行（{clsid}{profile} の形）を選びます。
-   powershell -ExecutionPolicy Bypass -File runner\realime.ps1 -List
-5. 計測する試験を決めます。
-   - ja（日本語）：すべての IME
-   - mix（英単語を含む日本語）：切り替えずに英単語を英字で入力できる IME のみ（IME の説明書で確認します）
-   - en（英文）：英文をそのまま入力できる IME のみ
-6. 計測します。-Name は結果の名前（英小文字と数字）です。
-   powershell -ExecutionPolicy Bypass -File runner\realime.ps1 -Tip "{clsid}{profile}" -Name 名前 -Tests ja,mix -Learning off -Note "IME の名前と版、既定値から変更した設定"
-   - 数時間を要します。計測中は、利用者に PC を操作しないよう伝えます。マウスやキーに触れると一時停止し、5 秒たつと再開します。計測の画面は前面に置いたままにします。
-   - 日本語に変換されない場合、その試験はとばされ、最後に「skipped」と表示されます。IME の状態を直してから計測し直します。
-7. ライブ変換のある IME は、利用者にライブ変換を有効にしてもらい、-Live を付けて同じように計測します。終わったら、無効に戻してもらいます。
-8. 結果を確認します。結果は results フォルダの新しいフォルダに入ります。
-   python tools\bench.py check results\結果フォルダ
-   python tools\bench.py score results\結果フォルダ
-9. 結果フォルダを、中のファイルを変えずに results/ に加えるプルリクエストを送ります。利用者が同意すれば、gh コマンドでフォークしてプルリクエストを作れます。または、https://github.com/Capitata-dev/ime-benchmark-system/upload/main/results に結果フォルダをドラッグし、「Propose changes」→「Create pull request」を押します。説明欄には、IME と版、学習の設定、ライブ変換の有無、既定値から変更した設定を書きます。
-10. 自動の検査が走ります。失敗した場合は、どの行のどの項目かが表示されます。
-
-# 掲載の条件
-- 学習機能：無効
-- IME の設定：既定値（変更した設定はプルリクエストに記載）
-- ライブ変換：通常入力は無効、ライブ変換の結果は有効
-- 試験：その IME で計測できる試験すべて
-- 1 回の計測：1 つの IME、1 つの Windows 環境、1 つの学習設定
-- 掲載：同じ IME の同じ版の結果が複数ある場合は、メンテナーが選びます
-
-# 公開される情報とライセンス
-- 記録される情報：計測日、Windows の版、IME の名前・版・DLL の場所、学習設定、各文の出力（ユーザー名は含みません）
-- 結果フォルダ名と -Name は公開されます
-- 提出した結果は CC BY 4.0 で公開されます
-
-詳しい説明：https://github.com/Capitata-dev/ime-benchmark-system/blob/main/CONTRIBUTING_JP.md`, String.raw`You are helping someone send an input method (IME) result to the IME accuracy benchmark. You run the measurement yourself, from a command line. Go one step at a time using what follows. Do not change their PC or input method settings without their consent.
-
-# Overview
-- runner\realime.ps1 has the app ImeBench.exe type each sentence's romaji into its text box and records what the input method commits. It is the same way the maintainers measure.
-- Results are sent as a GitHub pull request. After an automatic check and the maintainers' judging, they appear on the results page.
-- Results page: https://capitata-dev.github.io/ime-benchmark-system/
-- Repository: https://github.com/Capitata-dev/ime-benchmark-system
-
-# Needed
-- Windows 10 or 11 (Windows PowerShell 5.1 or PowerShell 7)
-- The input method to measure, added to the Windows input list
-- A GitHub account
-- Python 3.10 or later (for the check before sending)
-
-# Steps
-1. Get the repository (git clone, or "Code" > "Download ZIP" on GitHub and unpack it). Run the commands below in the repository's folder.
-2. Get ImeBench.exe from https://github.com/Capitata-dev/ime-benchmark-system/releases/latest and put it in the runner folder.
-3. Ask the person to check the input method's settings: learning off, everything else at its default, live conversion off. Note any setting changed from its default.
-4. List the input methods and pick the line ({clsid}{profile}) of the one to measure.
-   powershell -ExecutionPolicy Bypass -File runner\realime.ps1 -List
-5. Choose the tests:
-   - ja (Japanese): every input method
-   - mix (English words inside Japanese): only input methods that type English words in English without switching (check their documentation)
-   - en (English sentences): only input methods that type English sentences as they are
-6. Measure. -Name is a name for the result (lowercase letters and digits).
-   powershell -ExecutionPolicy Bypass -File runner\realime.ps1 -Tip "{clsid}{profile}" -Name name -Tests ja,mix -Learning off -Note "input method name and version, settings changed from defaults"
-   - It takes a few hours. Ask the person not to use the PC meanwhile. Touching the mouse or keys pauses it; it goes on 5 s after they stop. Keep the bench window in front.
-   - A test where nothing is converted to Japanese is skipped and listed as "skipped" at the end. Fix the input method's state and measure again.
-7. For an input method with live conversion, ask the person to turn it on, and measure the same way with -Live. Then ask them to turn it off again.
-8. Check the result. It is in a new folder under results.
-   python tools\bench.py check results\run-folder
-   python tools\bench.py score results\run-folder
-9. Open a pull request that adds the run folder under results/ with its files unchanged. If the person agrees, the gh command can fork and open it. Or drag the folder onto https://github.com/Capitata-dev/ime-benchmark-system/upload/main/results and press "Propose changes", then "Create pull request". In the description, give the input method and version, the learning setting, whether live conversion was on, and any changed settings.
-10. A check runs automatically. If it fails, it says which row or field.
-
-# Conditions for publishing
-- Learning: off
-- Settings: defaults (note any change in the pull request)
-- Live conversion: off for standard input, on for the live results
-- Tests: every test the input method can take
-- One run: one input method, one Windows build, one learning setting
-- Several results for the same version of an input method: the maintainers choose which to show
-
-# What is published, and the license
-- Recorded: date, Windows version, input method name, version and DLL location, learning setting, each sentence's output (no user name)
-- The run folder's name and -Name are published
-- Results sent are published under CC BY 4.0
-
-More: https://github.com/Capitata-dev/ime-benchmark-system/blob/main/CONTRIBUTING.md`];
+// AI_GUIDE_JP.md and AI_GUIDE.md, put in by site.py.
+const AI_GUIDE = /*AI_GUIDE*/[];
 function joinPage(way) {
   const dl = rows => `<div class="card"><dl class="dl">${rows.map(([k, v]) => `<dt>${t(k)}</dt><dd>${v}</dd>`).join("")}</dl></div>`;
   const gh = "https://github.com/Capitata-dev/ime-benchmark-system/blob/main/" + (lang ? "CONTRIBUTING.md#sharing-a-result" : "CONTRIBUTING_JP.md#%E7%B5%90%E6%9E%9C%E3%82%92%E6%8F%90%E5%87%BA%E3%81%99%E3%82%8B");
@@ -816,7 +760,7 @@ function joinPage(way) {
   if (way !== "self" && way !== "ai") return h;
   const steps = way === "self" ? ["joinS1", "joinS2", "joinS3", "joinS4"] : ["joinA1", "joinA2", "joinA3", "joinS4"];
   h += `<h2>${t("joinSteps")}</h2><div class="card"><ol class="steps">${steps.map(k => `<li>${t(k)}</li>`).join("")}</ol></div><p class="sdesc">${t("joinTime")}</p>
-    <h2>${t("joinCond")}</h2>${dl([["jcLearn", t("jcLearnV")], ["jcSet", t("jcSetV")], ["jcLive", t("jcLiveV")], ["jcTests", t("jcTestsV")], ["jcRun", t("jcRunV")], ["jcPub", t("jcPubV")]])}
+    <h2>${t("joinCond")}</h2>${dl([["jcLearn", t("jcLearnV")], ["jcSet", t("jcSetV")], ["jcLive", t("jcLiveV")], ["jcWait", t("jcWaitV")], ["jcTests", t("jcTestsV")], ["jcRun", t("jcRunV")], ["jcPub", t("jcPubV")]])}
     <h2>${t("joinData")}</h2>${dl([["jdRec", t("jdRecV")], ["jdName", t("jdNameV")], ["jdLic", "CC BY 4.0"]])}`;
   return h + (way === "self"
     ? `<div class="go"><a href="${gh}">${GH_ICON(18)}${t("joinGo")}<span aria-hidden="true">→</span></a></div>`
@@ -914,7 +858,7 @@ const notFound = () => `<h1>${t("notFound")}</h1><p><a href="#">${t("toTop")}</a
 function side(r) {
   const tests = TESTS.map(k => { const g = DATA.groups.find(x => x.view === "normal" && x.test === k); return g ? [k, g.sets] : null; }).filter(Boolean);
   const on = c => c ? ' class="on"' : "";
-  return `<h4>${t("sideResults")}</h4><a href="#"${on(r === "")}>${t("viewNormal")}</a><a href="#live"${on(r === "live")}>${t("viewLive")}</a>
+  return `<h4>${t("sideResults")}</h4><a href="#"${on(r === "")}>${t("viewNormal")}</a><a href="#live"${on(r === "live")}>${t("viewLive")}</a><a href="#custom"${on(r === "custom")}>${t("viewCustom")}</a>
     <h4>${t("sideIme")}</h4>${imeOrder().map(b => `<a href="#ime=${DATA.slugs[b]}"${on(r === "ime=" + DATA.slugs[b])}>${swatch(b)}<span>${esc(b)}</span>${AI_MODEL[b] ? `<span class="ai">${mtag(b)}</span>` : ""}</a>`).join("")}
     <hr><details${r.startsWith("set=") || r === "tests" ? " open" : ""}><summary>${t("sideTests")}</summary><a href="#tests"${on(r === "tests")} style="margin-left:10px">${t("sideTestsAll")}</a>${tests.map(([k, sets]) => `<div class="tg">${t("g_" + k)}</div><div class="tl">${sets.map(s => `<a href="#set=${s}"${on(r === "set=" + s)}>${esc(code(s))}</a>`).join("")}</div>`).join("")}</details>
     <hr><a href="#how"${on(r === "how")}>${t("sideHow")}</a><a href="#more/levels"${on(r.startsWith("more"))}>${t("sideMore")}</a><a href="#join"${on(r.startsWith("join"))}>${t("sideJoin")}</a><a href="#dev"${on(r === "dev")}>${t("sideDev")}</a>
@@ -928,6 +872,7 @@ function screenPage(r) {
   if (r === "how") return howPage();
   if (r === "join" || r.startsWith("join/")) return joinPage(r.slice(5));
   if (r === "dev") return devPage();
+  if (r === "custom") return customPage();
   if (r.startsWith("more")) return analysisPage(r.slice(5));
   return notFound();
 }

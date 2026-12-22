@@ -82,7 +82,34 @@ def wilson(k: int, n: int) -> tuple[float, float]:
     return max(0.0, 100 * (mid - half)), min(100.0, 100 * (mid + half))
 
 
+def row_name(system: str) -> str:
+    """The row an output belongs to: its mode's name, and the time to Enter where
+    it was longer than usual ("Mozkey @1.50 (live)", from "real.mozkeylive+1050").
+    The app writes the mode after a hyphen (mozkey-live)."""
+    s, _, wait = system.removeprefix("real.").partition("+")
+    base, _, mode = s.partition("-")
+    if mode in ("live", "mixlive") and base + "live" in NAMES:
+        base += "live"
+    base = OVERVIEW_AS.get(base, base)
+    name = NAMES.get(base, base)
+    if not wait:
+        return name
+    stem = name.removesuffix(" (live)")
+    return f"{stem} @{(450 + int(wait)) / 1000:.2f}{name[len(stem):]}"
+
+
+def no_wait(name: str) -> str:
+    return re.sub(r" @[\d.]+", "", name)
+
+
+def wait_of(name: str) -> str:
+    m = re.search(r" @([\d.]+)", name)
+    return m.group(1) if m else ""
+
+
 def display(system: str) -> str:
+    if "+" in system:
+        return row_name(system)
     name = system.removeprefix("real.")
     base, _, mode = name.partition("-")
     return NAMES.get(base, base) + (f" ({mode})" if mode else "")
@@ -107,7 +134,9 @@ ADDED_VERSIONS = {
     ("20261212-235405-real", "tekito"): "1.2.0",
 }
 # Install-record versions that differ from the version the project releases under.
-RELEASE_VERSIONS = {("mozkey", "101.3.0"): "1.3.0"}
+RELEASE_VERSIONS = {("mozkey", "101.3.0"): "1.3.0", ("mozkey", "101.4.0"): "1.4.0"}
+# Results sent as pull requests: bundle, and the GitHub account that measured it.
+CONTRIBUTED = {"20261222-171951-real": "ulong32", "20261222-194901-real": "ulong32"}
 C3_ORDER = ["jaA", "jaB", "jaC", "jaslip", "jactx", "postsja", "postsjaslip", "ajimee", "mozc", "mixA", "mixB", "mixC", "mixslip", "postsmix", "postsmixslip",
             "mixArun", "mixBrun", "mixCrun", "mixsliprun", "postsmixrun", "postsmixsliprun",
             "mixA2", "mixB2", "mixC2", "mixslip2", "postsmix2", "postsmixslip2", "en", "enslip", "postsen", "postsenslip"]
@@ -146,6 +175,9 @@ def rank_groups(data: dict, rows: dict) -> list[dict]:
             e["tie"] = e["p"] >= 0.05
         for e in ranked + refs:
             e.pop("verdicts")
+            longer = pooled(data, [w for w in data["overview"]["waited"] if no_wait(w["name"]) == e["name"]], names)
+            if longer:
+                e["longer"] = {"sec": wait_of(longer[0]["name"]), "fair": longer[0]["fair"]}
         out.append({"view": view, "mode": mode, "test": test, "sets": names, "systems": ranked, "ref": refs})
     return out
 
@@ -169,9 +201,37 @@ def pooled(data: dict, members: list[dict], names: list[str]) -> list[dict]:
     return sorted(entries, key=lambda e: -e["fair"])
 
 
+def rank_custom(data: dict, runs: list[dict]) -> list[dict]:
+    """The custom settings page: per test, the runs that have every set of it,
+    standard and live together, ranked as rank_groups does; "base" is the same
+    mode with its default settings."""
+    out = []
+    for test in ("ja", "mix", "mixrun", "en"):
+        names = test_sets(data, test)
+        entries = []
+        for r in runs:
+            if not names or not all(n in r["verdicts"] for n in names):
+                continue
+            v = {f"{n}|{k}": x for n in names for k, x in r["verdicts"][n].items()}
+            k = sum(1 for x in v.values() if x in GOOD)
+            row = next((o for o in data["overview"]["rows"] if o["name"] == r["name"]), None)
+            base = pooled(data, [row], names) if row else []
+            entries.append({**{f: r[f] for f in ("id", "name", "version", "date", "changed", "wait", "by")},
+                            "fair": 100 * k / len(v), "base": base[0]["fair"] if base else None, "v": v})
+        entries.sort(key=lambda e: -e["fair"])
+        for e in entries:
+            top = entries[0]["v"]
+            a = sum(1 for x in e["v"] if top[x] in GOOD and e["v"][x] not in GOOD)
+            b = sum(1 for x in e["v"] if e["v"][x] in GOOD and top[x] not in GOOD)
+            e["tie"] = e is not entries[0] and bench.mcnemar(a, b) >= 0.05
+        if entries:
+            out.append({"test": test, "entries": [{f: x for f, x in e.items() if f != "v"} for e in entries]})
+    return out
+
+
 def base_ime(name: str) -> str:
     """The input method a row belongs to: TEKITO for TEKITO Mix and TEKITO (live)."""
-    return re.sub(r" (Mix|Auto|Direct)$", "", name.removesuffix(" (live)"))
+    return re.sub(r" (Mix|Auto|Direct)$", "", no_wait(name).removesuffix(" (live)"))
 
 
 def write_pdfs(out: Path, data: dict) -> None:
@@ -197,6 +257,7 @@ def main() -> int:
     sets = bench.load_sets("dev")
     labels = bench.load_labels("dev")
     data = {"sets": {}, "commitments": [], "generated": datetime.date.today().isoformat()}
+    custom: dict[tuple[str, str], dict] = {}
     # A bundle still being measured has no meta.json yet.
     for bundle in sorted(p for p in (ROOT / "results").iterdir() if (p / "meta.json").is_file()):
         meta = json.loads((bundle / "meta.json").read_text(encoding="utf-8"))
@@ -223,7 +284,7 @@ def main() -> int:
             info = imes.get(ime_key) or next((v for k, v in imes.items() if ime_key.startswith(k)), "")
             row_out = {f"{r['source']}:{r['id']}": texts.get((r["source"], r["id"]), "") for r in s["rows"]}
             sysd = {
-                "system": system, "name": display(system), "bundle": bundle.name, "verified": verified,
+                "system": system, "name": display(system), "bundle": bundle.name, "verified": verified, "by": CONTRIBUTED.get(bundle.name, ""),
                 "harness": meta.get("harness", ""),
                 "date": meta.get("date", ""), "learning": meta.get("learning", ""), "windows": windows_name(meta.get("windows", "")),
                 "version": info if isinstance(info, str) else (info.get("product_version") or f"{info.get('product', '')} {info.get('version', '')}".strip()),
@@ -241,6 +302,20 @@ def main() -> int:
                 aj = bench.score_ajimee(s["rows"], texts)
                 sysd["acc1"] = 100 * aj["acc1"] / sc["n"]
                 sysd["mincer"] = aj["mincer"]
+            # Settings changed: on the custom settings page and the input method's own.
+            # Only a longer wait before Enter: shown inside the input method's own row.
+            # The app commits nothing in its English and Direct modes: no wait there.
+            changed, wait = meta.get("changed", ""), int(meta.get("commit_wait_ms") or 0)
+            if system.endswith(("-auto", "-direct")):
+                wait = 0
+            if wait and not changed:
+                sysd["system"] = f"{system}+{wait}"
+                sysd["name"] = display(sysd["system"])
+            if changed:
+                run = custom.setdefault((bundle.name, system), {"id": f"{bundle.name}|{system}", "name": sysd["name"], "version": sysd["version"], "date": sysd["date"],
+                                                                "changed": [c.strip() for c in re.split("[;\uff1b]", changed) if c.strip()], "wait": wait, "by": meta.get("by", ""), "verdicts": {}})
+                run["verdicts"][set_name] = per
+                continue
             if system in OWN_PAGE_ONLY:
                 sysd["set"] = set_name
                 data.setdefault("extra", {}).setdefault(NAMES[OWN_PAGE_ONLY[system]], []).append(sysd)
@@ -278,6 +353,7 @@ def main() -> int:
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     finish(data)
+    data["custom"] = rank_custom(data, list(custom.values()))
     write_page(out / "index.html", data)
     if old["sets"]:
         finish(old)
@@ -296,6 +372,8 @@ def write_page(path: Path, data: dict, template: str = "site_template.html") -> 
     page = (Path(__file__).parent / template).read_text(encoding="utf-8")
     data["slugs"] = {n: slug(n) for n in {base_ime(r["name"]) for r in data["overview"]["rows"]}}
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    guides = [(ROOT / f).read_text(encoding="utf-8").strip() for f in ("AI_GUIDE_JP.md", "AI_GUIDE.md")]
+    page = page.replace("/*AI_GUIDE*/[]", json.dumps(guides, ensure_ascii=False).replace("</", "<\\/"))
     path.write_text(page.replace("/*DATA*/null", payload), encoding="utf-8", newline="\n")
 
 
@@ -331,7 +409,7 @@ def finish(data: dict) -> None:
             base = sysd["system"].removeprefix("real.").partition("-")[0]
             # One input method in its modes is one row (TEKITO in Japanese, Mix and Auto);
             # for a set measured in several modes the first mode listed wins.
-            label = NAMES.get(OVERVIEW_AS.get(base, base), base)
+            label = row_name(sysd["system"])
             rank = OVERVIEW_ORDER.index(base) if base in OVERVIEW_ORDER else 99
             row = rows.setdefault(label, {"name": label, "values": {}, "bundles": {}, "systems": {}, "rank": {}})
             if rank < row["rank"].get(set_name, 100) or (rank == row["rank"].get(set_name) and sysd["bundle"] >= row["bundles"].get(set_name, "")):
@@ -341,7 +419,16 @@ def finish(data: dict) -> None:
                 row["systems"][set_name] = sysd["system"]
     for r in rows.values():
         r.pop("rank", None)
-    data["overview"] = {"sets": names, "rows": sorted(rows.values(), key=lambda r: r["name"])}
+    # One input method, one row: a result with a longer time to Enter goes inside
+    # the row of the usual one, the newest if there are several.
+    waited = {}
+    for name in sorted((n for n in rows if wait_of(n)), key=lambda n: max(rows[n]["bundles"].values())):
+        r = rows.pop(name)
+        if no_wait(name) in rows:
+            waited[no_wait(name)] = {"name": name, "sec": wait_of(name), "values": r["values"], "systems": r["systems"]}
+        else:
+            print(f"not shown: {name} has no result with the usual time to Enter")
+    data["overview"] = {"sets": names, "rows": sorted(rows.values(), key=lambda r: r["name"]), "waited": list(waited.values())}
     data["groups"] = rank_groups(data, rows)
 
 
