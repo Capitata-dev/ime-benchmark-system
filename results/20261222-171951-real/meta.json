@@ -1,0 +1,66 @@
+{
+    "note":  "Mozkey 1.4.0 (101.4.0.0), default settings (learning off via incognito mode, live conversion off)",
+    "kind":  "real-ime",
+    "learning":  "off",
+    "done":  [
+                 "mozkey/ajimee",
+                 "mozkey/mozc",
+                 "mozkey/c3_jaA",
+                 "mozkey/c3_jaB",
+                 "mozkey/c3_jaC",
+                 "mozkey/c3_jactx",
+                 "mozkey/c3_jaslip",
+                 "mozkey/c3_postsja",
+                 "mozkey/c3_postsjaslip",
+                 "mozkey/c3_mixA",
+                 "mozkey/c3_mixArun",
+                 "mozkey/c3_mixB",
+                 "mozkey/c3_mixBrun",
+                 "mozkey/c3_mixC",
+                 "mozkey/c3_mixCrun",
+                 "mozkey/c3_mixslip",
+                 "mozkey/c3_mixsliprun",
+                 "mozkey/c3_postsmix",
+                 "mozkey/c3_postsmixrun",
+                 "mozkey/c3_postsmixslip",
+                 "mozkey/c3_postsmixsliprun"
+             ],
+    "skipped":  [
+
+                ],
+    "date":  "2026-12-22 19:39",
+    "windows":  "Windows 11 Home 26H2 build 26300.10248",
+    "group":  "dev",
+    "imes":  {
+                 "mozkey":  {
+                                "dll":  "C:\\Program Files (x86)\\Mozc\\mozc_tip64.dll",
+                                "product_version":  "101.4.0",
+                                "version":  "101.4.0.0",
+                                "modified":  "2026-12-13T01:38:08"
+                            }
+             },
+    "sets_sha256":  {
+                        "ajimee":  "c2fb8949947d44270ab693e36b738ba95e9a4c845d9911bfd4be1a8fcc4a5bbb",
+                        "mozc":  "038bb5ac3c29c0e23c9bceab873365a53bbf7b920a54b241d9fa8d8747a1acb0",
+                        "c3_jaA":  "b17593000667cc79f6e2873b35e320d8479763d1ca5080c783725837be65d441",
+                        "c3_jaB":  "38c01145f33d3694dd53f7bf755a96352c49ddab61ae3a844a3a64d67f7311e3",
+                        "c3_jaC":  "c22f04d8f73a95d200c007886c8126898f48628b8192a3e5700bcfc84ddbece1",
+                        "c3_jactx":  "3d6f59f7bdd374e1e16a9bea81d12b1157f96866fa89cefab1685d6e5b16565b",
+                        "c3_jaslip":  "5d981a9d85f46f2fd3e40e9402247f3681ecde08995dcdacda9b6fc023171aec",
+                        "c3_postsja":  "cabed8c57b2b26cc9dbf51e6ec69bc3b9d3002c3ea4d16e40be1b4655604c211",
+                        "c3_postsjaslip":  "1198f40c5188eddc46ba47bcb76484316b4ac5bcdccc993083f5e0391b53c0d9",
+                        "c3_mixA":  "60f7ff809b499f4efa29878de7d2bf6afd83307cd7d9e4339dcaa754631fed17",
+                        "c3_mixArun":  "b8d1bb2c604178a5b2305295a968a0096d116b225926fac5971588df726c183a",
+                        "c3_mixB":  "2d844a910d14b3596dd234258d532a02c7c4e10a2da39e309e6384105afaa9a1",
+                        "c3_mixBrun":  "bdc42917c352a0ee08c2406aa3d74aedb707d1eb3f43c6abf26ebfcfcb5dadff",
+                        "c3_mixC":  "3b8a41f3265a2677b598b8746a437e4d61041a7fb533b829138af67c5899deeb",
+                        "c3_mixCrun":  "47d33c6a1d91775b7a149c7ab9b4fb69a8c41736c0279d33e41fd3512b8afccc",
+                        "c3_mixslip":  "39d4e66e973b9dd2ed0074519a84a1189d75139b17f058bb154dbdf8cac138e5",
+                        "c3_mixsliprun":  "4c3f5b2570e7900994fcb67990e1e36277107189432e622811c8fe1c450a2ff0",
+                        "c3_postsmix":  "4a93a1ce9d59f42c2086d8cfd4784acf8724199930fa2aecc6ab9071841f6ab1",
+                        "c3_postsmixrun":  "e9ff2949d7fd4609e4f151ee4774350edf211337f9652018bad6f2295bb53485",
+                        "c3_postsmixslip":  "2d229f3fe9ebcf05f31c50b88d8295411c3a7cef978dc995359b465a8c0ac5a2",
+                        "c3_postsmixsliprun":  "167be0f841cbdfa5c44192fdb6d4694d5443ffdd76e06aa42cf59b791edd7178"
+                    },
+    "harness":  "ImeBench 64f2adbee8f2"
+}
