@@ -304,10 +304,10 @@ const T = {
   joinTime: ["計測には IME 1 種につき数時間を要します。計測中に PC を操作すると、計測は一時停止します。", "One input method takes a few hours. Using the PC pauses the run."],
   joinCond: ["掲載の条件", "Conditions for publishing"],
   jcLearn: ["学習機能", "Learning"], jcLearnV: ["無効", "Off"],
-  jcSet: ["IME の設定", "Settings"], jcSetV: ["既定値。変更した結果は「自由設定」に掲載（-Changed で変更内容を記録）", "Defaults. Results with changed settings go to Custom settings (record the change with -Changed)"],
-  jcWait: ["ライブ変換の確定", "Live conversion commit"], jcWaitV: ["打ち終わりから約 0.45 秒後（全 IME 共通）。延長した結果は、標準の結果と同じ行に併記（順位の対象外。標準の結果も必要）。長すぎる場合は、メンテナーの判断で掲載しないことがあります", "About 0.45 s after the last key, the same for every input method. A result with a longer time is added to the row of the standard one, which is also needed (not ranked); the maintainers may leave out very long ones"],
+  jcSet: ["IME の設定", "Settings"], jcSetV: ["標準の結果は既定値。設定を変更した結果は「自由設定」として受付（-Changed で変更内容を記録）", "Defaults for standard results. Results with changed settings are welcome as Custom settings (record the change with -Changed)"],
+  jcWait: ["ライブ変換の確定", "Live conversion commit"], jcWaitV: ["打ち終わりから約 0.45 秒後（全 IME 共通）。延長した結果は、標準の結果と同じ行に併記（順位の対象外。標準の結果も必要）。自由設定では順位の対象で、標準の結果は不要。長すぎる場合は、メンテナーの判断で掲載しないことがあります", "About 0.45 s after the last key, the same for every input method. A result with a longer time is added to the row of the standard one, which is also needed (not ranked); with custom settings it is ranked and needs no standard result. The maintainers may leave out very long ones"],
   jcLive: ["ライブ変換", "Live conversion"], jcLiveV: ["通常入力は無効、ライブ変換の結果は有効", "Off for standard input, on for the live results"],
-  jcTests: ["試験", "Tests"], jcTestsV: ["当該 IME で計測可能な全試験", "Every test the input method can take"],
+  jcTests: ["試験", "Tests"], jcTestsV: ["当該 IME で計測可能な全試験。自由設定は 1 区分（日本語など）から可", "Every test the input method can take. With custom settings, one kind of test (such as Japanese) is enough"],
   jcRun: ["1 回の計測", "One run"], jcRunV: ["IME 1 種、Windows 環境 1 種、学習設定 1 種", "One input method, one Windows build, one learning setting"],
   jcPub: ["掲載", "Publishing"], jcPubV: ["同一 IME・同一バージョンの結果が複数ある場合は、メンテナーが選択", "Several results for the same version: the maintainers choose"],
   joinData: ["公開される情報とライセンス", "What is published, and the license"],
@@ -390,7 +390,7 @@ const T = {
   cuNone: ["結果を募集しています。", "Open for results."], cuSet: ["設定", "Settings"], cuTime: ["確定まで", "Commit after"], cuDiff: ["既定との差", "vs default"], cuSec: ["{0} 秒", "{0} s"],
   cuRules: ["条件", "Rules"], cuAll: ["すべての IME の順位", "Ranking of every input method"], cuR1: ["設定", "Settings"], cuR1V: ["自由。変更内容はすべて、各 IME のページに掲載", "Any. Every change is listed on the input method's page"],
   cuR2: ["確定までの時間", "Time to commit"], cuR2V: ["打ち終わりから約 0.45 秒後。延長可（時間を表示）", "About 0.45 s after the last key; may be longer (shown)"],
-  cuR3: ["学習機能", "Learning"], cuR3V: ["無効", "Off"], cuR4: ["禁止事項", "Not allowed"], cuR4V: ["試験文の辞書への登録、試験文を使用した学習や調整", "Test sentences in a dictionary, or training or tuning on them"],
+  cuR5: ["試験", "Tests"], cuR5V: ["1 区分（日本語など）から可。区分内の試験はすべて必要", "One kind of test (such as Japanese) is enough, with every test in it"], cuR3: ["学習機能", "Learning"], cuR3V: ["無効", "Off"], cuR4: ["禁止事項", "Not allowed"], cuR4V: ["試験文の辞書への登録、試験文を使用した学習や調整", "Test sentences in a dictionary, or training or tuning on them"],
   heldTitle: ["事前に公開したハッシュ", "Hashes published in advance"], heldNote: ["c1 と c2 は、結果より先にハッシュを公開し、後日、内容を公開しました（heldout/）。", "c1 and c2 were published as hashes before any result, and in full later (heldout/)."],
   oldTitle: ["過去の計測結果", "Earlier results"], oldNote: ["以前の試験（第 1・2 サイクル）と、計測アプリ v0.4.0 より前の結果です。", "Results on the earlier tests (cycles 1 and 2), and from before runner v0.4.0."],
   ana_levels: ["紛れの多さと正解率", "Accuracy by ambiguity"], ana_scatter: ["2 試験の比較", "Two tests against each other"], ana_pair: ["IME 間の差", "Two input methods, test by test"], ana_table: ["試験別の正解率一覧", "Accuracy per test, all at once"],
@@ -562,7 +562,7 @@ function customPage() {
   const tables = DATA.custom.map(g => `<h2>${t("g_" + g.test)}</h2><div class="card"><div class="scroll"><table><tr><th>${t("colRank")}</th><th>${t("ime")}</th><th>${t("cuSet")}</th><th class="num">${t("cuTime")}</th><th class="num">${t("fair")}</th><th class="num">${t("cuDiff")}</th></tr>${g.entries.map((e, i) =>
     `<tr><td class="nw">${i + 1}${e.tie ? PAR(t("tie")) : ""}</td><td class="nw">${swatch(e.name)} <a href="#ime=${DATA.slugs[baseIme(e.name)]}">${esc(dispName(e.name))}</a> ${esc(e.version)}</td><td>${[isLive(e.name) ? t("viewLive") : t("viewNormal"), ...e.changed, e.by].filter(Boolean).map(esc).join(SEP())}</td><td class="num nw">${fmt("cuSec", ((450 + e.wait) / 1000).toFixed(2))}</td><td class="num"><b>${n1(e.fair)}%</b></td><td class="num">${e.base == null ? "—" : (e.fair >= e.base ? "+" : "") + n1(e.fair - e.base)}</td></tr>`).join("")}</table></div></div>`).join("");
   return `<h1>${t("viewCustom")}</h1><p class="lead">${t("cuLead")}</p>${tables || `<div class="card"><p style="margin:0">${t("cuNone")}</p></div>`}
-    <h2>${t("cuRules")}</h2>${dl(["cuR1", "cuR2", "cuR3", "cuR4"])}<p class="sdesc" style="margin-top:12px"><a href="#join">${t("sideJoin")} →</a></p>`;
+    <h2>${t("cuRules")}</h2>${dl(["cuR1", "cuR2", "cuR5", "cuR3", "cuR4"])}<p class="sdesc" style="margin-top:12px"><a href="#join">${t("sideJoin")} →</a></p>`;
 }
 
 // The custom settings shared for one input method: what to set, and what it gave.
