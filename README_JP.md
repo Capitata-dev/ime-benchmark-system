@@ -86,15 +86,15 @@
    & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" -nologo -target:winexe -win32icon:runner\icon\app.ico -r:System.Drawing.dll -r:"$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\WPF\PresentationFramework.dll" -r:"$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\WPF\PresentationCore.dll" -r:"$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\WPF\WindowsBase.dll" -r:"$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\WPF\WindowsFormsIntegration.dll" -r:System.Xaml.dll -out:runner\ImeBench.exe runner\ImeBench.cs runner\ImeBenchApp.cs
    ```
 
-2. `runner\ImeBench.exe` を起動し、入力欄をクリックします。そこで、いつもの方法（Win+Space など）で測りたい IME とモードに切り替えます。
-3. セット、モード、学習の ON/OFF を選んで **測定開始**。必要な場合は「確定までの時間」を延ばせます（標準は 0.45 秒）。最初の 3 文がローマ字のまま残ったら、計測を止めて知らせます。
+2. `runner\ImeBench.exe` を起動し、入力欄をクリックします。Win+Space などで、計測する IME とモードに切り替えます。
+3. 試験、モード、学習の ON/OFF、IME の設定（既定値か変更ありか）を選び、**計測開始** を押します。**全試験を計測** を押すと、すべての試験を続けて計測します。設定を変更した場合は「変更した設定」に項目名と値を記入します（「自由設定」に掲載）。「確定までの時間」は延長できます（標準は 0.45 秒）。最初の 3 文がローマ字のままの場合は、計測を中止して知らせます。
 
-計測中は、残りの文の数と残り時間が出ます。マウスかキーに触ると一時停止し、5 秒止まると続きから再開します。触っている間に打っていた文は、最初から打ち直します。
+計測中は、残りの文の数と残り時間が出ます。マウスかキーに触ると一時停止し、5 秒止まると続きから再開します。触っている間に打っていた文は、最初から打ち直します。途中で別の IME に切り替わった場合は、元の IME に戻すまで一時停止します。
 
 画面は日本語と英語で切り替えられます。結果は `results/<日時>-<名前>-<モード>/` に入ります。
 
 - `out/`：出力
-- `meta.json`：Windows のビルド、IME の DLL とバージョン、モード、学習の設定、セットの SHA-256、アプリのハッシュ
+- `meta.json`：Windows のビルド、IME の DLL とバージョン、モード、学習の設定、変更した設定、確定までの時間、セットの SHA-256、アプリのハッシュ
 - `times/`：文ごとの打ち始めと打ち終わりの時刻
 - `manifest.sha256`：全ファイルのハッシュ
 
@@ -105,7 +105,7 @@ python tools\bench.py check results\<結果フォルダ>
 python tools\bench.py score results\<結果フォルダ>
 ```
 
-`runner\realime.ps1` は、画面を使わず、複数の試験をまとめて計測するスクリプトです。IME の設定を変更した結果（自由設定）は、変更内容を記録できるこちらで計測します。手順は [CONTRIBUTING_JP.md](CONTRIBUTING_JP.md) にあります。
+`runner\realime.ps1` は、画面を使わず、複数の試験をまとめて計測するスクリプトです。手順は [CONTRIBUTING_JP.md](CONTRIBUTING_JP.md) にあります。
 
 ## 結果ページ
 

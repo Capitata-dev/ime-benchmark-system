@@ -98,6 +98,19 @@ def row_name(system: str) -> str:
     return f"{stem} @{(450 + int(wait)) / 1000:.2f}{name[len(stem):]}"
 
 
+def batch_name(system: str) -> str:
+    """The app's name for a mode ("real.tekito-mix") as realime.ps1 has it ("real.tekitomix")."""
+    base, sep, mode = system.removeprefix("real.").partition("-")
+    if not sep:
+        return system
+    tries = {"live": ["live"], "mix": ["mix"], "mixlive": ["mixlive", "live"], "en": ["mixen", "en"],
+             "enlive": ["mixlive", "live"], "auto": ["auto"], "direct": ["direct"]}.get(mode, [])
+    found = next((base + x for x in tries if base + x in NAMES), None)
+    if not found and mode in ("live", "mixlive", "enlive"):
+        found = base + "-live"
+    return "real." + (found or base)
+
+
 def no_wait(name: str) -> str:
     return re.sub(r" @[\d.]+", "", name)
 
@@ -315,7 +328,8 @@ def main() -> int:
     for bundle in sorted(p for p in (ROOT / "results").iterdir() if (p / "meta.json").is_file()):
         meta = json.loads((bundle / "meta.json").read_text(encoding="utf-8"))
         verified = "maintainer" in meta.get("measured_by", "")
-        for (system, set_name), texts in bench.load_outputs(bundle).items():
+        for (measured, set_name), texts in bench.load_outputs(bundle).items():
+            system = batch_name(measured)
             s = sets.get(set_name)
             # Mixed English typed with the mode switched ("...2" sets): not shown.
             if not s or system in HIDDEN or re.search(r"(^|_)(mix|postsmix).*2$", set_name):
@@ -359,7 +373,7 @@ def main() -> int:
             # Only a longer wait before Enter: shown inside the input method's own row.
             # The app commits nothing in its English and Direct modes: no wait there.
             changed, wait = meta.get("changed", ""), int(meta.get("commit_wait_ms") or 0)
-            if system.endswith(("-auto", "-direct")):
+            if measured.endswith(("-auto", "-direct")):
                 wait = 0
             if wait and not changed:
                 sysd["system"] = f"{system}+{wait}"

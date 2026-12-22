@@ -286,6 +286,15 @@ class Bench : Form {
             for (int attempt = 0; text == null && attempt < 5; attempt++) {
                 WaitIdle();
                 WaitForFront();
+                // Switched to another input method during the run (Win+Space by accident): back.
+                mgr.GetActiveProfile(ref keyboard, out active);
+                if (active.clsid != clsid || active.guidProfile != profile) {
+                    Console.WriteLine("the input method was switched; switching back");
+                    mgr.ActivateProfile(1, lang, ref clsid, ref profile, IntPtr.Zero, 0x10000000);
+                    Settle(800);
+                    OpenJapanese();
+                    Settle(300);
+                }
                 int touches = UserInput.Count;
                 switches = 0;
                 pending = false;
