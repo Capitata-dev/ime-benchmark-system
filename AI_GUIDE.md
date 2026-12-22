@@ -15,17 +15,20 @@ You are helping someone send an input method (IME) result to the IME accuracy be
 # Steps
 1. Get the repository (git clone, or "Code" > "Download ZIP" on GitHub and unpack it). Run the commands below in the repository's folder.
 2. Get ImeBench.exe from https://github.com/Capitata-dev/ime-benchmark-system/releases/latest and put it in the runner folder.
-3. Ask the person to check the input method's settings: learning off, everything else at its default, live conversion off. If the person wants to measure with changed settings, note what was changed.
+3. Ask the person whether to measure the standard way or with custom settings, and have them set the input method accordingly. Both are welcome.
+   - Standard: learning off, everything else at its default. It goes to the standard ranking.
+   - Custom settings: learning off, everything else as they like. Note every setting changed and its value. It goes to the Custom settings ranking. No standard result is needed.
+   Either way, live conversion is off in step 6 and on in step 7.
 4. List the input methods and pick the line ({clsid}{profile}) of the one to measure.
    powershell -ExecutionPolicy Bypass -File runner\realime.ps1 -List
 5. Choose the tests:
    - ja (Japanese): every input method
-   - mix (English words inside Japanese): only input methods that type English words in English without switching (check their documentation)
+   - mix (English words inside Japanese): only input methods that type English words in English without switching (check their documentation). If a changed setting makes it possible, measure with custom settings
    - en (English sentences): only input methods that type English sentences as they are
 6. Measure. -Name is a name for the result (lowercase letters and digits).
    powershell -ExecutionPolicy Bypass -File runner\realime.ps1 -Tip "{clsid}{profile}" -Name name -Tests ja,mix -Learning off -Note "input method name and version"
-   - To wait longer before committing: add -CommitWait with the extra milliseconds. The standard is about 0.45 s after the last key; -CommitWait 1050 makes it about 1.5 s. The result is added to the row of the standard one (not ranked), so a run without it is needed too.
-   - With settings changed from their defaults: add -Changed "setting: value", separated with ";". The result goes to Custom settings.
+   - To wait longer before committing: add -CommitWait with the extra milliseconds. The standard is about 0.45 s after the last key; -CommitWait 1050 makes it about 1.5 s. The result is added to the row of the standard one (not ranked), so a run without it is needed too. With custom settings, the longer run alone is enough.
+   - With custom settings: always add -Changed "setting: value", separated with ";". Without it, the result is taken as a standard one.
    - To show a name under Custom settings: add -By "name". Ask the person first; it is published.
    - It takes a few hours. Ask the person not to use the PC meanwhile. Touching the mouse or keys pauses it; it goes on 5 s after they stop. Keep the bench window in front.
    - A test where nothing is converted to Japanese is skipped and listed as "skipped" at the end. Fix the input method's state and measure again.
@@ -38,12 +41,12 @@ You are helping someone send an input method (IME) result to the IME accuracy be
 
 # Conditions for publishing
 - Learning: off
-- Settings: defaults
+- Settings: defaults for the standard way, any for custom settings
 - Live conversion: off for standard input, on for the live results
 - Live conversion commit: about 0.45 s after the last key, the same for every input method
-- A longer time to commit (-CommitWait): added to the row of the standard result, which is also needed; not ranked. The maintainers may leave out very long ones
-- Custom settings: results with changed settings (-Changed) are apart from the default ones. Learning stays off. Putting test sentences in a dictionary, or training or tuning on them, is not allowed
-- Tests: every test the input method can take
+- A longer time to commit (-CommitWait): added to the row of the standard result, which is also needed; not ranked. With custom settings it is ranked and needs no standard result. The maintainers may leave out very long ones
+- Custom settings (-Changed): ranked apart from the standard results. Only these are not allowed: learning on, test sentences in a dictionary, and training or tuning on them
+- Tests: every test the input method can take. With custom settings, one of ja, mix and en is enough (with every test in it)
 - One run: one input method, one Windows build, one learning setting
 - Several results for the same version of an input method: the maintainers choose which to show
 

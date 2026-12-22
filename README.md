@@ -131,7 +131,9 @@ python tools\bench.py check results\<run>
 python tools\bench.py score results\<run>
 ```
 
-`runner\realime.ps1` measures several input methods without the window (for maintainers).
+`runner\realime.ps1` measures several tests in one go from a command line. Use it
+for results with changed settings (Custom settings), as it records the changes;
+see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Results page
 
@@ -193,7 +195,8 @@ this one is built to be checked, not trusted.
   this benchmark, and this benchmark is run apart from TEKITO's development.
 - **Same conditions for every input method.** Every input method, TEKITO
   included, is typed by the same program with the same keys, using released
-  builds. Only these runs are compared.
+  builds. Only these runs are compared. Results with changed settings are ranked
+  apart, under Custom settings.
 - **Everything checkable.** Code, sets, raw outputs and every judgement are
   public. Anyone can re-score every result.
 - **Open to others.** Anyone can submit results or propose sets and changes
