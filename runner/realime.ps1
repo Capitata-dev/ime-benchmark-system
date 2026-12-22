@@ -6,7 +6,7 @@
 #
 # Any input method in the Windows input list:
 #   .\realime.ps1 -List
-#   .\realime.ps1 -Tip "{clsid}{profile}" -Name myime [-Tests ja,mix,en] [-Live] -Learning off [-Note "..."]
+#   .\realime.ps1 -Tip "{clsid}{profile}" -Name myime [-Tests ja,mix,en] [-Live] -Learning off [-Changed "..."] [-CommitWait ms] [-By "..."] [-Note "..."]
 # The input methods with a profile below:
 #   .\realime.ps1 [-Group dev|heldout] [-Imes msime,google,...] [-Sets a,b] [-Limit N] [-Learning on|off] [-Note "..."]
 #
@@ -32,11 +32,26 @@ param(
     [string]$Name,
     # The tests it takes: ja (Japanese), mix (English words inside Japanese,
     # typed without switching), en (English sentences).
-    [ValidateSet("ja", "mix", "en")][string[]]$Tests = @("ja"),
+    [string[]]$Tests = @("ja"),
     # Live conversion on in the input method: Enter commits, no Space.
-    [switch]$Live
+    [switch]$Live,
+    # Milliseconds to wait before Enter on top of the usual 450. The results page
+    # lists such a result with its time, outside the ranks.
+    [ValidateRange(0, 60000)][int]$CommitWait = 0,
+    # Settings changed from the input method's defaults. Such a result is ranked
+    # on the custom settings page and listed on the input method's page, apart from
+    # the default results. Separate several changes with ";", each as the settings
+    # window names it, so that others can set the same. -By: a name to show with
+    # it (optional; it is published).
+    [string]$Changed = "",
+    [string]$By = ""
 )
 $ErrorActionPreference = "Stop"
+# "powershell -File" hands a,b over as one string.
+$Imes = @($Imes -split "," | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+$Sets = @($Sets -split "," | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+$Tests = @($Tests -split "," | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+foreach ($x in $Tests) { if ($x -notin @("ja", "mix", "en")) { throw "-Tests: ja, mix or en, not '$x'" } }
 $K = $PSScriptRoot
 # Public repository: runner\ next to sets\, results\ and tools\.
 $public = (Split-Path $K -Leaf) -eq "runner"
@@ -107,11 +122,11 @@ if ($Tip) {
     if ($Tip -notmatch '^(?:0411:)?(\{[0-9A-Fa-f-]{36}\})(\{[0-9A-Fa-f-]{36}\})$') { throw "-Tip: {clsid}{profile}, as -List prints it" }
     $ids = @($Matches[1], $Matches[2])
     if ($Name -notmatch '^[a-z0-9]+$') { throw "-Name: a short name in lowercase letters and digits" }
-    $k = @()
-    if ("ja" -in $Tests) { $k += $ja }
-    if ("mix" -in $Tests) { $k += $mix }
-    if ("en" -in $Tests) { $k += $en }
-    $profiles[$Name] = @{ ids = $ids; product = (Tip-Name $ids[0] $ids[1]); keys = "16"; live = [bool]$Live; kinds = $k }
+    $takes = @()   # not $k: names ignore case, and $K is the folder of ImeBench.exe
+    if ("ja" -in $Tests) { $takes += $ja }
+    if ("mix" -in $Tests) { $takes += $mix }
+    if ("en" -in $Tests) { $takes += $en }
+    $profiles[$Name] = @{ ids = $ids; product = (Tip-Name $ids[0] $ids[1]); keys = "16"; live = [bool]$Live; kinds = $takes }
     $Imes = @($Name)
 }
 
@@ -203,6 +218,7 @@ foreach ($ime in $Imes) {
     $env:IMEBENCH_KEYS_ONCE = if ($p.once) { "1" } else { "0" }
     $env:IMEBENCH_ENGLISH = if ($p.english) { "1" } else { "0" }
     $env:IMEBENCH_CONVERT_KEY = "0"
+    $env:IMEBENCH_COMMIT_WAIT = "$CommitWait"
     $env:IMEBENCH_SWITCH = if ($p.switch) { $p.switch } else { "19" }
     foreach ($s in $Sets) {
         if (-not (Runs-Set $ime $s)) { continue }
@@ -258,6 +274,7 @@ if ($null -ne $script:liveWas -and $script:liveWas -ne "") {
 Remove-Item -Recurse -Force $work
 @{ group = $Group; kind = "real-ime"; note = $Note; date = (Get-Date -Format "yyyy-MM-dd HH:mm"); done = $done; skipped = $skipped
    windows = $windows; imes = $imeInfo; learning = $Learning; sets_sha256 = $setHash
+   changed = $Changed; commit_wait_ms = $CommitWait; by = $By
    harness = "ImeBench " + (Get-FileHash "$K\ImeBench.exe").Hash.Substring(0, 12).ToLower() } |
     ConvertTo-Json -Depth 4 | ForEach-Object { Write-Utf8 "$run\meta.json" $_ }
 # The hash of every file as measured: the check sees any later edit.

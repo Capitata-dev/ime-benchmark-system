@@ -28,7 +28,12 @@ input method can be measured.
 
 Tests are split into three kinds, each compared among the input methods
 that can type it; kinds are not added together. Results with live conversion
-on are shown apart from standard input.
+on are shown apart from standard input, committed about 0.45 s after the last
+key (the same for every input method).
+
+Ranks are for results with default settings. A result with a longer time to
+commit is added to the row of the standard one with its time, not ranked. Results with
+changed settings are apart, under Custom settings.
 
 - **Japanese**: romaji typed without separators.
 - **Japanese with English words**: spaces around the words (-SP) or run together (-RUN). Only input methods that type the words in English without switching.
@@ -104,7 +109,8 @@ kappa 0.94); Sonnet does routine judging.
 2. Run `runner\ImeBench.exe`, click its text box, and switch to the input
    method and mode to measure as usual (Win+Space and so on).
 3. Choose the set, the mode and whether learning is on, then press **Start**.
-   If the first three rows stay romaji, it stops and tells you.
+   If the first three rows stay romaji, it stops and tells you. "Time to commit"
+   can be made longer (0.45 s is standard).
 
 While it runs, it shows the rows and time left. Touching the mouse or keys
 pauses it; it goes on 5 s after they stop, typing the row it was on again.

@@ -37,6 +37,8 @@ class App : Form {
         { "mode", new[] { "モード:", "Mode:" } },
         { "learning", new[] { "学習:", "Learning:" } },
         { "learningHint", new[] { "（IME の設定どおりに選んでください）", "(as set in the input method)" } },
+        { "wait", new[] { "確定までの時間:", "Time to commit:" } },
+        { "waitHint", new[] { "秒（標準 0.45 秒。延ばした結果には時間を表示します）", "s (standard 0.45; a longer time is shown with the result)" } },
         { "start", new[] { "測定開始", "Start" } },
         { "stop", new[] { "中止", "Stop" } },
         { "all", new[] { "通しで測る", "Measure all" } },
@@ -71,6 +73,10 @@ class App : Form {
     int lang = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ja" ? 0 : 1;
     string L(string key) { return T[key][lang]; }
     const int Delay = 150;   // the same pace as the batch runs
+    // From the last key to Enter: the standard time, and what the person added
+    // for an input method whose conversion changes a moment later.
+    const int StandardWait = Delay * 3;
+    int ExtraWait { get { return Math.Max(0, (int)Math.Round(waitBox.Value * 1000) - StandardWait); } }
 
     readonly InputBox box = new InputBox { Height = 70, Dock = DockStyle.Top };
     readonly Label imeLabel = new Label { AutoSize = true };
@@ -79,6 +85,7 @@ class App : Form {
     readonly RadioButton learnOn = new RadioButton { Text = "ON", AutoSize = true };
     readonly RadioButton learnOff = new RadioButton { Text = "OFF", AutoSize = true };
     readonly TextBox nameBox = new TextBox { Width = 200 };
+    readonly NumericUpDown waitBox = new NumericUpDown { Width = 70, DecimalPlaces = 2, Increment = 0.5m, Minimum = StandardWait / 1000m, Maximum = 60m, Value = StandardWait / 1000m };
     readonly Button start = new Button { Width = 120, Height = 34 };
     readonly Button stop = new Button { Width = 80, Height = 34, Enabled = false };
     readonly Button all = new Button { Width = 140, Height = 34 };
@@ -87,7 +94,8 @@ class App : Form {
     readonly Button openFolder = new Button { Width = 180, Visible = false };
     readonly Button submit = new Button { Width = 140, Visible = false };
     readonly Label labSet = new Label { AutoSize = true }, labName = new Label { AutoSize = true }, labMode = new Label { AutoSize = true },
-                   labLearn = new Label { AutoSize = true }, labHint = new Label { AutoSize = true };
+                   labLearn = new Label { AutoSize = true }, labHint = new Label { AutoSize = true },
+                   labWait = new Label { AutoSize = true }, labWaitHint = new Label { AutoSize = true };
     readonly ComboBox langBox = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 100 };
     readonly Timer poll = new Timer { Interval = 1000 };
 
@@ -108,12 +116,13 @@ class App : Form {
 
         Text = "IME精度測定 — IME Benchmark system";
         try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
-        Width = 640; Height = 400; TopMost = true; FormBorderStyle = FormBorderStyle.FixedSingle; MaximizeBox = false;
+        Width = 640; Height = 435; TopMost = true; FormBorderStyle = FormBorderStyle.FixedSingle; MaximizeBox = false;
         var panel = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.TopDown, Padding = new Padding(10), WrapContents = false };
         panel.Controls.Add(Row(langBox, new Label { Text = "IME:", AutoSize = true }, imeLabel));
         panel.Controls.Add(Row(labSet, setBox, labName, nameBox));
         panel.Controls.Add(Row(labMode, modeBox));
         panel.Controls.Add(Row(labLearn, learnOn, learnOff, labHint));
+        panel.Controls.Add(Row(labWait, waitBox, labWaitHint));
         panel.Controls.Add(Row(start, all, stop, openFolder, submit));
         panel.Controls.Add(bar);
         panel.Controls.Add(status);
@@ -135,7 +144,7 @@ class App : Form {
         Shown += (s, e) => { box.Focus(); ReadIme(); Scripted(); };
     }
 
-    // Optional: --set NAME --mode KEY --keys 1A,1C --start, the same steps a
+    // Optional: --set NAME --mode KEY --wait SECONDS --keys 1A,1C --start, the same steps a
     // person takes (pick the set and mode, put the input method in its mode,
     // press the button), for a scripted run.
     void Scripted() {
@@ -147,6 +156,7 @@ class App : Form {
             else if (a[i] == "--keys" && i + 1 < a.Length) keys = a[++i];
             else if (a[i] == "--learning" && i + 1 < a.Length) { string l = a[++i]; learnOn.Checked = l == "on"; learnOff.Checked = l == "off"; }
             else if (a[i] == "--lang" && i + 1 < a.Length) langBox.SelectedIndex = a[++i] == "en" ? 1 : 0;
+            else if (a[i] == "--wait" && i + 1 < a.Length) waitBox.Value = Math.Min(waitBox.Maximum, Math.Max(waitBox.Minimum, decimal.Parse(a[++i], System.Globalization.CultureInfo.InvariantCulture)));
             else if (a[i] == "--start") go = true;
             else if (a[i] == "--all") { go = true; goAll = true; }
         }
@@ -167,7 +177,7 @@ class App : Form {
         foreach (var m in Modes) modeBox.Items.Add(m.label[lang]);
         modeBox.SelectedIndex = mode;
         labSet.Text = L("set"); labName.Text = L("name"); labMode.Text = L("mode");
-        labLearn.Text = L("learning"); labHint.Text = L("learningHint");
+        labLearn.Text = L("learning"); labHint.Text = L("learningHint"); labWait.Text = L("wait"); labWaitHint.Text = L("waitHint");
         start.Text = L("start"); all.Text = L("all"); stop.Text = L("stop"); openFolder.Text = L("open"); submit.Text = L("submit");
         if (!stop.Enabled && !openFolder.Visible) status.Text = L("ready");
         if (imeClsid == Guid.Empty && imeProduct != "") { imeProduct = ""; ReadIme(); }
@@ -270,7 +280,9 @@ class App : Form {
         }
         if (!lost) {
             Bench.Settle(Delay);
-            if (commit == Commit.SpaceEnter && undisturbed()) { Bench.Press(0x20, false); Bench.Settle(Delay * 2); }
+            // The same time to Enter with and without Space, as in realime.ps1's runs.
+            if (commit == Commit.SpaceEnter && undisturbed()) Bench.Press(0x20, false);
+            if (commit != Commit.None) Bench.Settle(Delay * 2 + ExtraWait);
             if (commit != Commit.None && undisturbed()) Bench.Press(0x0D, false);
             Bench.Settle(Delay * 2);
             lost = !undisturbed();
@@ -359,7 +371,7 @@ class App : Form {
     void Run(List<List<Job>> stages, string runKey, Func<List<Job>, bool> ask) {
         string name = Regex.Replace(nameBox.Text.ToLowerInvariant(), "[^a-z0-9]+", "");
         if (name == "") name = "ime";
-        foreach (Control c in new Control[] { setBox, modeBox, learnOn, learnOff, nameBox, start, all }) c.Enabled = false;
+        foreach (Control c in new Control[] { setBox, modeBox, learnOn, learnOff, nameBox, waitBox, start, all }) c.Enabled = false;
         stop.Enabled = true; openFolder.Visible = false; submit.Visible = false; stopping = false;
         poll.Stop();
         ReadIme();
@@ -445,7 +457,7 @@ class App : Form {
     }
 
     void Finish(string runDir, bool complete) {
-        foreach (Control c in new Control[] { setBox, modeBox, learnOn, learnOff, nameBox, start, all }) c.Enabled = true;
+        foreach (Control c in new Control[] { setBox, modeBox, learnOn, learnOff, nameBox, waitBox, start, all }) c.Enabled = true;
         stop.Enabled = false;
         lastRun = runDir;
         openFolder.Visible = true;
@@ -484,6 +496,7 @@ class App : Form {
                     ", \"clsid\": " + J(imeClsid.ToString()) + ", \"profile\": " + J(imeProfile.ToString()) + " } },\n");
         json.Append(" \"modes\": { " + string.Join(", ", jobs.Select(j => J(j.set) + ": " + J(j.mode.key))) + " },\n");
         json.Append(" \"learning\": " + J(learnOn.Checked ? "on" : "off") + ",\n");
+        json.Append(" \"commit_wait_ms\": " + ExtraWait + ",\n");
         json.Append(" \"sets_sha256\": { " + string.Join(", ", jobs.Select(j => J(j.set) + ": " + J(Sha256(File.ReadAllBytes(Path.Combine(setsDir, j.set + ".tsv")))))) + " },\n");
         json.Append(" \"complete\": " + (complete ? "true" : "false") + ",\n");
         json.Append(" \"harness\": " + J("ImeBench " + harness) + "\n}\n");

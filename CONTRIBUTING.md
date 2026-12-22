@@ -5,8 +5,8 @@
 ## Sharing a result
 
 Measure with `runner\realime.ps1`, the same as the maintainers. To leave it
-to an AI assistant that can run commands, give it the text for AI assistants
-under [Help us measure](https://capitata-dev.github.io/ime-benchmark-system/#join) on the results page.
+to an AI assistant that can run commands, give it the
+[text for AI assistants](AI_GUIDE.md).
 
 1. Download `ImeBench.exe` from Releases (or build it, see the README) into `runner\`.
 2. Find the input method's line:
@@ -48,15 +48,17 @@ those shown, are especially welcome.
 ### Conditions for publishing
 
 - **Learning:** off.
-- **Input method settings:** defaults. Note any changed setting in the pull request.
-- **Live conversion:** off for standard input; on for the live conversion results.
+- **Input method settings:** defaults.
+- **Live conversion:** off for standard input; on for the live conversion results, committed about 0.45 s after the last key (the same for every input method).
+- **A longer time to commit:** for an input method whose conversion changes a moment later, set "Time to commit" in the app or add `-CommitWait <extra milliseconds>`. The result is added to the row of the standard one with its time, not ranked; send the standard result too. The maintainers may leave out very long ones.
+- **Custom settings:** results with changed settings are ranked under Custom settings, apart from the default results, and the changes are listed on the input method's page. Record them with `-Changed "<what changed>"`, naming each setting and value as the settings window does, separated with `;`. Add `-By "<name>"` to show a name. Learning stays off, and putting test sentences in a dictionary or training or tuning on them is not allowed.
 - **Tests:** every test the input method can take.
 - **One run:** one input method, one Windows build and one learning setting.
 - **Publishing:** where there are several results for the same version of an input method, the maintainers choose which to show.
 
 ### What is published, and the license
 
-- A run folder records the date, the Windows version, the input method's name, version and DLL location, the learning setting and each sentence's output. No user name is recorded. The name given to the result (`-Name`) and the folder name are published.
+- A run folder records the date, the Windows version, the input method's name, version and DLL location, the learning setting and each sentence's output. No user name is recorded. The names given to the result (`-Name`, `-By`) and the folder name are published. Your GitHub account name is shown on the input method's page as the one who measured; say so in the pull request if you do not want it.
 - Results you send are published under CC BY 4.0.
 
 ## Proposing a change
