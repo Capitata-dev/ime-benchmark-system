@@ -1,7 +1,8 @@
 name: release
 
-# A tag v* builds ImeBench.exe on Windows, attaches it to the release, and
-# adds its hash to tools/harness.txt: results measured with it pass the check.
+# A tag v* builds ImeBench.exe on Windows and publishes it as a release. Its
+# hash is in the run's summary: add that line to tools/harness.txt in a pull
+# request, so that results measured with it pass the check.
 on:
   push:
     tags: ["v*"]
@@ -14,8 +15,6 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: main
       - name: Build
         shell: pwsh
         run: |
@@ -27,16 +26,12 @@ jobs:
             -r:"$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\WPF\WindowsFormsIntegration.dll" `
             -out:runner\ImeBench.exe `
             runner\ImeBench.cs runner\ImeBenchApp.cs
-      - uses: softprops/action-gh-release@v2
-        with:
-          files: runner/ImeBench.exe
-      - name: Record the released hash
+      - name: Publish
         shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          gh release create $env:GITHUB_REF_NAME runner\ImeBench.exe --verify-tag --title $env:GITHUB_REF_NAME --notes ""
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           $h = (Get-FileHash runner\ImeBench.exe).Hash.ToLower()
-          Add-Content tools\harness.txt "$h  $env:GITHUB_REF_NAME"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tools/harness.txt
-          git commit -m "Record ImeBench $env:GITHUB_REF_NAME"
-          git push origin main
+          "Add to tools/harness.txt: ``$h  $env:GITHUB_REF_NAME``" | Tee-Object -Append $env:GITHUB_STEP_SUMMARY
