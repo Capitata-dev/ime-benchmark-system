@@ -1,0 +1,45 @@
+{
+    "harness":  "ImeBench 2281f32feeb1",
+    "windows":  "Windows 11 Home 26H2 build 26300.10248",
+    "imes":  {
+                 "mozkeylive":  {
+                                    "dll":  "C:\\Program Files (x86)\\Mozc\\mozc_tip64.dll",
+                                    "product_version":  "101.4.0",
+                                    "version":  "101.4.0.0",
+                                    "modified":  "2026-12-13T01:38:08"
+                                }
+             },
+    "sets_sha256":  {
+                        "ajimee":  "c2fb8949947d44270ab693e36b738ba95e9a4c845d9911bfd4be1a8fcc4a5bbb",
+                        "mozc":  "038bb5ac3c29c0e23c9bceab873365a53bbf7b920a54b241d9fa8d8747a1acb0",
+                        "c3_jaA":  "b17593000667cc79f6e2873b35e320d8479763d1ca5080c783725837be65d441",
+                        "c3_jaB":  "38c01145f33d3694dd53f7bf755a96352c49ddab61ae3a844a3a64d67f7311e3",
+                        "c3_jaC":  "c22f04d8f73a95d200c007886c8126898f48628b8192a3e5700bcfc84ddbece1",
+                        "c3_jactx":  "3d6f59f7bdd374e1e16a9bea81d12b1157f96866fa89cefab1685d6e5b16565b",
+                        "c3_jaslip":  "5d981a9d85f46f2fd3e40e9402247f3681ecde08995dcdacda9b6fc023171aec",
+                        "c3_postsja":  "cabed8c57b2b26cc9dbf51e6ec69bc3b9d3002c3ea4d16e40be1b4655604c211",
+                        "c3_postsjaslip":  "1198f40c5188eddc46ba47bcb76484316b4ac5bcdccc993083f5e0391b53c0d9"
+                    },
+    "group":  "dev",
+    "changed":  "",
+    "skipped":  [
+
+                ],
+    "kind":  "real-ime",
+    "by":  "",
+    "commit_wait_ms":  1050,
+    "note":  "Mozkey 1.4.0 (101.4.0.0), live conversion on with default delays (228ms / Zenz 700ms), CommitWait 1050ms (~1.5s), CPU: i5-12450H, GPU: RTX 3050 Ti Laptop GPU",
+    "date":  "2026-12-23 02:17",
+    "learning":  "off",
+    "done":  [
+                 "mozkeylive/ajimee",
+                 "mozkeylive/mozc",
+                 "mozkeylive/c3_jaA",
+                 "mozkeylive/c3_jaB",
+                 "mozkeylive/c3_jaC",
+                 "mozkeylive/c3_jactx",
+                 "mozkeylive/c3_jaslip",
+                 "mozkeylive/c3_postsja",
+                 "mozkeylive/c3_postsjaslip"
+             ]
+}
