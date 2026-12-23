@@ -1,0 +1,27 @@
+name: Wrong judgement / 判定の誤り
+description: An output judged right or wrong by mistake. / 変換結果の判定に誤りがある場合。
+title: "Judgement: "
+body:
+  - type: textarea
+    id: line
+    attributes:
+      label: Line of labels.tsv / labels.tsv の該当行
+      description: Meant text, output and label. / 正解文、変換結果、判定。
+    validations:
+      required: true
+  - type: dropdown
+    id: label
+    attributes:
+      label: Correct judgement / 正しい判定
+      options:
+        - A (same text, notation differs / 表記の違いのみ)
+        - B (other words, reads naturally / 別の語で自然な文)
+        - C (wrong / 誤り)
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Reason / 理由
+    validations:
+      required: true

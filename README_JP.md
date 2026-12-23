@@ -157,12 +157,12 @@ IME精度測定は、TEKITO という IME を開発している Capitata が作�
 
 ## ライセンス
 
-コード（`runner/`、`tools/`、`.github/`）のライセンスは Apache License 2.0（`LICENSE`）です。データはそれぞれのライセンスに従います。
+コード（`runner/`、`tools/`、`.github/`）のライセンスは Apache License 2.0（[LICENSE](LICENSE)）です。データはそれぞれのライセンスに従います。
 
 | データ | ライセンス |
 |---|---|
 | `sets/ajimee.*` | CC BY-SA 3.0。azooKey/AJIMEE-Bench（コミット 401666cd）。日本語 Wikipedia 入力誤りデータセット v2 に基づく。ローマ字のキーを追加 |
-| `sets/mozc.tsv` | BSD-3-Clause。google/mozc の `evaluation.tsv`（コミット b9c3fcbd）。ローマ字のキーを追加 |
+| `sets/mozc.tsv` | BSD-3-Clause（[LICENSES/mozc.txt](LICENSES/mozc.txt)）。google/mozc の `evaluation.tsv`（コミット b9c3fcbd）。ローマ字のキーを追加 |
 | 本ベンチマークで作った文（`sets/`、`heldout/`、`sources/`）、`results/`、`labels.tsv` | CC BY 4.0 |
 | `assets/`、`runner/icon/`（ロゴ、アイコン） | 権利は Capitata にあります |
 

@@ -208,13 +208,13 @@ this one is built to be checked, not trusted.
 
 ## License
 
-Code (`runner/`, `tools/`, `.github/`): Apache License 2.0 (`LICENSE`). Data
+Code (`runner/`, `tools/`, `.github/`): Apache License 2.0 ([LICENSE](LICENSE)). Data
 keeps its own license:
 
 | data | license |
 |---|---|
 | `sets/ajimee.*` | CC BY-SA 3.0; azooKey/AJIMEE-Bench (commit 401666cd), built on the Japanese Wikipedia Typo Dataset v2; romaji keys added |
-| `sets/mozc.tsv` | BSD-3-Clause; google/mozc `evaluation.tsv` (commit b9c3fcbd); romaji keys added |
+| `sets/mozc.tsv` | BSD-3-Clause ([LICENSES/mozc.txt](LICENSES/mozc.txt)); google/mozc `evaluation.tsv` (commit b9c3fcbd); romaji keys added |
 | text written for this benchmark (`sets/`, `heldout/`, `sources/`), `results/`, `labels.tsv` | CC BY 4.0 |
 | `assets/`, `runner/icon/` (logos, icon) | all rights reserved by Capitata |
 
