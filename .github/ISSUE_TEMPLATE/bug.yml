@@ -1,0 +1,39 @@
+name: Bug / 不具合
+description: A problem in the measuring app, the scripts or the results page. / 計測アプリ、スクリプト、結果ページの不具合。
+title: "Bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public. Remove anything private before you submit.
+        Issue は公開されます。公開したくない情報は、送信前に削除してください。
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where / 対象
+      options:
+        - Measuring app / 計測アプリ (ImeBench.exe)
+        - realime.ps1
+        - bench.py
+        - Results page / 結果ページ
+        - Other / その他
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened / 発生した問題
+      description: Include the error message if there is one. / エラーメッセージがある場合は記載してください。
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps / 再現の手順
+  - type: input
+    id: version
+    attributes:
+      label: Versions / バージョン
+      description: Measuring app, input method, Windows. / 計測アプリ、IME、Windows。
+      placeholder: v0.6.0, Mozkey 1.4.0, Windows 11 26H2

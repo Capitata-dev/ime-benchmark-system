@@ -1,0 +1,17 @@
+name: Proposal / 提案
+description: New sentences or tests, a change to the scoring, or a feature. / 試験文や試験の追加、採点方法の変更、機能の提案。
+title: "Proposal: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Proposal / 提案の内容
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Reason / 理由
+    validations:
+      required: true
