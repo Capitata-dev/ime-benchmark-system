@@ -497,6 +497,9 @@ const groupsIn = (v, mode) => DATA.groups.filter(g => g.view === v && (!mode || 
 const testOfSet = n => TESTS.find(x => DATA.groups.some(g => g.test === x && g.sets.includes(n)));
 const setOrder = () => [...new Set(groupsIn("normal").slice().sort((a, b) => TESTS.indexOf(a.test) - TESTS.indexOf(b.test)).flatMap(g => g.sets))];
 const allSystems = () => Object.values(DATA.sets).flatMap(st => st.systems);
+// Every result shown for an input method, those with a longer time to Enter too.
+const resultsOf = b => DATA.overview.rows.filter(r => baseIme(r.name) === b).flatMap(r => Object.entries(r.systems).map(([n, s]) => DATA.sets[n].systems.find(x => x.system === s))).filter(Boolean)
+  .concat(DATA.overview.waited.filter(w => baseIme(w.name) === b).flatMap(w => allSystems().filter(x => x.name === w.name)));
 const dayRange = ds => { ds = [...new Set(ds.filter(Boolean))].sort(); return ds.length > 1 ? ds[0] + " – " + ds[ds.length - 1].slice(5) : ds[0] || "—"; };
 function verOf(n) {
   const r = rowOf(n); if (!r) return { v: "—", d: "—" };
@@ -618,7 +621,7 @@ function imePage(slug) {
       for (const row of set.rows) if (me.verdict[row.id] === "C" && others.every(o => GOODV(o.verdict[row.id]))) only.push({ n, meant: row.meant, out: me.out[row.id] });
     } }
   const order = imeOrder(), k = order.indexOf(b), prev = order[k - 1], next = order[k + 1];
-  const sys = mine.flatMap(r => Object.entries(r.systems).map(([n, s]) => DATA.sets[n].systems.find(x => x.system === s))).filter(Boolean);
+  const sys = resultsOf(b);
   const vers = [...new Set(sys.map(s => s.version).filter(Boolean))].join(", ");
   const by = [...new Set(sys.map(s => s.by).filter(Boolean))];
   const normal = units.filter(u => !u.live), live = units.filter(u => u.live);
@@ -720,7 +723,7 @@ function testsPage() {
 }
 function conditions() {
   const tr = imeOrder().map(b => {
-    const sys = DATA.overview.rows.filter(r => baseIme(r.name) === b).flatMap(r => Object.entries(r.systems).map(([n, s]) => DATA.sets[n].systems.find(x => x.system === s))).filter(Boolean);
+    const sys = resultsOf(b);
     return `<tr><td class="nw">${swatch(b)} ${esc(b)}</td><td>${esc([...new Set(sys.map(s => s.version).filter(Boolean))].join(", ") || "—")}</td><td>${esc((ENGINE[b] || ["—", "—"])[lang])}</td><td class="nw num">${esc(dayRange(sys.map(s => (s.date || "").slice(0, 10))))}</td></tr>`;
   }).join("");
   const wins = [...new Set(allSystems().map(x => x.windows).filter(Boolean))].join(", ");

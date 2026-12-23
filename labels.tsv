@@ -12954,3 +12954,63 @@ WebpackからViteに移行した。	うぇbackからViteに移行した。	C	wro
 朝はbreadと牛乳で済ませた。	朝はbレエアd と牛乳で済ませた。	C	wrong words or leftover kana/letters
 KPIの数字を確認してください。	kpin押ううじを確認してください。	C	wrong words or leftover kana/letters
 このcolorのほうが好きです。	このオポrのほうが好きです。	C	wrong words or leftover kana/letters
+地震の規模はマグニチュード五点二で、震度は四でした。	地震の規模はマグニチューフォ5.2で、震度は4でした。	C	Magnitude broken into stray kana フォ
+きれいな花を花瓶に挿した。	きれいな花を花瓶にさした。	A	挿した written in kana, same verb
+これから行くさぁ	これからいくさぁ	A	Identical to meant text
+午後四時五十分発の特急は、十分遅れで到着した。	後尾ゴヨ時50分発の特急は、10分遅れで到着した。	C	午後四時 garbled into 後尾ゴヨ
+ご不明な点がありましたら、いつでもお声がけください。	護符みな展がありましたら、いつでもお声がけください。	C	ご不明な点 became nonsense 護符みな展
+電子書籍の端末は、紙の本より軽くて持ち運びやすい。	電子ィ書籍の端末は、紙の本より軽くて持ち運びやすい。	C	Stray small ィ after 電子
+に混声合唱	ニコン生合唱	C	に混声 misread as ニコン生
+立ち消え	立木絵	C	立ち消え turned into nonword 立木絵
+席が埋まる前に早めに行こう。	セキッガ埋まる前に早めに行こう。	C	席が left as katakana セキッガ
+片務的	ヘンム的	C	片務 left half-katakana ヘンム
+暗号化された通信の証明書が期限切れになっている。	暗号受かされた通信の証明書が期限切れになっている。	C	暗号化された became 暗号受かされた
+山茶花の花びらが、庭一面に散り敷いていた。	さざんかの花びらが、庭一面に散り敷いていた。	A	Flower name in kana, same word
+夕立の後、道路に大きな水たまりができていた。	夕立の後、道路に大きな水たま里ができていた。	C	水たまり half converted with 里
+暁に船を出だす	暁に船を抱く	C	出だす replaced by 抱く, meaning lost
+遠くで雷が鳴っているのが聞こえる。	遠くでカミナリが鳴っているのが聞こえる。	A	雷 in katakana is common usage
+乾き物	カワキモノ	C	乾き物 unconverted into all katakana
+パナソニックの炊飯器に買い替えた。	パンアソニックの炊飯器に買い替えた。	C	Brand name garbled as パンアソニック
+四十二番の番号札をお持ちの方は、三番窓口へお越しください。	42番の番号札っをお持ちのかたは、3番窓口へお越しください。	C	Extra っ after 番号札
+新工場の稼働に向けて、設備の試運転を開始した。	振興場の稼働に向けて、設備の試打を開始した。	C	新工場 and 試運転 wrongly converted
+点対称の位置	天体商の一	C	点対称の位置 became 天体商の一
+に変更、あるいは複合姓を選択するためにはそのように婚姻前に手続きを行わ	に変更、あるいは複合性を選択するためにはそのように婚姻前に手続を行わ	C	複合姓 became unfitting homophone 複合性
+未入力の文字を	ミニュウリョクの文字を	C	未入力 left in katakana
+しばらく絆創膏が手放せない。	芝原亜久伴奏コウが手放せない。	C	Sentence start and 絆創膏 garbled
+この関数は引数が空の場合に例外を投げる。	この関数は引数がからの場合に例外をなげる。	A	空 in kana, same word
+境に、北パラダ、南パラダのゲレンデに分かれている	サカイニ、キタパラダ、ミナミパラダのゲレンデに分かれている	C	境に and place names left katakana
+二の句が継げない	にのくがつげない	A	Idiom in hiragana, same words
+電車は三番線から出ます。	電車は3番線からでます。	A	出ます in kana only
+雨が降りそうなので傘を持って行きます。	雨が降りそうなので傘を持って行きカス。	C	きます ends as きカス
+近所の子どもに勉強を教えている。	金男どもに勉強を教えている。	C	近所の子 became 金男
+契約の期間が終わる前に、更新の手続きを済ませておきます。	契約の期間が終わる前に、更新の手え続きを済ませておきます。	C	Stray え in 手続き
+夕立の後、道路に大きな水たまりができていた。	っ夕立の後、道路に大きな水たま里ができていた。	C	Leading っ and broken 水たま里
+今日は一日中パソコンの前に座っていた。	今日はいいちにちじゅうパソコンの前に座っていた。	C	Extra い before いちにち
+地震の規模はマグニチュード五点二で、震度は四でした。	地震の規模はマグニチュード5.2で、震度は四でした。	A	Numbers as digits or kanji only
+九十分の授業を一日に三コマ受けると、かなり疲れる。	90分の授業を1日に3個まうけると、かなり疲れる。	C	三コマ受ける became 3個まうける
+今月の売り上げは先月より良かったです。	今月のウイラゲは先月より良かったです。	C	売り上げ became ウイラゲ
+統合漢字	東郷幹事	B	東郷幹事 reads as natural phrase
+映画のチケットを二枚取ったよ。	映画ん落ちケットを2枚取ったよ。	C	のチケット broken into ん落ちケット
+藪から棒に	やぶからぼうに	A	Idiom in hiragana, same words
+読みかけの小説をやっと読み終えた。	宵かけの小説をやっと読み終えた。	C	読みかけ became 宵かけ
+深呼吸をしてから出勤した。	しのっきゅうをしてから出勤した。	C	深呼吸 garbled as しのっきゅう
+ペテルブルグ軍の拠点跡から北斗らが発掘	ペテルブルグ郡の拠点跡から北トラが発掘	C	軍 and 北斗ら wrongly converted
+互換漢字	語感漢字	C	語感漢字 is not a sensible term
+電車が遅れていて、学校に着くのが少し遅くなった。	電探遅れていて、学校に着くのが少し遅くなった。	C	電車が became 電探
+浮津一番	うきついちばん	C	Place name left unconverted in hiragana
+渦状腕	カジョウワン	C	Technical term left in katakana
+九月の第二月曜日は祝日で、会社は休みになる。	9月の第二月曜日は祝日で、会社は休みになう。	C	なる ends as なう
+引っ越しの準備が全然進まない。	引越しの準備が全然進まない。	A	Okurigana difference in 引っ越し
+機関設計	基幹設計	B	基幹設計 is a natural other term
+田子浦	田子裏	C	Wrong place name 田子裏
+縁側で食べたスイカが最高だった。	えんがわで食べたスイカが最高だった。	A	縁側 written in kana
+日立製作所の研究所で講演を聞いた。	日井田地製作所の研究所で講演を聞いた。	C	日立 garbled as 日井田地
+両方	療法	B	療法 is a natural homophone alone
+買い物のついでに、郵便局で荷物を出してきました。	買い物のついでに、郵便局でにmとスを出してきました。	C	荷物を became にmとス
+））の高官（総称して議政官という）を指す用語	））の高官（総称して擬制官という）を指す用語	C	議政官 became 擬制官
+犬の散歩で毎朝早起きしている。	犬の散歩で毎朝はあよきしている。	C	早起き garbled as はあよき
+変換の途中で確定キーを押すと、未確定の文字が入力される。	変換の途中で各停キーを押すと、未確定の文字が入力される。	C	確定キー became 各停キー
+私用です。	しようです。	C	私用 left unconverted, reads as error
+新幹線の窓から富士山が見えた。	新幹線の窓から富士山がめた。	C	見えた became めた
+散歩の途中で猫に会った。	散歩の途中でネォに会った。	C	猫 became ネォ
+隠岐国	隠岐の国	A	Only の inserted in province name
