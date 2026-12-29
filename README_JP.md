@@ -126,6 +126,20 @@ push するたびに、`tools/site.py` が[結果ページ](https://capitata-dev
 
 英語版は `.en.pdf` です。どれも計測の日時と環境を載せています。
 
+## 結果の引用
+
+記事、SNS、製品紹介などで結果を引用する際は、[結果に関する注意事項](https://capitata-dev.github.io/ime-benchmark-system/#note)へのリンクの併記、または注意事項の文章の転載を強く推奨します（必須ではありません）。一部のみの転載でも構いません。転載用の Markdown は [LIMITS_JP.md](LIMITS_JP.md)（CC0 1.0）です。正解率は、IME の使いやすさや総合的な優劣を示すものではありません。
+
+IME のバージョンと計測時期の併記も推奨します。バージョンや条件が異なると、結果も異なります。
+
+記載例：
+
+```text
+出典：IME精度測定（IME 名 バージョン、計測時期）
+https://capitata-dev.github.io/ime-benchmark-system/
+結果に関する注意事項：https://capitata-dev.github.io/ime-benchmark-system/#note
+```
+
 ## 結果の共有
 
 手順は [CONTRIBUTING_JP.md](CONTRIBUTING_JP.md) にまとめました。
@@ -164,6 +178,7 @@ IME精度測定は、TEKITO という IME を開発している Capitata が作�
 | `sets/ajimee.*` | CC BY-SA 3.0。azooKey/AJIMEE-Bench（コミット 401666cd）。日本語 Wikipedia 入力誤りデータセット v2 に基づく。ローマ字のキーを追加 |
 | `sets/mozc.tsv` | BSD-3-Clause（[LICENSES/mozc.txt](LICENSES/mozc.txt)）。google/mozc の `evaluation.tsv`（コミット b9c3fcbd）。ローマ字のキーを追加 |
 | 本ベンチマークで作った文（`sets/`、`heldout/`、`sources/`）、`results/`、`labels.tsv` | CC BY 4.0 |
+| `LIMITS.md`、`LIMITS_JP.md` | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `assets/`、`runner/icon/`（ロゴ、アイコン） | 権利は Capitata にあります |
 
 ロゴの文字は [851ゴチカクット](https://pm85122.onamae.jp/851Gkktt.html)（「試」）と [f.k 機械彫刻](https://font.kim/)（「IME精度測定」）をアウトライン化したものです。
