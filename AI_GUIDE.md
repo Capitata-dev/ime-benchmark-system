@@ -36,7 +36,7 @@ You are helping someone send an input method (IME) result to the IME accuracy be
 8. Check the result. It is in a new folder under results.
    python tools\bench.py check results\run-folder
    python tools\bench.py score results\run-folder
-9. Open a pull request that adds the run folder under results/ with its files unchanged. If the person agrees, the gh command can fork and open it. Or drag the folder onto https://github.com/Capitata-dev/ime-benchmark-system/upload/main/results and press "Propose changes", then "Create pull request". In the description, give the input method and version, the learning setting, whether live conversion was on, the time to commit, and any changed settings. For an input method that converts with AI, give the CPU and GPU too.
+9. Open a pull request that adds the run folder under results/ with its files unchanged. If the person agrees, the gh command can fork and open it. Or drag the folder onto https://github.com/Capitata-dev/ime-benchmark-system/upload/main/results and press "Propose changes", then "Create pull request". In the description, give the input method and version, the learning setting, whether live conversion was on, the time to commit, and any changed settings. Give the CPU, the GPU and the memory too.
 10. A check runs automatically. If it fails, it says which row or field.
 
 # Conditions for publishing

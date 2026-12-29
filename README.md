@@ -174,7 +174,7 @@ The accuracy says neither how easy an input method is to use nor which one is
 better overall.
 
 We also recommend giving the input method's version and when it was measured:
-results differ between versions and conditions. For example:
+results differ between versions, PCs and conditions. For example:
 
 ```text
 Source: IME Benchmark system (input method and version, when measured)
