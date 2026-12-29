@@ -186,6 +186,8 @@ table.sigm td.no { color: var(--ink-3); } table.sigm td.self { background: var(-
 table.ovt td { white-space: nowrap; } table.ovt td.none { color: var(--ink-3); }
 dl.dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 20px; margin: 0; font-size: 14px; }
 dl.dl dt { color: var(--ink-3); } dl.dl dd { margin: 0; }
+dl.note { row-gap: 10px; } dl.note dd { max-width: 52em; }
+@media (max-width: 640px) { dl.note { grid-template-columns: 1fr; row-gap: 2px; } dl.note dd { margin-bottom: 10px; } }
 .inline-meta { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 13px; color: var(--ink-2); margin: 4px 0 0; }
 .inline-meta b { font-weight: 500; color: var(--ink-3); margin-right: 6px; }
 
@@ -316,6 +318,31 @@ const T = {
   jdLic: ["ライセンス", "License"],
   joinGo: ["同意して GitHub へ進む", "Agree and continue to GitHub"],
   sideDev: ["開発者の方へ", "For developers"],
+  sideNote: ["注意事項", "Limits"], noteT: ["結果に関する注意事項", "What the results do not show"],
+  noteLead: ["IME精度測定の正解率は、文全体を入力し、候補を選び直さずに確定した結果の精度です。IME の総合的な優劣を示すものではありません。",
+             "The accuracy in IME Benchmark system is that of whole sentences typed and committed as first converted, without choosing another candidate. It does not say which input method is better overall."],
+  noteOp: ["操作方法による違い", "Ways of typing"],
+  noteOpV: ["IME精度測定で計測しているのは、文全体を続けて入力し、一度に確定する操作のみです。操作方法の設計によって使いやすさを高めている IME や入力方式の利点は、正解率には表れません。",
+            "IME Benchmark system types a whole sentence in one go and commits it at once. What an input method or a way of typing gains through the design of its operation does not show in the accuracy."],
+  noteSkk: ["SKK 方式", "SKK"], noteSkkV: ["漢字に変換する範囲と送り仮名の位置を、利用者が入力時に指定する方式です。文全体の自動変換を前提としないため、同じ条件では比較できません。変換範囲を自分で決められる確実性や、入力の流れを保ちやすいことは、評価に含まれません。",
+             "The user marks, while typing, which part becomes kanji and where the okurigana starts. It does not rely on converting whole sentences automatically, so it cannot be compared under the same conditions. The certainty of deciding the range oneself, and a steady flow of typing, are not assessed."],
+  notePhrase: ["文節ごとの変換", "Phrase by phrase"], notePhraseV: ["短い単位で変換し、候補を確認しながら入力する使い方です。文全体を一度に変換する場合とは、正解率も必要な操作も異なります。",
+                "Converting in short units while checking the candidates. Both the accuracy and the keys needed differ from converting a whole sentence at once."],
+  noteKana: ["かな入力・拡張ローマ字", "Kana and extended romaji"], noteKanaV: ["JIS かな、親指シフト、AZIK など。打鍵数、入力速度、習熟による違いは計測していません。",
+              "JIS kana, thumb-shift, AZIK and others. Keystrokes, typing speed and the effect of practice are not measured."],
+  noteDirect: ["漢字直接入力", "Direct kanji input"], noteDirectV: ["T-Code など、変換を介さずに漢字を入力する方式です。変換精度の比較対象になりません。",
+                "T-Code and others enter kanji without conversion, so there is no conversion accuracy to compare."],
+  noteKeys: ["キー操作の設計", "Key design"], noteKeysV: ["入力モードの切り替え、候補の選択、確定の取り消し、ショートカットなど。操作の少なさや覚えやすさは評価していません。",
+              "Switching modes, choosing candidates, undoing a commit, shortcuts and so on. How few keys these take and how easy they are to learn is not assessed."],
+  noteOpEnd: ["IME精度測定に掲載がないことや正解率の低さは、その IME や入力方式が使いにくいことを意味しません。", "Not being listed in IME Benchmark system, or a low accuracy, does not mean that an input method or a way of typing is hard to use."],
+  noteOut: ["計測対象外の項目", "Not measured"],
+  noteSpeed: ["変換速度", "Speed"], noteSpeedV: ["標準の結果は、確定までの時間を約 0.45 秒に統一しています。変換の所要時間は比較していません。", "In the standard results, every input method gets about 0.45 s before the text is committed. How long the conversion takes is not compared."],
+  noteCand: ["候補と修正", "Candidates and corrections"], noteCandV: ["第 2 候補以降の内容、文節の修正、修正に要する操作数", "The candidates after the first, changing phrases, and the keys a correction takes"],
+  noteLearn: ["学習機能", "Learning"], noteLearnV: ["全 IME で無効にしています。継続的な使用による精度の変化は、結果に含まれません。", "Off in every input method. Accuracy gained through use is not in the results."],
+  noteFeat: ["その他の機能", "Other features"], noteFeatV: ["予測入力、ユーザー辞書、表示、キー設定、動作の安定性など", "Predictions, user dictionaries, display, key settings, stability and more"],
+  noteUse: ["正解率と使いやすさ", "Accuracy and ease of use"],
+  noteUseV: ["正解率が高い IME が、使いやすい IME であるとは限りません。使いやすさは、変換速度、候補の表示、修正の操作、学習や予測などの機能によって大きく変わります。", "An accurate input method is not always an easy one to use. That also depends on its speed, how it shows candidates, how corrections are made, and features such as learning and prediction."],
+  noteUseV2: ["変換に時間をかけることで正解率を高められる方式もあります。IME を選択する際は、実際の使用感も併せてご確認ください。", "Some input methods can gain accuracy by taking more time. When choosing one, please try it yourself as well."],
   devT: ["開発者の方へのお願い", "A request to developers"],
   devLead: ["試験文はすべて公開しています。公平な比較のため、次の点にご協力をお願いします。", "Every test sentence is public. For a fair comparison, we ask for the following."],
   devAsk: ["お願い", "What we ask"],
@@ -552,7 +579,7 @@ function home(v) {
   const nSent = sets.reduce((a, n) => a + DATA.sets[n].rows.length, 0), nIme = new Set(DATA.overview.rows.map(r => baseIme(r.name))).size;
   return `<p class="kicker">${t(v === "live" ? "viewLive" : "viewNormal")}</p><h1>${t("title")}</h1>
     <p class="lead">${t(v === "live" ? "leadLive" : "lead")}</p>
-    <p class="meta">${t("period")} ${dayRange(dates)}${SEP()}${t("learnOff")}${SEP()}<a href="#how">${t("sideHow")} →</a></p>
+    <p class="meta">${t("period")} ${dayRange(dates)}${SEP()}${t("learnOff")}${SEP()}<a href="#how">${t("sideHow")} →</a>${SEP()}<a href="#note">${t("sideNote")} →</a></p>
     <a class="ask noprint" href="#join"><div><b>${t("askT")}</b><span>${t("askD")}</span></div><span class="ra">→</span></a>
     ${v === "live" ? "" : `<div class="stats"><div class="stat"><b>${fmt("nKinds", nIme)}</b><span>${t("stImes")}</span></div><div class="stat"><b>${sets.length}</b><span>${t("stTests")}</span></div><div class="stat"><b>${nSent.toLocaleString()}</b><span>${t("stSents")}</span></div></div>`}
     ${legend()}${modeSections(v)}`;
@@ -757,6 +784,15 @@ function joinPage(way) {
       <div class="go"><a href="#join/ai" onclick="event.preventDefault(); navigator.clipboard.writeText(AI_GUIDE[lang]).then(() => { this.lastChild.previousSibling.textContent = t('copied'); });"><span>${t("joinCopy")}</span><span aria-hidden="true">⧉</span></a></div>`);
 }
 
+// --- What the accuracy leaves out.
+function notePage() {
+  const dl = keys => `<div class="card"><dl class="dl note">${keys.map(k => `<dt>${t(k)}</dt><dd>${t(k + "V")}</dd>`).join("")}</dl></div>`;
+  return `<h1>${t("noteT")}</h1><p class="lead">${t("noteLead")}</p>
+    <h2>${t("noteUse")}</h2><p class="lead">${t("noteUseV")}</p><p class="lead">${t("noteUseV2")}</p>
+    <h2>${t("noteOp")}</h2><p class="lead" style="margin-bottom:14px">${t("noteOpV")}</p>${dl(["noteSkk", "notePhrase", "noteKana", "noteDirect", "noteKeys"])}<p class="lead">${t("noteOpEnd")}</p>
+    <h2>${t("noteOut")}</h2>${dl(["noteSpeed", "noteCand", "noteLearn", "noteFeat"])}`;
+}
+
 // --- A request to input method developers: keep the test sentences out of training.
 function devPage() {
   return `<h1>${t("devT")}</h1><p class="lead">${t("devLead")}</p>
@@ -850,7 +886,7 @@ function side(r) {
   return `<h4>${t("sideResults")}</h4><a href="#"${on(r === "")}>${t("viewNormal")}</a><a href="#live"${on(r === "live")}>${t("viewLive")}</a><a href="#custom"${on(r === "custom")}>${t("viewCustom")}</a>
     <h4>${t("sideIme")}</h4>${imeOrder().map(b => `<a href="#ime=${DATA.slugs[b]}"${on(r === "ime=" + DATA.slugs[b])}>${swatch(b)}<span>${esc(b)}</span>${AI_MODEL[b] ? `<span class="ai">${mtag(b)}</span>` : ""}</a>`).join("")}
     <hr><details${r.startsWith("set=") || r === "tests" ? " open" : ""}><summary>${t("sideTests")}</summary><a href="#tests"${on(r === "tests")} style="margin-left:10px">${t("sideTestsAll")}</a>${tests.map(([k, sets]) => `<div class="tg">${t("g_" + k)}</div><div class="tl">${sets.map(s => `<a href="#set=${s}"${on(r === "set=" + s)}>${esc(code(s))}</a>`).join("")}</div>`).join("")}</details>
-    <hr><a href="#how"${on(r === "how")}>${t("sideHow")}</a><a href="#more/levels"${on(r.startsWith("more"))}>${t("sideMore")}</a><a href="#join"${on(r.startsWith("join"))}>${t("sideJoin")}</a><a href="#dev"${on(r === "dev")}>${t("sideDev")}</a>
+    <hr><a href="#how"${on(r === "how")}>${t("sideHow")}</a><a href="#note"${on(r === "note")}>${t("sideNote")}</a><a href="#more/levels"${on(r.startsWith("more"))}>${t("sideMore")}</a><a href="#join"${on(r.startsWith("join"))}>${t("sideJoin")}</a><a href="#dev"${on(r === "dev")}>${t("sideDev")}</a>
     <div class="by"><a href="https://capitata.dev" aria-label="Capitata"><picture><source media="(prefers-color-scheme: dark)" srcset="capitata-dark.png"><img src="capitata.svg" alt="Capitata"></picture></a></div>`;
 }
 function screenPage(r) {
@@ -859,6 +895,7 @@ function screenPage(r) {
   if (r.startsWith("set=")) return testPage(r.slice(4));
   if (r === "tests") return testsPage();
   if (r === "how") return howPage();
+  if (r === "note") return notePage();
   if (r === "join" || r.startsWith("join/")) return joinPage(r.slice(5));
   if (r === "dev") return devPage();
   if (r === "custom") return customPage();
@@ -873,9 +910,9 @@ function printPage() {
   const dates = allSystems().map(x => (x.date || "").slice(0, 10));
   let h = `<section class="pp first"><h1>${t("title")}</h1><p class="lead">${t("lead")}</p><p class="meta">${t("period")} ${dayRange(dates)}${SEP()}${t("learnOff")}</p>${legend()}
     <h2>${t("viewNormal")}</h2>${modeSections("normal", "h3")}</section>`;
-  h += `<section class="pp">${groupsIn("live").length ? `<h2>${t("viewLive")}</h2><p class="sdesc">${t("leadLive")}</p>${modeSections("live", "h3")}` : ""}<h2>${t("condTitle")}</h2>${conditions()}</section>`;
+  h += `<section class="pp">${groupsIn("live").length ? `<h2>${t("viewLive")}</h2><p class="sdesc">${t("leadLive")}</p>${modeSections("live", "h3")}` : ""}<h2>${t("condTitle")}</h2>${conditions()}<h2>${t("sideNote")}</h2><p class="lead">${t("noteLead")}</p></section>`;
   if (PMODE !== "full") return h + foot;
-  h += `<section class="pp">${howPage()}</section>`;
+  h += `<section class="pp">${howPage()}</section><section class="pp">${notePage()}</section>`;
   setOrder().forEach((n, k) => {
     const nb = blocksFor(n, "normal"), lb = blocksFor(n, "live");
     const acc = lb.length ? `<div class="acc2"><div class="card"><h3 style="margin-bottom:6px">${t("accN")}</h3>${accHtml(nb, true)}</div><div class="card"><h3 style="margin-bottom:6px">${t("accL")}</h3>${accHtml(lb, true)}</div></div>`
@@ -890,7 +927,7 @@ function render() {
   document.documentElement.lang = lang ? "en" : "ja";
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.lang === "en") === !!lang)));
   const r = route(), L = lang ? "en" : "ja";
-  document.getElementById("pdf").href = r.startsWith("ime=") ? `report.${r.slice(4)}.${L}.pdf` : r.startsWith("set=") || r === "how" || r === "tests" ? `report-full.${L}.pdf` : `report-summary.${L}.pdf`;
+  document.getElementById("pdf").href = r.startsWith("ime=") ? `report.${r.slice(4)}.${L}.pdf` : r.startsWith("set=") || r === "how" || r === "note" || r === "tests" ? `report-full.${L}.pdf` : `report-summary.${L}.pdf`;
   if (PRINT) { document.getElementById("page").innerHTML = printPage(); return; }
   document.getElementById("side").innerHTML = side(r);
   document.getElementById("page").innerHTML = screenPage(r);

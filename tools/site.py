@@ -199,6 +199,11 @@ def gaps(data: dict, custom: list[dict]) -> list[str]:
         for f, lines in readmes.items():
             if sender and not any(entry in l and f"{name} {version}" in l for l in lines):
                 out.add(f"{f}: add {entry} with {name} {version}")
+    # The text on the results' limits, as a page and as files to copy.
+    limits = [(ROOT / f).read_text(encoding="utf-8") for f in ("LIMITS_JP.md", "LIMITS.md")]
+    for key, *text in re.findall(r'\b(note\w+): \["(.*?)",\s*"(.*?)"\]', (Path(__file__).parent / "site_template.html").read_text(encoding="utf-8")):
+        if any(x not in l for x, l in zip(text, limits)):
+            out.add(f"LIMITS.md, LIMITS_JP.md: not the page's text ({key})")
     for r in data["overview"]["rows"]:
         if r["name"] == base_ime(r["name"]) and r["name"] not in JAPANESE:
             out.add(f"{r['name']}: in no comparison; add it to JAPANESE, site.py")

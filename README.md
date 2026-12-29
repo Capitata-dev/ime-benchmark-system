@@ -163,6 +163,25 @@ where the results were measured:
 
 Japanese ones end in `.ja.pdf`.
 
+## Citing results
+
+When you cite a result in an article, a post or a product page, we strongly
+recommend, though do not require, either a link to
+[what the results do not show](https://capitata-dev.github.io/ime-benchmark-system/#note)
+or that text in your own document. A part of it is fine, too. As Markdown:
+[LIMITS.md](LIMITS.md) (CC0 1.0).
+The accuracy says neither how easy an input method is to use nor which one is
+better overall.
+
+We also recommend giving the input method's version and when it was measured:
+results differ between versions and conditions. For example:
+
+```text
+Source: IME Benchmark system (input method and version, when measured)
+https://capitata-dev.github.io/ime-benchmark-system/
+What the results do not show: https://capitata-dev.github.io/ime-benchmark-system/#note
+```
+
 ## Sharing results
 
 The steps are in [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -216,6 +235,7 @@ keeps its own license:
 | `sets/ajimee.*` | CC BY-SA 3.0; azooKey/AJIMEE-Bench (commit 401666cd), built on the Japanese Wikipedia Typo Dataset v2; romaji keys added |
 | `sets/mozc.tsv` | BSD-3-Clause ([LICENSES/mozc.txt](LICENSES/mozc.txt)); google/mozc `evaluation.tsv` (commit b9c3fcbd); romaji keys added |
 | text written for this benchmark (`sets/`, `heldout/`, `sources/`), `results/`, `labels.tsv` | CC BY 4.0 |
+| `LIMITS.md`, `LIMITS_JP.md` | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `assets/`, `runner/icon/` (logos, icon) | all rights reserved by Capitata |
 
 The logo lettering uses [851ゴチカクット](https://pm85122.onamae.jp/851Gkktt.html)
