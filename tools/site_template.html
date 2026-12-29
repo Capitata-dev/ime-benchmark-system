@@ -314,7 +314,7 @@ const T = {
   jcRun: ["1 回の計測", "One run"], jcRunV: ["IME 1 種、Windows 環境 1 種、学習設定 1 種", "One input method, one Windows build, one learning setting"],
   jcPub: ["掲載", "Publishing"], jcPubV: ["同一 IME・同一バージョンの結果が複数ある場合は、メンテナーが選択", "Several results for the same version: the maintainers choose"],
   joinData: ["公開される情報とライセンス", "What is published, and the license"],
-  jdRec: ["記録される情報", "Recorded"], jdRecV: ["計測日、Windows のバージョン、IME の名称・バージョン・DLL の場所、学習設定、各文の出力（ユーザー名は含まず）", "Date, Windows version, input method name, version and DLL location, learning setting, each sentence's output (no user name)"],
+  jdRec: ["記録される情報", "Recorded"], jdRecV: ["計測日、Windows のバージョン、PC の構成（CPU、GPU、メモリ、電源）、IME の名称・バージョン・DLL の場所、学習設定、各文の出力（PC 名とユーザー名は含まず）", "Date, Windows version, the PC (CPU, GPU, memory, power), input method name, version and DLL location, learning setting, each sentence's output (no computer or user name)"],
   jdName: ["名称", "Name"], jdNameV: ["結果名（-Name）、結果フォルダ名、提出者の GitHub のアカウント名は公開（アカウント名は希望により非掲載）", "The name given to the result (-Name), the folder name and your GitHub account name are published (the account name can be left out on request)"],
   jdLic: ["ライセンス", "License"],
   joinGo: ["同意して GitHub へ進む", "Agree and continue to GitHub"],
@@ -413,8 +413,8 @@ const T = {
              "Tests are split into Japanese, Japanese with English words and English sentences, each compared among the input methods that can type it. Japanese with English words covers only input methods that type English words in English without switching. Results with live conversion on are shown apart from standard input."],
   condTitle: ["計測条件", "Conditions"], ime: ["IME", "Input method"],
   condLearn: ["学習機能", "Learning"], condLearnV: ["全 IME で無効", "Off in every input method"], condLive: ["ライブ変換", "Live conversion"], condLiveV: ["無効（ライブ変換の結果を除く）", "Off (except for the live conversion results)"],
-  condPc: ["PC", "PC"], condPcV: ["Core Ultra 7 270K Plus、Radeon RX 9070 XT、メモリ 32 GB", "Core Ultra 7 270K Plus, Radeon RX 9070 XT, 32 GB of memory"],
-  condPcV2: ["Mozkey（提供された結果）：Core i5-12450H、GeForce RTX 3050 Ti Laptop（変換の AI は CPU で動作）", "Mozkey (contributed): Core i5-12450H, GeForce RTX 3050 Ti Laptop (its AI runs on the CPU)"],
+  condPc: ["計測に使用した PC", "PCs used"], condWho: ["計測者", "Measured by"], condStd: ["標準（下記以外）", "Standard (all but those below)"], contributor: ["提供者", "A contributor"],
+  pcGb: ["メモリ {0} GB", "{0} GB of memory"], pcCpu: ["変換の AI は CPU で動作", "its AI on the CPU"], pcGpu: ["変換の AI は GPU で動作", "its AI on the GPU"], pcBattery: ["バッテリー駆動", "on battery"],
   condOther: ["その他の設定", "Other settings"], condOtherV: ["各 IME の既定値", "Each input method's defaults"],
   condWait: ["ライブ変換の確定", "Live conversion commit"], condWaitV: ["打ち終わりから約 0.45 秒後（全 IME 共通）。延長した結果は、同じ行に時間と正解率を併記（順位の対象外）", "About 0.45 s after the last key, the same for every input method. A result with a longer time is added to the same row with its time (not ranked)"],
   longer: ["{0} 秒で {1}%", "{1}% at {0} s"], measuredBy: ["計測協力", "Measured by"], longerLeg: ["確定までの時間を延ばした結果（順位の対象外）", "Longer time to commit (not ranked)"], longerTip: ["確定までの時間を {0} 秒に延ばした結果（順位の対象外）", "Committed after {0} s (not ranked)"],
@@ -659,7 +659,7 @@ function imePage(slug) {
   const normal = units.filter(u => !u.live), live = units.filter(u => u.live);
   return `<div class="toprow"><div><p class="kicker">${t("sideIme")}</p><h1>${swatch(b, 22)}${esc(b)}${mtag(b)}</h1></div>
       <div class="nav2 noprint">${prev ? `<a class="hbtn" href="#ime=${DATA.slugs[prev]}">← ${esc(prev)}</a>` : ""}${next ? `<a class="hbtn" href="#ime=${DATA.slugs[next]}">${esc(next)} →</a>` : ""}</div></div>
-    <div class="inline-meta"><span><b>${t("version")}</b>${esc(vers || "—")}</span><span><b>${t("engine")}</b>${esc((ENGINE[b] || ["—", "—"])[lang])}</span><span><b>${t("period")}</b>${esc(dayRange(sys.map(s => (s.date || "").slice(0, 10))))}</span>${by.length ? `<span><b>${t("measuredBy")}</b>${by.map(x => `<a href="https://github.com/${esc(x)}">${esc(x)}</a>`).join(", ")}</span>` : ""}</div>
+    <div class="inline-meta"><span><b>${t("version")}</b>${esc(vers || "—")}</span><span><b>${t("engine")}</b>${esc((ENGINE[b] || ["—", "—"])[lang])}</span><span><b>${t("period")}</b>${esc(dayRange(sys.map(s => (s.date || "").slice(0, 10))))}</span>${by.length ? `<span><b>${t("measuredBy")}</b>${by.map(x => `<a href="https://github.com/${esc(x)}">${esc(x)}</a>`).join(", ")}</span>` : ""}<span><b>PC</b>${esc([...new Set(sys.filter(s => s.pc).map(s => pcText(s.pc)))].join(" / ") || "—")}</span></div>
     ${IME_NOTES[b] ? `<p class="lead" style="margin-top:10px">${IME_NOTES[b][lang]}</p>` : ""}
     <h2>${t("supTitle")}</h2><div class="card"><div class="scroll"><table class="sumt"><tr><th>${t("colView")}</th><th>${t("colMode")}</th><th>${t("colTest")}</th><th class="num">${t("fair")}</th><th>${t("colRank")}</th></tr>${sum}</table></div></div>
     <h2>${t("perTest")}${CO()}${t("viewNormal")}</h2><div class="legend plain"><span>${swatch(b)} ${esc(b)}${PAR(t("ciLine"))}</span><span><i style="width:8px;height:8px;border-radius:50%;background:var(--ink-3);opacity:.35"></i>${t("dotsLeg")}</span>${longerLeg(b)}</div>${normal.map(unitHtml).join("")}
@@ -753,6 +753,26 @@ function testsPage() {
   }
   return h;
 }
+// The PC of a result in words, and who measured it ("" is a maintainer, null unknown).
+function pcText(p) {
+  if (!p) return "—";
+  const more = [p.ai && t(p.ai === "gpu" ? "pcGpu" : "pcCpu"), p.battery && t("pcBattery")].filter(Boolean);
+  return [p.cpu, ...p.gpu, p.gb && fmt("pcGb", p.gb)].filter(Boolean).join(lang ? ", " : "、") + (more.length ? (lang ? ` (${more.join(", ")})` : `（${more.join("、")}）`) : "");
+}
+const whoText = by => by === "" ? "Capitata" : by ? `<a href="https://github.com/${encodeURIComponent(by)}">${esc(by)}</a>` : t("contributor");
+// Our usual PC once, then a row for each input method, person and other PC: a new result adds its own.
+function pcRows() {
+  const all = allSystems().filter(s => s.pc), key = s => JSON.stringify([s.by, s.pc]), count = {};
+  for (const s of all) if (s.by === "") count[key(s)] = (count[key(s)] || 0) + 1;
+  const std = Object.keys(count).sort((a, b) => count[b] - count[a])[0], seen = new Set(), rows = [];
+  if (std) { const [by, pc] = JSON.parse(std); rows.push([esc(t("condStd")), whoText(by), esc(pcText(pc))]); }
+  for (const b of imeOrder()) for (const s of resultsOf(b)) {
+    const k = b + key(s);
+    if (!s.pc || key(s) === std || seen.has(k)) continue;
+    seen.add(k); rows.push([`${swatch(b)} ${esc(b)}`, whoText(s.by), esc(pcText(s.pc))]);
+  }
+  return rows.map(r => `<tr><td class="nw">${r[0]}</td><td class="nw">${r[1]}</td><td>${r[2]}</td></tr>`).join("");
+}
 function conditions() {
   const tr = imeOrder().map(b => {
     const sys = resultsOf(b);
@@ -763,7 +783,8 @@ function conditions() {
   for (const w of new Set(allSystems().map(x => x.windows).filter(Boolean))) { const [e, b] = w.split(" build "); (editions[e] = editions[e] || []).push(b); }
   const wins = Object.keys(editions).sort().map(e => e + (editions[e][0] ? ` (${editions[e].sort().join(", ")})` : "")).join(lang ? ", " : "、");
   return `<div class="card cond"><div class="scroll"><table><tr><th>${t("ime")}</th><th>${t("version")}</th><th>${t("engine")}</th><th class="num">${t("period")}</th></tr>${tr}</table></div>
-    <dl class="dl" style="margin-top:14px"><dt>${t("condLearn")}</dt><dd>${t("condLearnV")}</dd><dt>${t("condLive")}</dt><dd>${t("condLiveV")}</dd><dt>${t("condWait")}</dt><dd>${t("condWaitV")}</dd><dt>${t("condOther")}</dt><dd>${t("condOtherV")}</dd><dt>${t("condPc")}</dt><dd>${t("condPcV")}<br>${t("condPcV2")}</dd><dt>Windows</dt><dd>${esc(wins || "—")}</dd></dl></div>`;
+    <dl class="dl" style="margin-top:14px"><dt>${t("condLearn")}</dt><dd>${t("condLearnV")}</dd><dt>${t("condLive")}</dt><dd>${t("condLiveV")}</dd><dt>${t("condWait")}</dt><dd>${t("condWaitV")}</dd><dt>${t("condOther")}</dt><dd>${t("condOtherV")}</dd><dt>Windows</dt><dd>${esc(wins || "—")}</dd></dl>
+    <div class="scroll" style="margin-top:14px"><table><tr><th>${t("ime")}</th><th>${t("condWho")}</th><th>${t("condPc")}</th></tr>${pcRows()}</table></div></div>`;
 }
 function howPage() {
   return `<h1>${t("sideHow")}</h1><p class="lead">${t("how")}</p><p class="lead">${t("howModes")}</p>

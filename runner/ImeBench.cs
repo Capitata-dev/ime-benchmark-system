@@ -89,6 +89,80 @@ static class UserInput {
     }
 }
 
+// The PC, for the record of a measurement: the accuracy of an input method that
+// takes time to convert can depend on it. No computer or user name, no serial.
+static class Pc {
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+    struct DISPLAY_DEVICE {
+        public int cb;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string DeviceName;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)] public string DeviceString;
+        public int StateFlags;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)] public string DeviceID;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)] public string DeviceKey;
+    }
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern bool EnumDisplayDevices(string device, uint n, ref DISPLAY_DEVICE d, uint flags);
+    [DllImport("kernel32.dll")] static extern bool GetPhysicallyInstalledSystemMemory(out long kb);
+    [DllImport("powrprof.dll")] static extern uint PowerGetActiveScheme(IntPtr root, out IntPtr scheme);
+    [DllImport("powrprof.dll")] static extern uint PowerGetActualOverlayScheme(out Guid mode);
+    [DllImport("kernel32.dll")] static extern IntPtr LocalFree(IntPtr p);
+
+    static string Cpu() {
+        using (var k = Microsoft.Win32.Registry.LocalMachine.OpenSubKey(@"HARDWARE\DESCRIPTION\System\CentralProcessor\0"))
+            return System.Text.RegularExpressions.Regex.Replace((k == null ? null : k.GetValue("ProcessorNameString") as string) ?? "?", @"\s+", " ").Trim();
+    }
+
+    static List<string> Gpus() {
+        var names = new List<string>();
+        var d = new DISPLAY_DEVICE();
+        d.cb = Marshal.SizeOf(typeof(DISPLAY_DEVICE));
+        for (uint i = 0; EnumDisplayDevices(null, i, ref d, 0); i++)
+            if ((d.StateFlags & 8) == 0 && !names.Contains(d.DeviceString)) names.Add(d.DeviceString);   // 8: a mirroring driver
+        return names;
+    }
+
+    static int MemoryGb() {
+        long kb;
+        return GetPhysicallyInstalledSystemMemory(out kb) ? (int)(kb / (1024 * 1024)) : 0;
+    }
+
+    // The power plan where it is a fixed one, else the power mode of Windows' settings.
+    static string PowerMode() {
+        try {
+            IntPtr p;
+            if (PowerGetActiveScheme(IntPtr.Zero, out p) != 0) return "?";
+            string plan = ((Guid)Marshal.PtrToStructure(p, typeof(Guid))).ToString();
+            LocalFree(p);
+            if (plan == "8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c") return "high performance plan";
+            if (plan == "a1841308-3541-4fab-bc81-f71556f20b4a") return "power saver plan";
+            if (plan != "381b4222-f694-41f0-9685-ff5bb260df2e") return "custom plan";
+            Guid mode;
+            if (PowerGetActualOverlayScheme(out mode) != 0) return "balanced";
+            switch (mode.ToString()) {
+                case "961cc777-2547-4f9d-8174-7d86181b8a7a": return "best power efficiency";
+                case "ded574b5-45a0-4f42-8737-46345c09c238": return "best performance";
+                default: return "balanced";
+            }
+        } catch (EntryPointNotFoundException) { return "?"; }
+    }
+
+    static string Q(string s) { return "\"" + s.Replace("\\", "\\\\").Replace("\"", "\\\"") + "\""; }
+
+    public static string Json() {
+        string power = OnBattery ? "battery" : "mains";
+        return "{ \"cpu\": " + Q(Cpu()) + ", \"gpu\": [" + string.Join(", ", Gpus().ConvertAll(Q)) + "], \"memory_gb\": " + MemoryGb() +
+               ", \"power\": " + Q(power) + ", \"power_mode\": " + Q(PowerMode()) + " }";
+    }
+
+    static bool OnBattery { get { return SystemInformation.PowerStatus.PowerLineStatus == PowerLineStatus.Offline; } }
+
+    // The same, for the window.
+    public static string Line(bool ja) {
+        string power = OnBattery ? (ja ? "バッテリー" : "battery") : (ja ? "電源接続" : "mains");
+        return Cpu() + " / " + string.Join(", ", Gpus()) + " / " + MemoryGb() + " GB / " + power + " (" + PowerMode() + ")";
+    }
+}
+
 // The box keys are typed into: a WPF TextBox, which hands the text before the
 // caret to a TSF input method (a WinForms TextBox does not), so a left context
 // put in the box reaches the input method.
@@ -373,6 +447,8 @@ class Bench : Form {
 
     [STAThread]
     static void Main(string[] a) {
+        // For realime.ps1: the PC, as JSON into a file.
+        if (a.Length == 2 && a[0] == "--pc") { File.WriteAllText(a[1], Pc.Json(), new UTF8Encoding(false)); return; }
         Application.EnableVisualStyles();
         UserInput.Start();
         // With arguments: the batch run (realime.ps1). Without: the window

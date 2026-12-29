@@ -175,6 +175,27 @@ def contributors() -> dict[str, str | None]:
     return out | CONTRIBUTED
 
 
+# The PC of a bundle whose meta.json has none (before ImeBench v0.6.1), from its
+# pull request; "maintainers" for ours. "ai": where the input method's AI ran
+# ("cpu" or "gpu"), which the app cannot tell: added here for any bundle.
+PCS = json.loads((Path(__file__).parent / "pcs.json").read_text(encoding="utf-8"))
+
+
+def pc_of(bundle: str, meta: dict, by: str | None) -> dict | None:
+    """The PC a bundle was measured on, in short names, or None if nobody said."""
+    pc = (meta.get("pc") or {}) | PCS.get(bundle, {})
+    # Ours were all measured on one PC until then; a later one has to say.
+    if "cpu" not in pc and by == "" and bundle < "20261229":
+        pc = PCS["maintainers"] | pc
+    if "cpu" not in pc:
+        return None
+    short = lambda s: re.sub(r"^\d+th Gen |\((R|TM)\)|\b(Intel|AMD|NVIDIA) (?=Core|Ryzen|EPYC|Radeon|GeForce)| \d+-Core Processor$| CPU @.*$| GPU$", "", re.sub(r"\((R|TM)\)", "", s)).strip()
+    gpus = [short(g) for g in pc.get("gpu", [])]
+    # The graphics inside the CPU only where there is no other.
+    own = [g for g in gpus if not re.fullmatch(r"(Intel (UHD |Iris Xe |Arc )?Graphics.*|(AMD )?Radeon\s*(Graphics|\d+M)?)", g)]
+    return {"cpu": short(pc["cpu"]), "gpu": own or gpus, "gb": pc.get("memory_gb"), "ai": pc.get("ai", ""), "battery": pc.get("power") == "battery"}
+
+
 def gaps(data: dict, custom: list[dict]) -> list[str]:
     """What has to be filled in by hand before the page is right."""
     out = set()
@@ -195,6 +216,8 @@ def gaps(data: dict, custom: list[dict]) -> list[str]:
             out.add(f"{bundle}: outputs of {name} not judged yet (labels.tsv)")
         if sender is None:
             out.add(f"{bundle}: the commit does not say who measured it; add it to CONTRIBUTED, site.py")
+        if not d["pc"]:
+            out.add(f"{bundle}: the PC is not known; add it to tools/pcs.json from the pull request")
         entry = f"[{sender}](https://github.com/{sender})"
         for f, lines in readmes.items():
             if sender and not any(entry in l and f"{name} {version}" in l for l in lines):
@@ -360,6 +383,7 @@ def main() -> int:
             row_out = {f"{r['source']}:{r['id']}": texts.get((r["source"], r["id"]), "") for r in s["rows"]}
             sysd = {
                 "system": system, "name": display(system), "bundle": bundle.name, "verified": verified, "by": measured_by.get(bundle.name, ""),
+                "pc": pc_of(bundle.name, meta, measured_by.get(bundle.name, "")),
                 "harness": meta.get("harness", ""),
                 "date": meta.get("date", ""), "learning": meta.get("learning", ""), "windows": windows_name(meta.get("windows", "")),
                 "version": info if isinstance(info, str) else (info.get("product_version") or f"{info.get('product', '')} {info.get('version', '')}".strip()),
@@ -389,7 +413,7 @@ def main() -> int:
             if changed:
                 run = custom.setdefault((bundle.name, system), {"id": f"{bundle.name}|{system}", "name": sysd["name"], "version": sysd["version"], "date": sysd["date"],
                                                                 "changed": [c.strip() for c in re.split("[;\uff1b]", changed) if c.strip()], "wait": wait, "by": meta.get("by", ""), "verdicts": {},
-                                                                "bundle": bundle.name, "learning": sysd["learning"], "sender": sysd["by"]})
+                                                                "bundle": bundle.name, "learning": sysd["learning"], "sender": sysd["by"], "pc": sysd["pc"]})
                 run["verdicts"][set_name] = per
                 continue
             if system in OWN_PAGE_ONLY:

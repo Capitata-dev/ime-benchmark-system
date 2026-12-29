@@ -36,7 +36,7 @@ You are helping someone send an input method (IME) result to the IME accuracy be
 8. Check the result. It is in a new folder under results.
    python tools\bench.py check results\run-folder
    python tools\bench.py score results\run-folder
-9. Open a pull request that adds the run folder under results/ with its files unchanged. If the person agrees, the gh command can fork and open it. Or drag the folder onto https://github.com/Capitata-dev/ime-benchmark-system/upload/main/results and press "Propose changes", then "Create pull request". In the description, give the input method and version, the learning setting, whether live conversion was on, the time to commit, and any changed settings. Give the CPU, the GPU and the memory too.
+9. Open a pull request that adds the run folder under results/ with its files unchanged. If the person agrees, the gh command can fork and open it. Or drag the folder onto https://github.com/Capitata-dev/ime-benchmark-system/upload/main/results and press "Propose changes", then "Create pull request". In the description, give the input method and version, the learning setting, whether live conversion was on, the time to commit, and any changed settings. Give the CPU, the GPU and the memory too, and whether the input method's AI ran on the CPU or the GPU, if known.
 10. A check runs automatically. If it fails, it says which row or field.
 
 # Conditions for publishing
@@ -51,7 +51,7 @@ You are helping someone send an input method (IME) result to the IME accuracy be
 - Several results for the same version of an input method: the maintainers choose which to show
 
 # What is published, and the license
-- Recorded: date, Windows version, input method name, version and DLL location, learning setting, each sentence's output (no user name)
+- Recorded: date, Windows version, the PC (CPU, GPU, memory, power), input method name, version and DLL location, learning setting, each sentence's output (no computer or user name)
 - The run folder's name, -Name and -By are published
 - The sender's GitHub account name is shown on the input method's page and in the README as the one who measured (say so in the pull request if they do not want it)
 - Results sent are published under CC BY 4.0

@@ -149,6 +149,13 @@ New-Item -ItemType Directory -Force "$run\out" | Out-Null
 $work = if ($Group -eq "heldout") { "$K\heldout\tmp_$runId" } else { "$run\work" }
 New-Item -ItemType Directory -Force $work | Out-Null
 
+# The PC, for the record. ImeBench before v0.6.1 cannot tell, and opens its window instead.
+$pc = $null
+$reader = Start-Process "$K\ImeBench.exe" -ArgumentList "--pc", "`"$work\pc.json`"" -PassThru
+if (-not $reader.WaitForExit(10000)) { $reader.Kill(); $reader.WaitForExit() }
+if (Test-Path "$work\pc.json") { $pc = Get-Content "$work\pc.json" -Raw -Encoding utf8 | ConvertFrom-Json }
+else { Write-Warning "ImeBench.exe did not tell the PC: get v0.6.1 or later, or give the CPU, GPU and memory in the pull request" }
+
 # Which input methods are in the input list now.
 $tips = (Get-WinUserLanguageList | ForEach-Object { $_.InputMethodTips }) -join " "
 $done = @(); $skipped = @(); $imeInfo = [ordered]@{}; $setHash = [ordered]@{}
@@ -273,7 +280,7 @@ if ($null -ne $script:liveWas -and $script:liveWas -ne "") {
 }
 Remove-Item -Recurse -Force $work
 @{ group = $Group; kind = "real-ime"; note = $Note; date = (Get-Date -Format "yyyy-MM-dd HH:mm"); done = $done; skipped = $skipped
-   windows = $windows; imes = $imeInfo; learning = $Learning; sets_sha256 = $setHash
+   windows = $windows; pc = $pc; imes = $imeInfo; learning = $Learning; sets_sha256 = $setHash
    changed = $Changed; commit_wait_ms = $CommitWait; by = $By
    harness = "ImeBench " + (Get-FileHash "$K\ImeBench.exe").Hash.Substring(0, 12).ToLower() } |
     ConvertTo-Json -Depth 4 | ForEach-Object { Write-Utf8 "$run\meta.json" $_ }

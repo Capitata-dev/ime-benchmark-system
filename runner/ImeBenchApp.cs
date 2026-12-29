@@ -51,6 +51,7 @@ class App : Form {
         { "set", new[] { "試験:", "Test:" } },
         { "name", new[] { "結果の名前:", "Result name:" } },
         { "mode", new[] { "モード:", "Mode:" } },
+        { "pc", new[] { "PC（結果に記録）:", "PC (recorded):" } },
         { "learning", new[] { "学習:", "Learning:" } },
         { "learningHint", new[] { "（IME の設定に合わせて選択。掲載の対象は OFF のみ）", "(as set in the input method; published only if off)" } },
         { "wait", new[] { "確定までの時間:", "Time to commit:" } },
@@ -127,7 +128,8 @@ class App : Form {
                    labWait = new Label { AutoSize = true }, labWaitHint = new Label { AutoSize = true },
                    labSettings = new Label { AutoSize = true }, labSettingsHint = new Label { AutoSize = true },
                    labChanged = new Label { AutoSize = true }, labChangedHint = new Label { AutoSize = true },
-                   labBy = new Label { AutoSize = true }, labByHint = new Label { AutoSize = true };
+                   labBy = new Label { AutoSize = true }, labByHint = new Label { AutoSize = true },
+                   labPc = new Label { AutoSize = true, MaximumSize = new Size(620, 0) };
     readonly ComboBox langBox = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 100 };
     readonly Timer poll = new Timer { Interval = 1000 };
 
@@ -150,7 +152,7 @@ class App : Form {
 
         Text = "IME精度測定 — IME Benchmark system";
         try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
-        Width = 660; Height = 540; TopMost = true; FormBorderStyle = FormBorderStyle.FixedSingle; MaximizeBox = false;
+        Width = 660; Height = 580; TopMost = true; FormBorderStyle = FormBorderStyle.FixedSingle; MaximizeBox = false;
         var panel = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.TopDown, Padding = new Padding(10), WrapContents = false };
         panel.Controls.Add(Row(langBox, new Label { Text = "IME:", AutoSize = true }, imeLabel));
         panel.Controls.Add(Row(labSet, setBox, labName, nameBox));
@@ -160,6 +162,7 @@ class App : Form {
         panel.Controls.Add(Row(labChanged, changedBox, labChangedHint));
         panel.Controls.Add(Row(labBy, byBox, labByHint));
         panel.Controls.Add(Row(labWait, waitBox, labWaitHint));
+        panel.Controls.Add(Row(labPc));
         panel.Controls.Add(Row(start, all, stop));
         panel.Controls.Add(bar);
         panel.Controls.Add(status);
@@ -221,7 +224,7 @@ class App : Form {
         labSet.Text = L("set"); labName.Text = L("name"); labMode.Text = L("mode");
         labLearn.Text = L("learning"); labHint.Text = L("learningHint"); labWait.Text = L("wait"); labWaitHint.Text = L("waitHint");
         labSettings.Text = L("settings"); asDefault.Text = L("asDefault"); asChanged.Text = L("asChanged"); labSettingsHint.Text = L("settingsHint");
-        labChanged.Text = L("changed"); labChangedHint.Text = L("changedHint"); labBy.Text = L("by"); labByHint.Text = L("byHint");
+        labChanged.Text = L("changed"); labChangedHint.Text = L("changedHint"); labPc.Text = L("pc") + " " + Pc.Line(langBox.SelectedIndex == 0); labBy.Text = L("by"); labByHint.Text = L("byHint");
         start.Text = L("start"); all.Text = L("all"); stop.Text = L("stop"); openFolder.Text = L("open"); submit.Text = L("submit");
         if (!stop.Enabled && !openFolder.Visible) status.Text = L("ready");
         if (imeClsid == Guid.Empty && imeProduct != "") { imeProduct = ""; ReadIme(); }
@@ -591,6 +594,7 @@ class App : Form {
         var json = new StringBuilder("{\n");
         json.Append(" \"date\": " + J(started.ToString("yyyy-MM-dd HH:mm")) + ",\n");
         json.Append(" \"windows\": " + J(windows) + ",\n");
+        json.Append(" \"pc\": " + Pc.Json() + ",\n");
         json.Append(" \"imes\": { " + J(name) + ": { \"product\": " + J(imeProduct) + ", \"version\": " + J(imeVersion) +
                     (imeProductVersion != "" ? ", \"product_version\": " + J(imeProductVersion) : "") + ", \"dll\": " + J(imeDll) +
                     ", \"clsid\": " + J(imeClsid.ToString()) + ", \"profile\": " + J(imeProfile.ToString()) + " } },\n");
