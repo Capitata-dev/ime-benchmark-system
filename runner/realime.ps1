@@ -271,9 +271,11 @@ foreach ($ime in $Imes) {
 if ($null -ne $script:liveWas -and $script:liveWas -ne "") {
     python "$lib\set_live.py" --restore $script:liveWas | Out-Null
 }
+(Start-Process "$K\ImeBench.exe" -ArgumentList "--pc", "`"$work\pc.json`"" -PassThru).WaitForExit()
+$pc = Get-Content "$work\pc.json" -Raw -Encoding utf8 | ConvertFrom-Json
 Remove-Item -Recurse -Force $work
 @{ group = $Group; kind = "real-ime"; note = $Note; date = (Get-Date -Format "yyyy-MM-dd HH:mm"); done = $done; skipped = $skipped
-   windows = $windows; imes = $imeInfo; learning = $Learning; sets_sha256 = $setHash
+   windows = $windows; pc = $pc; imes = $imeInfo; learning = $Learning; sets_sha256 = $setHash
    changed = $Changed; commit_wait_ms = $CommitWait; by = $By
    harness = "ImeBench " + (Get-FileHash "$K\ImeBench.exe").Hash.Substring(0, 12).ToLower() } |
     ConvertTo-Json -Depth 4 | ForEach-Object { Write-Utf8 "$run\meta.json" $_ }

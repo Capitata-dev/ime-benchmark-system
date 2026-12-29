@@ -123,7 +123,7 @@ The window is in Japanese or English. Results go to
 `results/<date-time>-<name>-<mode>/`:
 
 - `out/`: the outputs
-- `meta.json`: Windows build, the input method's DLL and version, mode,
+- `meta.json`: Windows build, the PC (CPU, GPU, memory, power), the input method's DLL and version, mode,
   learning, changed settings, time to commit, the set's SHA-256, the app's hash
 - `times/`: when each row was typed
 - `manifest.sha256`: the hash of every file
