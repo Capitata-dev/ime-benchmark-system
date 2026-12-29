@@ -248,6 +248,7 @@ svg text { font-family: "Noto Sans JP", sans-serif; }
   .legend { margin: 12px 0 0; padding: 6px 0; }
   .card { padding: 12px 16px 10px; margin-bottom: 10px; break-inside: avoid; }
   .grid2 { gap: 10px; }
+  .cond td, .cond th { padding-top: 1px; padding-bottom: 1px; line-height: 1.5; } .cond .dl { margin-top: 8px !important; gap: 1px 16px; line-height: 1.5; } .pp .lead { max-width: none; }
   .pp { break-before: page; } .pp.first { break-before: auto; }
   .tp { break-inside: avoid; padding-top: 12px; }
   .tp + .tp { border-top: 1px solid var(--line); margin-top: 8px; }
@@ -335,6 +336,8 @@ const T = {
   noteKeys: ["キー操作の設計", "Key design"], noteKeysV: ["入力モードの切り替え、候補の選択、確定の取り消し、ショートカットなど。操作の少なさや覚えやすさは評価していません。",
               "Switching modes, choosing candidates, undoing a commit, shortcuts and so on. How few keys these take and how easy they are to learn is not assessed."],
   noteOpEnd: ["IME精度測定に掲載がないことや正解率の低さは、その IME や入力方式が使いにくいことを意味しません。", "Not being listed in IME Benchmark system, or a low accuracy, does not mean that an input method or a way of typing is hard to use."],
+  noteHw: ["PC の性能", "The PC"], noteHwV: ["結果は参考値です。標準の結果は、高性能なデスクトップ PC（Core Ultra 7 270K Plus、Radeon RX 9070 XT、メモリ 32 GB）で計測しています。提供された結果は、提供者の PC で計測したものです。", "The results are for reference only. The standard results were measured on a fast desktop PC (Core Ultra 7 270K Plus, Radeon RX 9070 XT, 32 GB of memory). Contributed results were measured on the contributor's PC."],
+  noteHwV2: ["お使いの PC で同等の正解率や変換速度が得られることを保証するものではありません。確定までの時間を制限しているため、変換に AI を使用する IME などでは、PC の性能によって正解率が変わる場合があります。", "They do not guarantee the same accuracy or conversion speed on your PC. Because the time before the commit is limited on purpose, the accuracy can change with the PC, above all for input methods that convert with AI."],
   noteOut: ["計測対象外の項目", "Not measured"],
   noteSpeed: ["変換速度", "Speed"], noteSpeedV: ["標準の結果は、確定までの時間を約 0.45 秒に統一しています。変換の所要時間は比較していません。", "In the standard results, every input method gets about 0.45 s before the text is committed. How long the conversion takes is not compared."],
   noteCand: ["候補と修正", "Candidates and corrections"], noteCandV: ["第 2 候補以降の内容、文節の修正、修正に要する操作数", "The candidates after the first, changing phrases, and the keys a correction takes"],
@@ -410,6 +413,8 @@ const T = {
              "Tests are split into Japanese, Japanese with English words and English sentences, each compared among the input methods that can type it. Japanese with English words covers only input methods that type English words in English without switching. Results with live conversion on are shown apart from standard input."],
   condTitle: ["計測条件", "Conditions"], ime: ["IME", "Input method"],
   condLearn: ["学習機能", "Learning"], condLearnV: ["全 IME で無効", "Off in every input method"], condLive: ["ライブ変換", "Live conversion"], condLiveV: ["無効（ライブ変換の結果を除く）", "Off (except for the live conversion results)"],
+  condPc: ["PC", "PC"], condPcV: ["Core Ultra 7 270K Plus、Radeon RX 9070 XT、メモリ 32 GB", "Core Ultra 7 270K Plus, Radeon RX 9070 XT, 32 GB of memory"],
+  condPcV2: ["Mozkey（提供された結果）：Core i5-12450H、GeForce RTX 3050 Ti Laptop（変換の AI は CPU で動作）", "Mozkey (contributed): Core i5-12450H, GeForce RTX 3050 Ti Laptop (its AI runs on the CPU)"],
   condOther: ["その他の設定", "Other settings"], condOtherV: ["各 IME の既定値", "Each input method's defaults"],
   condWait: ["ライブ変換の確定", "Live conversion commit"], condWaitV: ["打ち終わりから約 0.45 秒後（全 IME 共通）。延長した結果は、同じ行に時間と正解率を併記（順位の対象外）", "About 0.45 s after the last key, the same for every input method. A result with a longer time is added to the same row with its time (not ranked)"],
   longer: ["{0} 秒で {1}%", "{1}% at {0} s"], measuredBy: ["計測協力", "Measured by"], longerLeg: ["確定までの時間を延ばした結果（順位の対象外）", "Longer time to commit (not ranked)"], longerTip: ["確定までの時間を {0} 秒に延ばした結果（順位の対象外）", "Committed after {0} s (not ranked)"],
@@ -753,9 +758,12 @@ function conditions() {
     const sys = resultsOf(b);
     return `<tr><td class="nw">${swatch(b)} ${esc(b)}</td><td>${esc([...new Set(sys.map(s => s.version).filter(Boolean))].join(", ") || "—")}</td><td>${esc((ENGINE[b] || ["—", "—"])[lang])}</td><td class="nw num">${esc(dayRange(sys.map(s => (s.date || "").slice(0, 10))))}</td></tr>`;
   }).join("");
-  const wins = [...new Set(allSystems().map(x => x.windows).filter(Boolean))].join(", ");
-  return `<div class="card"><div class="scroll"><table><tr><th>${t("ime")}</th><th>${t("version")}</th><th>${t("engine")}</th><th class="num">${t("period")}</th></tr>${tr}</table></div>
-    <dl class="dl" style="margin-top:14px"><dt>${t("condLearn")}</dt><dd>${t("condLearnV")}</dd><dt>${t("condLive")}</dt><dd>${t("condLiveV")}</dd><dt>${t("condWait")}</dt><dd>${t("condWaitV")}</dd><dt>${t("condOther")}</dt><dd>${t("condOtherV")}</dd><dt>Windows</dt><dd>${esc(wins || "—")}</dd></dl></div>`;
+  // "Windows 11 Pro 26H2 build 1" and "... build 2": the edition once, then its builds.
+  const editions = {};
+  for (const w of new Set(allSystems().map(x => x.windows).filter(Boolean))) { const [e, b] = w.split(" build "); (editions[e] = editions[e] || []).push(b); }
+  const wins = Object.keys(editions).sort().map(e => e + (editions[e][0] ? ` (${editions[e].sort().join(", ")})` : "")).join(lang ? ", " : "、");
+  return `<div class="card cond"><div class="scroll"><table><tr><th>${t("ime")}</th><th>${t("version")}</th><th>${t("engine")}</th><th class="num">${t("period")}</th></tr>${tr}</table></div>
+    <dl class="dl" style="margin-top:14px"><dt>${t("condLearn")}</dt><dd>${t("condLearnV")}</dd><dt>${t("condLive")}</dt><dd>${t("condLiveV")}</dd><dt>${t("condWait")}</dt><dd>${t("condWaitV")}</dd><dt>${t("condOther")}</dt><dd>${t("condOtherV")}</dd><dt>${t("condPc")}</dt><dd>${t("condPcV")}<br>${t("condPcV2")}</dd><dt>Windows</dt><dd>${esc(wins || "—")}</dd></dl></div>`;
 }
 function howPage() {
   return `<h1>${t("sideHow")}</h1><p class="lead">${t("how")}</p><p class="lead">${t("howModes")}</p>
@@ -789,6 +797,7 @@ function notePage() {
   const dl = keys => `<div class="card"><dl class="dl note">${keys.map(k => `<dt>${t(k)}</dt><dd>${t(k + "V")}</dd>`).join("")}</dl></div>`;
   return `<h1>${t("noteT")}</h1><p class="lead">${t("noteLead")}</p>
     <h2>${t("noteUse")}</h2><p class="lead">${t("noteUseV")}</p><p class="lead">${t("noteUseV2")}</p>
+    <h2>${t("noteHw")}</h2><p class="lead">${t("noteHwV")}</p><p class="lead">${t("noteHwV2")}</p>
     <h2>${t("noteOp")}</h2><p class="lead" style="margin-bottom:14px">${t("noteOpV")}</p>${dl(["noteSkk", "notePhrase", "noteKana", "noteDirect", "noteKeys"])}<p class="lead">${t("noteOpEnd")}</p>
     <h2>${t("noteOut")}</h2>${dl(["noteSpeed", "noteCand", "noteLearn", "noteFeat"])}`;
 }

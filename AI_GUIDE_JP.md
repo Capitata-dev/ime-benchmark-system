@@ -36,7 +36,7 @@
 8. 結果を確認します。結果は results フォルダの新しいフォルダに入ります。
    python tools\bench.py check results\結果フォルダ
    python tools\bench.py score results\結果フォルダ
-9. 結果フォルダを、中のファイルを変えずに results/ に加えるプルリクエストを送ります。利用者が同意すれば、gh コマンドでフォークしてプルリクエストを作れます。または、https://github.com/Capitata-dev/ime-benchmark-system/upload/main/results に結果フォルダをドラッグし、「Propose changes」→「Create pull request」を押します。説明欄には、IME と版、学習の設定、ライブ変換の有無、確定までの時間、既定値から変更した設定を書きます。変換に AI を使用する IME の場合は、CPU と GPU も書きます。
+9. 結果フォルダを、中のファイルを変えずに results/ に加えるプルリクエストを送ります。利用者が同意すれば、gh コマンドでフォークしてプルリクエストを作れます。または、https://github.com/Capitata-dev/ime-benchmark-system/upload/main/results に結果フォルダをドラッグし、「Propose changes」→「Create pull request」を押します。説明欄には、IME と版、学習の設定、ライブ変換の有無、確定までの時間、既定値から変更した設定を書きます。CPU、GPU、メモリも書きます。
 10. 自動の検査が走ります。失敗した場合は、どの行のどの項目かが表示されます。
 
 # 掲載の条件

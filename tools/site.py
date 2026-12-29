@@ -315,7 +315,10 @@ def write_pdfs(out: Path, data: dict) -> None:
             subprocess.run([browser, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
                             "--run-all-compositor-stages-before-draw", "--virtual-time-budget=20000",
                             f"--print-to-pdf={pdf}", url], check=True, capture_output=True, timeout=180)
-            print(f"wrote {pdf}")
+            pages = len(re.findall(rb"/Type\s*/Page\b", pdf.read_bytes()))
+            print(f"wrote {pdf}: {pages} pages")
+            if mode == "summary" and pages > 2:
+                sys.exit(f"{pdf.name}: {pages} pages; the summary is two")
 
 
 def main() -> int:

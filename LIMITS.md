@@ -9,6 +9,12 @@ An accurate input method is not always an easy one to use. That also depends on 
 
 Some input methods can gain accuracy by taking more time. When choosing one, please try it yourself as well.
 
+## The PC
+
+The results are for reference only. The standard results were measured on a fast desktop PC (Core Ultra 7 270K Plus, Radeon RX 9070 XT, 32 GB of memory). Contributed results were measured on the contributor's PC.
+
+They do not guarantee the same accuracy or conversion speed on your PC. Because the time before the commit is limited on purpose, the accuracy can change with the PC, above all for input methods that convert with AI.
+
 ## Ways of typing
 
 IME Benchmark system types a whole sentence in one go and commits it at once. What an input method or a way of typing gains through the design of its operation does not show in the accuracy.
