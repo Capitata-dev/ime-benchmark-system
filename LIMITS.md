@@ -13,7 +13,7 @@ Some input methods can gain accuracy by taking more time. When choosing one, ple
 
 The results are for reference only. The standard results were measured on a fast desktop PC (Core Ultra 7 270K Plus, Radeon RX 9070 XT, 32 GB of memory). Contributed results were measured on the contributor's PC.
 
-They do not guarantee the same accuracy or conversion speed on your PC. As the time before the commit is limited, the accuracy can change with the PC, above all for input methods that convert with AI.
+They do not guarantee the same accuracy or conversion speed on your PC. Because the time before the commit is limited on purpose, the accuracy can change with the PC, above all for input methods that convert with AI.
 
 ## Ways of typing
 
