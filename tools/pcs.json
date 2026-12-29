@@ -1,0 +1,6 @@
+{
+ "maintainers": {"cpu": "Intel(R) Core(TM) Ultra 7 270K Plus", "gpu": ["AMD Radeon RX 9070 XT", "Intel(R) Graphics"], "memory_gb": 32},
+ "20261222-171951-real": {"cpu": "12th Gen Intel(R) Core(TM) i5-12450H", "gpu": ["NVIDIA GeForce RTX 3050 Ti Laptop GPU", "Intel(R) UHD Graphics"], "ai": "cpu"},
+ "20261222-194901-real": {"cpu": "12th Gen Intel(R) Core(TM) i5-12450H", "gpu": ["NVIDIA GeForce RTX 3050 Ti Laptop GPU", "Intel(R) UHD Graphics"], "ai": "cpu"},
+ "20261223-001130-real": {"cpu": "12th Gen Intel(R) Core(TM) i5-12450H", "gpu": ["NVIDIA GeForce RTX 3050 Ti Laptop GPU", "Intel(R) UHD Graphics"], "ai": "cpu"}
+}
