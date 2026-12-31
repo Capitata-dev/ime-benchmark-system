@@ -1,0 +1,53 @@
+{
+    "harness":  "ImeBench 73af9a00007d",
+    "windows":  "Windows 11 Enterprise 24H2 build 26100.10253",
+    "imes":  {
+                 "asteria":  {
+                                 "dll":  "C:\\Program Files (x86)\\Asteria\\mozc_tip64-5.20.6714.100.dll",
+                                 "version":  "5.20.6714.100",
+                                 "modified":  "2026-12-30T04:42:46"
+                             }
+             },
+    "sets_sha256":  {
+                        "c3_jaA":  "b17593000667cc79f6e2873b35e320d8479763d1ca5080c783725837be65d441",
+                        "c3_jaB":  "38c01145f33d3694dd53f7bf755a96352c49ddab61ae3a844a3a64d67f7311e3",
+                        "c3_jaC":  "c22f04d8f73a95d200c007886c8126898f48628b8192a3e5700bcfc84ddbece1",
+                        "c3_jaslip":  "5d981a9d85f46f2fd3e40e9402247f3681ecde08995dcdacda9b6fc023171aec",
+                        "c3_jactx":  "3d6f59f7bdd374e1e16a9bea81d12b1157f96866fa89cefab1685d6e5b16565b",
+                        "c3_postsja":  "cabed8c57b2b26cc9dbf51e6ec69bc3b9d3002c3ea4d16e40be1b4655604c211",
+                        "c3_postsjaslip":  "1198f40c5188eddc46ba47bcb76484316b4ac5bcdccc993083f5e0391b53c0d9",
+                        "ajimee":  "c2fb8949947d44270ab693e36b738ba95e9a4c845d9911bfd4be1a8fcc4a5bbb",
+                        "mozc":  "038bb5ac3c29c0e23c9bceab873365a53bbf7b920a54b241d9fa8d8747a1acb0"
+                    },
+    "group":  "dev",
+    "changed":  "",
+    "skipped":  [
+
+                ],
+    "kind":  "real-ime",
+    "by":  "",
+    "commit_wait_ms":  0,
+    "note":  "Asteria 5.20.0 without a GPU (the GPU was disabled in Windows Sandbox; conversion by mitsume on the CPU), default settings with learning off, Ryzen 7 5700X, in Windows Sandbox",
+    "date":  "2026-12-30 22:49",
+    "learning":  "off",
+    "pc":  {
+               "cpu":  "AMD Ryzen 7 5700X 8-Core Processor",
+               "gpu":  [
+                           "Microsoft Remote Display Adapter"
+                       ],
+               "memory_gb":  0,
+               "power":  "mains",
+               "power_mode":  "balanced"
+           },
+    "done":  [
+                 "asteria/c3_jaA",
+                 "asteria/c3_jaB",
+                 "asteria/c3_jaC",
+                 "asteria/c3_jaslip",
+                 "asteria/c3_jactx",
+                 "asteria/c3_postsja",
+                 "asteria/c3_postsjaslip",
+                 "asteria/ajimee",
+                 "asteria/mozc"
+             ]
+}
